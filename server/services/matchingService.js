@@ -8,8 +8,8 @@ export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePc
       if (matchMethod === 'highest') {
         // Giá vốn cao nhất trước (giảm dần)
         return costB - costA;
-      } else if (matchMethod === 'fifo') {
-        // Mua trước bán trước (theo ngày mua)
+      } else if (matchMethod === 'fifo' || matchMethod === 'average') {
+        // Mua trước bán trước (theo ngày mua) - với 'average' cũng trừ tồn kho theo FIFO
         return new Date(a.date) - new Date(b.date);
       }
       // Mặc định: Giá vốn thấp nhất trước (tăng dần)
@@ -23,6 +23,11 @@ export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePc
     );
   }
 
+  const isAverage = matchMethod === 'average';
+  const avgUnitCost = isAverage && totalAvailable > 0
+    ? available.reduce((sum, lot) => sum + lot.remainingQty * (lot.costPerShare || lot.price), 0) / totalAvailable
+    : 0;
+
   let remaining = quantity;
   const matchedLots = [];
   let totalCost = 0;
@@ -30,7 +35,7 @@ export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePc
   for (const lot of available) {
     if (remaining <= 0) break;
     const used = Math.min(lot.remainingQty, remaining);
-    const unitCost = lot.costPerShare || lot.price;
+    const unitCost = isAverage ? avgUnitCost : (lot.costPerShare || lot.price);
     const lotCost = used * unitCost;
 
     matchedLots.push({

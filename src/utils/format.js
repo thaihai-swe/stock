@@ -342,10 +342,11 @@ export function formatPercent(val) {
 
 /**
  * Định dạng & suy luận chiến lược khớp lệnh bán (Sell Lot Matching Strategy)
- * Hỗ trợ 3 chiến lược:
+ * Hỗ trợ 4 chiến lược:
  * - 'lowest': Khớp lô mua giá thấp nhất trước (Tối đa hóa lợi nhuận chốt ngay)
  * - 'highest': Khớp lô mua giá cao nhất trước (Hạ giá vốn cổ phiếu còn lại / Tối ưu thuế)
  * - 'fifo': Mua trước bán trước theo thứ tự thời gian (First-In First-Out)
+ * - 'average': Giá vốn trung bình gia quyền trên toàn bộ số cổ phiếu đang nắm giữ
  */
 export function getMatchMethodInfo(matchMethod, matchedLots = []) {
   let method = matchMethod;
@@ -388,6 +389,18 @@ export function getMatchMethodInfo(matchMethod, matchedLots = []) {
         badgeBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
         buttonBg: 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/40',
         description: 'Khớp các lô mua sớm nhất trước theo thứ tự thời gian (First-In First-Out)',
+      };
+    case 'average':
+      return {
+        key: 'average',
+        label: 'Giá vốn trung bình (Avg)',
+        shortLabel: 'Giá TB',
+        badge: '⚖️ Giá TB (Weighted Avg)',
+        color: 'amber',
+        icon: '⚖️',
+        badgeBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+        buttonBg: 'bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border-amber-200/60 dark:border-amber-800/40',
+        description: 'Tính giá vốn bình quân gia quyền trên toàn bộ số cổ phiếu đang nắm giữ',
       };
     case 'lowest':
     default:

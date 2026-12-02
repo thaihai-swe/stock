@@ -266,12 +266,13 @@ export default function TradeSidebarContext({
           {/* Mẹo phương thức khớp lệnh */}
           <div className="p-3 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 text-[11px] text-rose-900 dark:text-rose-300 space-y-1">
             <p className="font-bold flex items-center gap-1">
-              <span>🎯</span> 3 Chiến lược khớp lô mua:
+              <span>🎯</span> 4 Chiến lược khớp lô mua:
             </p>
             <p className="text-rose-800/80 dark:text-rose-400 leading-relaxed">
               • <b>Giá thấp nhất:</b> Chốt tối đa lãi ngay.<br/>
               • <b>Giá cao nhất:</b> Giảm giá vốn số CP giữ lại.<br/>
-              • <b>FIFO (Theo ngày):</b> Chuẩn kế toán thời gian.
+              • <b>FIFO (Theo ngày):</b> Chuẩn kế toán thời gian.<br/>
+              • <b>Giá trung bình:</b> Bình quân gia quyền toàn vị thế.
             </p>
           </div>
         </div>

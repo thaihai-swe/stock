@@ -27,7 +27,7 @@ export default function SellForm({
       feePct: String(DEFAULT_SELL_FEE_PCT),
       note: '',
       date: getTodayDate(),
-      matchMethod: 'lowest', // 'lowest' | 'highest' | 'fifo'
+      matchMethod: 'lowest', // 'lowest' | 'highest' | 'fifo' | 'average'
     };
   });
 
@@ -115,13 +115,18 @@ export default function SellForm({
       if (form.matchMethod === 'highest') {
         // Giá cao nhất trước
         return costB - costA;
-      } else if (form.matchMethod === 'fifo') {
-        // Mua trước bán trước theo ngày
+      } else if (form.matchMethod === 'fifo' || form.matchMethod === 'average') {
+        // Mua trước bán trước theo ngày (với 'average' cũng trừ tồn kho theo FIFO)
         return new Date(a.date) - new Date(b.date);
       }
       // Mặc định: Giá thấp nhất trước
       return costA - costB;
     });
+
+    const isAverage = form.matchMethod === 'average';
+    const portfolioAvgCost = isAverage && available.totalQty > 0
+      ? available.lots.reduce((sum, l) => sum + l.qty * (l.costPerShare || l.price), 0) / available.totalQty
+      : 0;
 
     let remaining = requestedQty;
     let totalCost = 0;
@@ -130,7 +135,7 @@ export default function SellForm({
     for (const lot of sortedLots) {
       if (remaining <= 0) break;
       const used = Math.min(lot.qty, remaining);
-      const unitCost = lot.costPerShare || lot.price;
+      const unitCost = isAverage ? portfolioAvgCost : (lot.costPerShare || lot.price);
       totalCost += used * unitCost;
       matched.push({
         used,
@@ -513,7 +518,7 @@ export default function SellForm({
             </div>
           </div>
 
-          {/* 3 PHƯƠNG THỨC ƯU TIÊN KHỚP LÔ MUA */}
+          {/* 4 PHƯƠNG THỨC ƯU TIÊN KHỚP LÔ MUA */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
@@ -524,7 +529,7 @@ export default function SellForm({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {/* 1. Giá thấp nhất */}
               <button
                 type="button"
@@ -599,6 +604,31 @@ export default function SellForm({
                   Khớp lô mua sớm nhất trước theo chuẩn kế toán
                 </p>
               </button>
+
+              {/* 4. Giá trung bình */}
+              <button
+                type="button"
+                onClick={() => setForm(f => ({ ...f, matchMethod: 'average' }))}
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                  form.matchMethod === 'average'
+                    ? 'bg-amber-50/80 dark:bg-amber-950/50 border-amber-500 text-amber-950 dark:text-amber-100 ring-2 ring-amber-500/20 shadow-xs'
+                    : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-gray-300'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold flex items-center gap-1.5">
+                    <span>⚖️</span> Giá trung bình
+                  </span>
+                  {form.matchMethod === 'average' && (
+                    <span className="text-[10px] bg-amber-600 text-white px-1.5 py-0.5 rounded-full font-bold">
+                      Đang chọn
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1 leading-tight">
+                  Tính theo giá vốn bình quân gia quyền toàn vị thế
+                </p>
+              </button>
             </div>
           </div>
 
@@ -612,7 +642,8 @@ export default function SellForm({
                 <span className="text-[11px] bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-full font-bold">
                   {costPreview.matched.length} lô ({
                     form.matchMethod === 'highest' ? '📈 Giá cao nhất' :
-                    form.matchMethod === 'fifo' ? '⏱️ FIFO Mua sớm nhất' : '📉 Giá thấp nhất'
+                    form.matchMethod === 'fifo' ? '⏱️ FIFO Mua sớm nhất' :
+                    form.matchMethod === 'average' ? '⚖️ Giá trung bình' : '📉 Giá thấp nhất'
                   })
                 </span>
               </div>
@@ -795,7 +826,7 @@ export default function SellForm({
                       {costPreview.estPL >= 0 ? 'Dự Kiến Chốt Lời Thành Công' : 'Dự Kiến Cắt Lỗ Bảo Toàn Vốn'}
                     </span>
                     <span className="text-[11px] opacity-75">
-                      Khớp theo {form.matchMethod === 'highest' ? 'Giá vốn cao nhất' : form.matchMethod === 'fifo' ? 'FIFO Mua trước' : 'Giá vốn thấp nhất'}
+                      Khớp theo {form.matchMethod === 'highest' ? 'Giá vốn cao nhất' : form.matchMethod === 'fifo' ? 'FIFO Mua trước' : form.matchMethod === 'average' ? 'Giá vốn trung bình' : 'Giá vốn thấp nhất'}
                     </span>
                   </div>
                 </div>

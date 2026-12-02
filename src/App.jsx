@@ -774,7 +774,7 @@ export default function App({ hasGoogleClientId = false }) {
 
       {/* 4. FOOTER (Desktop & Tablet) */}
       <footer className="hidden md:block text-center text-xs text-slate-400 dark:text-slate-500 py-6 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
-        Hệ thống lưu trữ SQLite (Turso Cloud) · Khớp lệnh đa chiến lược (Min Cost / Max Cost / FIFO) · Phí & Thuế chuẩn TTCK Việt Nam
+        Hệ thống lưu trữ SQLite (Turso Cloud) · Khớp lệnh đa chiến lược (Min Cost / Max Cost / FIFO / Giá TB) · Phí & Thuế chuẩn TTCK Việt Nam
       </footer>
 
       {/* 5. MOBILE BOTTOM NAVIGATION BAR (md:hidden - Cố định ở đáy màn hình) */}
