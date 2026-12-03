@@ -2,24 +2,24 @@
   "_meta": {
     "symbol": "ACB",
     "companyName": "Asia Commercial Joint Stock Bank",
-    "updatedAt": "2026-12-02T08:24:12Z",
+    "updatedAt": "2026-12-03T13:02:34Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
     "exchange": "HOSE"
   },
   "valuationMultiples": {
-    "grahamNumber": 25559,
+    "grahamNumber": 25502,
     "ddmTarget": 8726,
     "peTarget": 16111,
     "pbTarget": 40168,
     "evEbitdaFairPrice": null,
     "pcfFairPrice": 5043,
     "psFairPrice": 7001,
-    "consensusFairValue": 28572,
-    "marginOfSafety": 28.8,
-    "upside": 40.4,
-    "consensusDiffPercent": 40.4,
+    "consensusFairValue": 28560,
+    "marginOfSafety": 30.5,
+    "upside": 43.9,
+    "consensusDiffPercent": 43.9,
     "valuationRating": "🟢 STRONG BUY",
     "valuationRatingText": "MOS vượt trội biên an toàn + Chất lượng tài chính vững chắc",
     "valuationRatingBadge": "bg-emerald-600 text-white",
@@ -30,17 +30,17 @@
         "name": "Benjamin Graham",
         "fullName": "1. Benjamin Graham",
         "cleanName": "Benjamin Graham",
-        "value": 25559,
-        "targetPrice": 25559,
-        "diffPercent": 25.6,
+        "value": 25502,
+        "targetPrice": 25502,
+        "diffPercent": 28.5,
         "weight": 0.017,
         "baseWeight": 0.05,
         "suitability": 0.35,
         "suitabilityNote": "Ít phù hợp NH/CK",
         "isOutlier": false,
-        "outlierGapPct": 3.8,
+        "outlierGapPct": 3.9,
         "formula": "EPS × (PE_base + hs × g) × (Hằng số_VN / y)",
-        "formulaDetail": "V = 2,773 × (5.8x + 1.0 × 4.5%) × (4.47% / 5.0%) | Bội số=10.31x, Tỷ số LS=0.894",
+        "formulaDetail": "V = 2,773 × (5.8x + 1.0 × 4.5%) × (4.46% / 5.0%) | Bội số=10.31x, Tỷ số LS=0.892",
         "parameters": {
           "eps": 2773.0,
           "epsAvg": 2642,
@@ -48,9 +48,9 @@
           "peMedian": 5.81,
           "hs": 1.0,
           "gCagr": 4.5,
-          "constantVn": 4.47,
+          "constantVn": 4.46,
           "yVn": 5.0,
-          "vn10yYield": 4.47
+          "vn10yYield": 4.46
         },
         "statusNote": "Ít phù hợp NH/CK"
       },
@@ -61,13 +61,13 @@
         "cleanName": "P/E Chuẩn Hóa",
         "value": 16111,
         "targetPrice": 16111,
-        "diffPercent": -20.8,
+        "diffPercent": -18.8,
         "weight": 0.13,
         "baseWeight": 0.13,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 39.4,
+        "outlierGapPct": 39.3,
         "formula": "EPS × P/E Chuẩn Hóa (P50 Chu Kỳ)",
         "formulaDetail": "V = 2,773 × 5.8x (Trung vị 4 năm | PE Trung bình: 6.0x)",
         "parameters": {
@@ -87,13 +87,13 @@
         "cleanName": "P/B Ngành & Gordon",
         "value": 40168,
         "targetPrice": 40168,
-        "diffPercent": 97.4,
+        "diffPercent": 102.4,
         "weight": 0.22,
         "baseWeight": 0.22,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 51.1,
+        "outlierGapPct": 51.3,
         "formula": "BVPS × [(ROE - g)/(r - g)]",
         "formulaDetail": "V = 17,920 × Gordon Multiple",
         "parameters": {
@@ -116,7 +116,7 @@
         "cleanName": "DCF Đa Giai Đoạn",
         "value": 11334,
         "targetPrice": 11334,
-        "diffPercent": -44.3,
+        "diffPercent": -42.9,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -141,13 +141,13 @@
         "cleanName": "Chiết Khấu DDM",
         "value": 8726,
         "targetPrice": 8726,
-        "diffPercent": -57.1,
+        "diffPercent": -56.0,
         "weight": 0.25,
         "baseWeight": 0.25,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": true,
-        "outlierGapPct": 67.2,
+        "outlierGapPct": 67.1,
         "formula": "[DPS × (1 + g)] / (r - g) × Fade",
         "formulaDetail": "DPS=548 đ, r=10.0%, g=3.5%",
         "parameters": {
@@ -198,7 +198,7 @@
         "cleanName": "FCFE Cổ Đông",
         "value": 6384,
         "targetPrice": 6384,
-        "diffPercent": -68.6,
+        "diffPercent": -67.8,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -222,13 +222,13 @@
         "cleanName": "Residual Income RIM/EVA",
         "value": 390560,
         "targetPrice": 390560,
-        "diffPercent": 1819.2,
+        "diffPercent": 1867.6,
         "weight": 0.18,
         "baseWeight": 0.18,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": true,
-        "outlierGapPct": 1369.5,
+        "outlierGapPct": 1371.1,
         "formula": "BVPS + Σ [BVPS × (ROE - r) / (1+r)^t] + TV",
         "formulaDetail": "BVPS=17,920 đ, ROE=18.1%, CoE=10.0%",
         "parameters": {
@@ -247,13 +247,13 @@
         "cleanName": "Book NAV / P/B Chuẩn Hóa",
         "value": 27597,
         "targetPrice": 27597,
-        "diffPercent": 35.6,
+        "diffPercent": 39.0,
         "weight": 0.17,
         "baseWeight": 0.17,
         "suitability": 1.0,
         "suitabilityNote": "Trọng yếu ngành Tài sản/TC",
         "isOutlier": false,
-        "outlierGapPct": 3.8,
+        "outlierGapPct": 3.9,
         "formula": "BVPS × P/B Chuẩn Hóa (P50 Chu Kỳ)",
         "formulaDetail": "V = 17,920 đ × 1.54x (Median P/B chu kỳ)",
         "parameters": {
@@ -292,9 +292,9 @@
       }
     ],
     "consensusDetails": {
-      "cleanWeightedAvg": 29902,
-      "cleanMedian": 26578,
-      "dispersionPct": 12.5,
+      "cleanWeightedAvg": 29900,
+      "cleanMedian": 26550,
+      "dispersionPct": 12.6,
       "consensusLevel": "HIGH",
       "coveragePct": 66.7,
       "confidenceScore": 78.7,
@@ -358,18 +358,18 @@
     "sevenPriceZones": {
       "currentZone": "Buy Zone",
       "zoneBadge": "bg-emerald-500 text-white",
-      "safeBuyPrice": 21429,
-      "acceptableBuyPrice": 24286,
-      "bearPrice": 20000,
-      "bullPrice": 35715,
+      "safeBuyPrice": 21420,
+      "acceptableBuyPrice": 24276,
+      "bearPrice": 19992,
+      "bullPrice": 35700,
       "boundaries": {
-        "deepValue": 19286,
-        "safeBuy": 21429,
-        "accumulate": 24286,
-        "fairLow": 27143,
-        "fairHigh": 31429,
-        "aboveFair": 33929,
-        "expensive": 41072
+        "deepValue": 19278,
+        "safeBuy": 21420,
+        "accumulate": 24276,
+        "fairLow": 27132,
+        "fairHigh": 31416,
+        "aboveFair": 33915,
+        "expensive": 41055
       }
     },
     "threeLayerDecision": {
@@ -387,7 +387,7 @@
       "band25": 20275,
       "band50": 21899,
       "band75": 24220,
-      "bandPosition": "P25–P50 (Hợp lý thấp)",
+      "bandPosition": "Dưới P25 (Vùng Rẻ)",
       "bandWidthPct": 18.0,
       "peYearsUsed": 4,
       "pbYearsUsed": 4,
@@ -399,7 +399,7 @@
         "p50": 5.81,
         "p75": 6.09,
         "mean": 5.99,
-        "current": 7.34,
+        "current": 7.16,
         "yearsUsed": 4
       },
       "pbBand": {
@@ -407,7 +407,7 @@
         "p50": 1.54,
         "p75": 1.76,
         "mean": 1.59,
-        "current": 1.14,
+        "current": 1.11,
         "yearsUsed": 4
       },
       "priceBands": {
@@ -454,9 +454,9 @@
           "key": "pe",
           "label": "Hệ số P/E",
           "unit": "x",
-          "current": 7.34,
+          "current": 7.16,
           "sma5y": 5.99,
-          "deltaPct": 22.5,
+          "deltaPct": 19.5,
           "status": "Suy giảm so với TB",
           "badgeColor": "text-rose-400 font-semibold",
           "invertLogic": true
@@ -465,9 +465,9 @@
           "key": "pb",
           "label": "Hệ số P/B",
           "unit": "x",
-          "current": 1.25,
+          "current": 1.22,
           "sma5y": 1.59,
-          "deltaPct": -21.6,
+          "deltaPct": -23.5,
           "status": "Cải thiện rõ rệt",
           "badgeColor": "text-emerald-500 font-semibold",
           "invertLogic": true
@@ -610,12 +610,12 @@
   },
   "financialRatios": {
     "valuation": {
-      "pe": 7.34,
-      "pb": 1.25,
-      "ps": 3.28,
-      "pCf": -8.9,
+      "pe": 7.16,
+      "pb": 1.22,
+      "ps": 3.2,
+      "pCf": -8.7,
       "evEbitda": 3.1,
-      "dividendYield": 2.69
+      "dividendYield": 2.76
     },
     "profitability": {
       "roe": 18.07,
@@ -703,15 +703,6 @@
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbVkzSXpTX3JGYW5jUUg5ZUk3TEx3NmxvWDR4bkhTa0lBQWhJTWhrbVRuelJ4QU1LOWJqQXlmcWVWY0NRX2VsR3NCdkdVSkFwYmQ4NVlWOEpHaFpFeHpIbkxhS280eDhxMVpYWU1kdmI4dGFLWU1LZTQyVmFwN3NZekxmUnJPMmUyaFF6RkhOeFA0NXFYRHdzaWFHcw?oc=5"
     },
     {
-      "date": "2026-06-19",
-      "type": "Giao dịch nội bộ",
-      "content": "Cổ đông lớn của ACB tiếp tục tăng sở hữu lên hơn 9%",
-      "ratio": "—",
-      "value": null,
-      "source": "VnEconomy",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVTEtMHdUWVJOYldwV0gyc2t5NkpBMnRjWVc2UDhVZGQ0a0E2R0oySjViVW1iVlpTNTdFR0FYb3lWLUhqdDVYamJXMkRxZ2FMS3V1czdWckRXWDRsb0gzMXk0cy1GSjdOdkEwRUtWYkhTZjZHUkdXOEFKWkQ4SGM2Xw?oc=5"
-    },
-    {
       "date": "2026-06-12",
       "type": "Cổ tức cổ phiếu",
       "content": "Nhóm cổ đông Âu Lạc chi hơn 1.400 tỷ đồng gom cổ phiếu ACB trước thềm chốt quyền chia cổ tức",
@@ -719,6 +710,15 @@
       "value": null,
       "source": "Báo Pháp Luật Việt Nam",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYVFNYzNmcmF3V1NwMVdLWVItRFN6eU1vWVd2YkdfSXd3ZDA1OVdEcW9PQUtybWZ6Wkhsc2lVSlpDWVF0ZFZkczdaak5XNjlnOWJJZEI0Z3pDNV9INFdfejIzOVVYSUpzU1VjUG9yV0ZBWEc1R19HZ05VS250M2xZdjBGdVBIaHV0U240bDFKYkxoOUFpNEFHLW5YeHRJS0R3NzliajFVQjhodUFaVzZxTDBueGgwOVVVNUxCenN3WU84aEtzaEhzWDln?oc=5"
+    },
+    {
+      "date": "2026-06-11",
+      "type": "Giao dịch nội bộ",
+      "content": "Cổ đông lớn của ACB tiếp tục tăng sở hữu lên 8,09%",
+      "ratio": "—",
+      "value": null,
+      "source": "VnEconomy",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5JMWJSN2I3ZVdxREF4TDZZSlFSdUhhdGlsUUozVGFHSmhtVmV5RnJVTkNNRV9ESXRYX0x2bHJpZTJYcVozb3FfMmlmbHE3NGdTWHZ4QXYtcHZ3UWU3MlduQjVGN2RlVXZKazJ5cEZMb3lwWFp5M3NQbGYxLWhmZw?oc=5"
     },
     {
       "date": "2026-06-05",
@@ -745,7 +745,7 @@
       "ratio": "10%",
       "value": null,
       "source": "Tin nhanh chứng khoán",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOczNIVVJtVlpmNVZUNlU0YUh2dTVzai12UDR2WkNSSWllcmE3d25KVUZsM0E3dXNSc1AzQTJRd0tGN2xnR3RSMkpxb3dQQVQ1RjlOdDBCZUZSOHdHZXZDM0pQX01oYmxMWEM5bjRaMEpMY1BpazU0c0p6SHBHb05hUjhBaDVfVFFWb1B0THR5N1VYZW1WS3c?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOczNIVVJtVlpmNVZUNlU0YUh2dTVzai12UDR2WkNSSWllcmE3d25KVUZsM0E3dXNSc1AzQTJRd0tGN2xnR3RSMkpxb3dQQVQ1RjlOdDBCZUZSOHdHZXZDM0pQX01oYmxMWEM5bjRaMEpMY1BpazU0c0p6SHBHb05hUjhBaDVfVFFWb1B0THR5N1VYZW1WS3fSAZIBQVVfeXFMUFFqVTB1NkJDLUloVDY1bFZ4TXFXRUl2TndhYVVYNW16dnhKZi01WHpYQUZvQVBWSHRtQ0NpcXhmNk1zem5CUmdTVVR0OVYxUEVvS3N2QXE0d0tuaEZvVmxtcFpSdkFmMU8tN25iQkRkN2JBYXRmX1hCVmN0SXNBUkliWmo1X0M0UlIzOUxuZUFIa1E?oc=5"
     }
   ],
   "shareholders": [
@@ -1454,7 +1454,7 @@
     "sharpeRatio": 0.8,
     "sortinoRatio": 1.14,
     "beta": 1.0,
-    "riskFreeRate": 4.47,
+    "riskFreeRate": 4.46,
     "ratings": {
       "volatility": "Cao",
       "drawdown": "Trung bình",
@@ -1545,8 +1545,8 @@
           "priceLow": 19830,
           "priceHigh": 20160,
           "priceMid": 19995,
-          "volume": 25133700.0,
-          "volumePercent": 5.0
+          "volume": 29198900.0,
+          "volumePercent": 5.8
         },
         {
           "index": 2,
@@ -1554,7 +1554,7 @@
           "priceHigh": 20490,
           "priceMid": 20325,
           "volume": 132910100.0,
-          "volumePercent": 26.4
+          "volumePercent": 26.6
         },
         {
           "index": 3,
@@ -1562,7 +1562,7 @@
           "priceHigh": 20820,
           "priceMid": 20655,
           "volume": 82274900.0,
-          "volumePercent": 16.4
+          "volumePercent": 16.5
         },
         {
           "index": 4,
@@ -1570,7 +1570,7 @@
           "priceHigh": 21150,
           "priceMid": 20985,
           "volume": 44237600.0,
-          "volumePercent": 8.8
+          "volumePercent": 8.9
         },
         {
           "index": 5,
@@ -1578,7 +1578,7 @@
           "priceHigh": 21480,
           "priceMid": 21315,
           "volume": 90589500.0,
-          "volumePercent": 18.0
+          "volumePercent": 18.1
         },
         {
           "index": 6,
@@ -1601,8 +1601,8 @@
           "priceLow": 22140,
           "priceHigh": 22470,
           "priceMid": 22305,
-          "volume": 20577500.0,
-          "volumePercent": 4.1
+          "volume": 13137900.0,
+          "volumePercent": 2.6
         },
         {
           "index": 9,
@@ -1610,7 +1610,7 @@
           "priceHigh": 22800,
           "priceMid": 22635,
           "volume": 17257000.0,
-          "volumePercent": 3.4
+          "volumePercent": 3.5
         }
       ],
       "poc": {
@@ -1619,7 +1619,7 @@
         "priceHigh": 20490,
         "priceMid": 20325,
         "volume": 132910100.0,
-        "volumePercent": 26.4
+        "volumePercent": 26.6
       },
       "hvn": [
         {
@@ -1628,7 +1628,7 @@
           "priceHigh": 20490,
           "priceMid": 20325,
           "volume": 132910100.0,
-          "volumePercent": 26.4
+          "volumePercent": 26.6
         },
         {
           "index": 3,
@@ -1636,7 +1636,7 @@
           "priceHigh": 20820,
           "priceMid": 20655,
           "volume": 82274900.0,
-          "volumePercent": 16.4
+          "volumePercent": 16.5
         },
         {
           "index": 5,
@@ -1644,7 +1644,7 @@
           "priceHigh": 21480,
           "priceMid": 21315,
           "volume": 90589500.0,
-          "volumePercent": 18.0
+          "volumePercent": 18.1
         }
       ],
       "lvn": [
@@ -1653,8 +1653,8 @@
           "priceLow": 19830,
           "priceHigh": 20160,
           "priceMid": 19995,
-          "volume": 25133700.0,
-          "volumePercent": 5.0
+          "volume": 29198900.0,
+          "volumePercent": 5.8
         },
         {
           "index": 6,
@@ -1669,8 +1669,8 @@
           "priceLow": 22140,
           "priceHigh": 22470,
           "priceMid": 22305,
-          "volume": 20577500.0,
-          "volumePercent": 4.1
+          "volume": 13137900.0,
+          "volumePercent": 2.6
         },
         {
           "index": 9,
@@ -1678,19 +1678,19 @@
           "priceHigh": 22800,
           "priceMid": 22635,
           "volume": 17257000.0,
-          "volumePercent": 3.4
+          "volumePercent": 3.5
         }
       ],
       "priceRange": {
         "min": 19500,
         "max": 22800
       },
-      "totalVolume": 502629000
+      "totalVolume": 499254600
     },
     "moneyFlow": {
-      "vpci": 1.11,
+      "vpci": 1.04,
       "vpciStatus": "NORMAL",
-      "cmf": 0.201,
+      "cmf": 0.126,
       "cmfStatus": "ACCUMULATION",
       "obvTrend": "BEARISH_FLOW"
     },
@@ -1701,17 +1701,17 @@
     },
     "tailRisk": {
       "skewness": 0.05,
-      "kurtosis": 1.67,
-      "var95": 1.94,
+      "kurtosis": 1.37,
+      "var95": 2.27,
       "var99": 3.59,
-      "es95": 3.18,
+      "es95": 3.25,
       "es99": 3.95,
       "tailRiskAssessment": "Phân phối lợi suất bình thường"
     },
     "archetype": {
-      "archetype": "ACCUMULATION_BREAKOUT",
-      "name": "Tích Lũy Bùng Nổ (Accumulation Breakout)",
-      "description": "Dòng tiền thông minh vào mạnh (CMF dương cao) và khối lượng ủng hộ đà biến động.",
+      "archetype": "RANGE_BOUND_CYCLICAL",
+      "name": "Dao Động Hộp / Chu Kỳ (Range-Bound)",
+      "description": "Cổ phiếu biến động trong biên độ tích lũy, khối lượng và dòng tiền duy trì mức cân bằng.",
       "guardrail": "Phân tích mô tả lịch sử hành vi giá-khối lượng, không phải khuyến nghị mua/bán."
     }
   },
@@ -1720,6 +1720,48 @@
     "items": [
       {
         "id": "news-ACB-1",
+        "title": "Cổ phiếu đáng chú ý ngày 3/12: ACB, HVN, VGC",
+        "summary": "Bản tin phân tích về ACB từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-02.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-02",
+        "source": "Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSWFDd2RxT2o1dWVBUXQ0ZVItRkZlWkhRdU9qNGlaM25YQXk4R3RDQ05wT29tUVF6XzBVMW1ZRDVpUFFrV3dNei1Rcm9rT3ZCMXBkVFZxQzgtNXZVQ2hrR3VGbHgwZU9fTGFkUkNDWGJVSGxYYTlTa2hBOENPejdlVWt0bw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-2",
+        "title": "Tự doanh mua lượng lớn cổ phiếu MBB, ACB trong phiên 2/12",
+        "summary": "Bản tin phân tích về ACB từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-02.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-12-02",
+        "source": "Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMDMxbTZNMUt0ZEZQXy0ybEpBY0dmMjQtaURrSWpXWVd4eWVNeEM5aUhGX3ZvYUcwbEtPdE5rYXp1LU5paXBwakZGcE1TN0ptREVUS3g4Wjk3RFpjcjZQQTF4bC1VdEZSVmp3Qm9xUGtjSEZjdnIyWGZLVXFpdUdaNU1md1NONVR1OTRsdUNQTVJ4aEwzRHRj?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-3",
+        "title": "Toàn cảnh dự phòng bao nợ xấu của 28 ngân hàng: Nhà băng Top 3 gây bất ngờ, không phải Techcombank, MB hay ACB",
+        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-12-02.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-02",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOYWhRVXBETXZqQ0ZPbnFLSVlUUXRWalJSVm96cTdWSUF2d2RUWjVhWDhsdWN3SkJlT3U2QlVpR1N6ZWlzWXpwOXMyNUxUOXdJSWxrYXV3WFdhVHRPS18zVFhlVmU3X1pqbjhxaE1rYTdYeDBpQ1pJWW1DZmZILWN3dnZKTV9BNHZRLXM3czd1R0hRUW1JYTFLT1FYZUxLb0gzMzNOdk1Td045ejZ4V1ZHSWhGR1FnbW1SeGUwQmxCVjY5dHhQd003Rk45QlpoREZNUGxaWGUxcW5tQk9XREhDTg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-4",
         "title": "ACB huy động 500 triệu USD từ 20 định chế tài chính quốc tế, liên tiếp được Moody’s và Fitch nâng hạng tín nhiệm trong vòng 2 tháng",
         "summary": "Bản tin phân tích về ACB từ nguồn Fili.vn. Cập nhật ngày 2026-12-01.",
         "category": "biz",
@@ -1733,21 +1775,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-2",
+        "id": "news-ACB-5",
         "title": "ACB duy trì tăng trưởng và chất lượng tài sản",
         "summary": "Bản tin phân tích về ACB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-11-29.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-11-29",
         "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSFRvMVRnTlpYbmo0Y2pOZmJzZnZqaVpmenRLSFNQZk1HOHFCUWVJdFRFaUIwbG5kOFVUM0pKYjFHX0lsUEVjOW9KcnZKbHVsNW9rQ0JUTEs4VzJNU1MtZVhqMTNTazQ2YkJHVnF1VzQwYjRpY3lfUnNvenFWTk5NckUwRHJqcWhMNE5xMkxBRTZIQWpnYkxv0gGXAUFVX3lxTE9IVG8xVGdOWlhuajRjak5mYnNmdmppWmZ6dEtIU1BmTUc4cUJRZUl0VEVpQjBsbmQ4VVQzSkpiMUdfSWxQRWM5b0pydkpsdWw1b2tDQlRMSzhXMk1TUy1lWGoxM1NrNDZiQkdWcXVXNDBiNGljeV9Sc296cVZOTk1yRTBEcmpxaEw0TnEyTEFFNkhBamdiTG8?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQamFEQ0ktc0ZLUUdNWWp6eHVSQzA4Y3dOTzBhN0l6SmJWa0xtN1dwWVJzT1kzQnZYWWlwQnlLN3MtbUpTY3hCZms5d0VRVEVpUzdIRFNseGRxREJRNGt2bmV2QWdZcnRDdjdOakZ4dDFMRzlaSDAwaUJpaGRzUllEOTBGLVJkbGxZOXZPLVNYQm5EU3AxUlVYTm9JSdIBlwFBVV95cUxPSFRvMVRnTlpYbmo0Y2pOZmJzZnZqaVpmenRLSFNQZk1HOHFCUWVJdFRFaUIwbG5kOFVUM0pKYjFHX0lsUEVjOW9KcnZKbHVsNW9rQ0JUTEs4VzJNU1MtZVhqMTNTazQ2YkJHVnF1VzQwYjRpY3lfUnNvenFWTk5NckUwRHJqcWhMNE5xMkxBRTZIQWpnYkxv?oc=5",
         "sentiment": "bullish",
         "sentimentValue": 1,
         "impact": "Cao",
         "weight": 1.5
       },
       {
-        "id": "news-ACB-3",
+        "id": "news-ACB-6",
         "title": "ACB: Lợi nhuận tăng, một quỹ ngoại không còn sở hữu cổ phần",
         "summary": "Bản tin phân tích về ACB từ nguồn Tạp chí điện tử Thương Trường. Cập nhật ngày 2026-11-19.",
         "category": "biz",
@@ -1761,7 +1803,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-4",
+        "id": "news-ACB-7",
         "title": "Quỹ Principal Global Investors rút vốn khỏi ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-11-18.",
         "category": "biz",
@@ -1775,21 +1817,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-5",
-        "title": "ACB: Một cổ đông đã bán sạch gần 51,5 triệu cổ phiếu",
-        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-11-17.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-17",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa3lIbUxkQ09EX3dBZEVBWXNHS0lCbTlQUTk2cXUxTDVYVTU2UV9Jb2NINktFd0dIMGFfNjJJakE1a1Z5WlY2aGxfN2syVFR6X3ZGcWlST2tRbmExSG9JUk1kTWFpNG8waDRJRUg4cmpUZHI4S2JyYW4wVWV0d0kwN1NxZS1veG1QQV8yckR2cGQ4TnN6?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-ACB-6",
+        "id": "news-ACB-8",
         "title": "Một quỹ ngoại bất ngờ bán sạch 51,5 triệu cổ phiếu ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-11-17.",
         "category": "biz",
@@ -1803,7 +1831,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-7",
+        "id": "news-ACB-9",
+        "title": "ACB: Một cổ đông đã bán sạch gần 51,5 triệu cổ phiếu",
+        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-11-17.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-17",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa3lIbUxkQ09EX3dBZEVBWXNHS0lCbTlQUTk2cXUxTDVYVTU2UV9Jb2NINktFd0dIMGFfNjJJakE1a1Z5WlY2aGxfN2syVFR6X3ZGcWlST2tRbmExSG9JUk1kTWFpNG8waDRJRUg4cmpUZHI4S2JyYW4wVWV0d0kwN1NxZS1veG1QQV8yckR2cGQ4TnN6?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-10",
         "title": "Một quỹ đầu tư ngoại bán toàn bộ cổ phiếu ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn VietnamFinance. Cập nhật ngày 2026-11-17.",
         "category": "biz",
@@ -1817,7 +1859,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-8",
+        "id": "news-ACB-11",
         "title": "Quỹ ngoại rút hết 51,5 triệu cổ phiếu ACB giữa lúc nợ xấu tăng hơn 36%",
         "summary": "Bản tin phân tích về ACB từ nguồn Nhaquanly. Cập nhật ngày 2026-11-17.",
         "category": "biz",
@@ -1831,7 +1873,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-9",
+        "id": "news-ACB-12",
         "title": "Dấu ấn thương hiệu ACB 2026: Tăng 18 bậc trên bảng xếp hạng toàn cầu, giá trị đạt 1,4 tỷ USD",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-11-16.",
         "category": "biz",
@@ -1845,7 +1887,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-10",
+        "id": "news-ACB-13",
         "title": "ACB vượt mốc thương hiệu 1,4 tỷ USD, vào Top 3 ngân hàng tư nhân giá trị nhất Việt Nam",
         "summary": "Bản tin phân tích về ACB từ nguồn Nhadautu.vn. Cập nhật ngày 2026-11-13.",
         "category": "biz",
@@ -1859,7 +1901,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-11",
+        "id": "news-ACB-14",
         "title": "Vợ chồng bầu Kiên thu về hàng trăm tỷ đồng từ cổ tức ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn Nhaquanly. Cập nhật ngày 2026-11-11.",
         "category": "disclosure",
@@ -1873,7 +1915,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-12",
+        "id": "news-ACB-15",
         "title": "Chủ tịch ACB Trần Hùng Huy nhận cổ tức tiền mặt thấp hơn vợ chồng bầu Kiên gần 420 tỷ đồng",
         "summary": "Bản tin phân tích về ACB từ nguồn 24HMoney. Cập nhật ngày 2026-11-11.",
         "category": "disclosure",
@@ -1887,7 +1929,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-13",
+        "id": "news-ACB-16",
         "title": "Vợ chồng bầu Kiên nhận trăm tỷ từ Ngân hàng ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn Tạp chí Doanh nhân trẻ. Cập nhật ngày 2026-11-11.",
         "category": "biz",
@@ -1901,7 +1943,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-14",
+        "id": "news-ACB-17",
         "title": "Bất ngờ: Chủ tịch Trần Hùng Huy nhận tiền cổ tức từ ACB ít hơn vợ chồng bầu Kiên",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-11-11.",
         "category": "disclosure",
@@ -1915,7 +1957,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-15",
+        "id": "news-ACB-18",
         "title": "Những cổ đông sở hữu lượng lớn cổ phiếu ACB nhận cổ tức",
         "summary": "Bản tin phân tích về ACB từ nguồn Tin tức 24h. Cập nhật ngày 2026-11-10.",
         "category": "disclosure",
@@ -1929,7 +1971,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-16",
+        "id": "news-ACB-19",
         "title": "Bí ẩn cổ đông cá nhân rời thương trường hơn thập kỷ vẫn thu về gần 1.000 tỷ đồng cổ tức của Ngân hàng Á Châu (ACB)",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-11-10.",
         "category": "disclosure",
@@ -1943,27 +1985,13 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-17",
-        "title": "Sáng 27/10: ACB báo lãi 16.600 tỷ, lợi nhuận 12 ngân hàng công bố vượt 110.000 tỷ",
-        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-10-27.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-27",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORUtpaDk4Q1k2RWdibEU2TXBVSEJqbWJBbkhDczRUcWxOQ19XY1pEZHpvREQ5dk9WN1l0WDBvZWlWLXJDYmZ6SUlmQTU3ZjNRbHBmRHZHOTdhZW9PeXNhUF9vUHc1V1NDT3ZqN3h3aWpyWG94ajM1Z2lPY2g1YkVHUlZjX3BKS2hGaldFRWctS1ZOY2MtOWdnSlNvZGVKS0VMdWdCUTllbmpDeHRCcVN2UTJhRkdXU0xQ?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-ACB-18",
+        "id": "news-ACB-20",
         "title": "ACB thực hiện 74% kế hoạch lợi nhuận năm 2026",
-        "summary": "Bản tin phân tích về ACB từ nguồn baodautu. Cập nhật ngày 2026-10-27.",
+        "summary": "Bản tin phân tích về ACB từ nguồn Baodautu.vn. Cập nhật ngày 2026-10-27.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-10-27",
-        "source": "baodautu",
+        "source": "Baodautu.vn",
         "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTFqNHhWSVM0TmZSell4SUJfVGhPOU5xZXVhZTZ4YnRtOWtRZm4tUE5uX0hfZFoxRUQxVkdLMWhuZHlfZWJVRjhsTVZYdWNPblVncnhiZWhxc2FoOXJLMktsMHJPZnVidXhEeHU0bDd0amRWTkVpUjBreXltWkw3WWRuYw?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
@@ -1971,7 +1999,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-ACB-19",
+        "id": "news-ACB-21",
         "title": "Báo cáo nhanh kết quả kinh doanh sơ bộ 9T/2026 của Ngân hàng TMCP Á Châu (ACB)",
         "summary": "Bản tin phân tích về ACB từ nguồn 24HMoney. Cập nhật ngày 2026-10-27.",
         "category": "biz",
@@ -1985,7 +2013,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-20",
+        "id": "news-ACB-22",
+        "title": "KQKD ACB 9 tháng 2026: Tín dụng tăng 11,5%, FitchRatings nâng xếp hạng tín nhiệm lên BB, triển vọng Ổn định",
+        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-10-27.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-10-27",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQa1MyT1VsZmJYbzdIamwtZ1I2YWU2UGFCQWVKZjZXN2FVTmxyRzZoTEx2UXVHVWZFNGVIcUlkXy1RX0JWOFA4SEJoZVRoaGpUV3Z3bFNoQ21kTUhrdGZhVm9DamxRN1l1QjgxcHJiWnVpSmh4eUhWeTlWWWQ3M2VPMFEwc2tEeDgxM2xlVDU3OUpvYkdjT3lTTnFRREFtZ240OElGaFdhX3RLQzdfb1RSWmY1WU9KeHVCUUJYd0FRbXlqNEU1UjVGcHZvTUhBTFpndDNkUHZXcWY?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-ACB-23",
         "title": "9 tháng, ACB lãi báo 16.600 tỷ, bằng 74% kế hoạch năm",
         "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-10-27.",
         "category": "biz",
@@ -1999,7 +2041,21 @@
         "weight": 1.5
       },
       {
-        "id": "news-ACB-21",
+        "id": "news-ACB-24",
+        "title": "Sáng 27/10: ACB báo lãi 16.600 tỷ, lợi nhuận 12 ngân hàng công bố vượt 110.000 tỷ",
+        "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-10-27.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-10-27",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORUtpaDk4Q1k2RWdibEU2TXBVSEJqbWJBbkhDczRUcWxOQ19XY1pEZHpvREQ5dk9WN1l0WDBvZWlWLXJDYmZ6SUlmQTU3ZjNRbHBmRHZHOTdhZW9PeXNhUF9vUHc1V1NDT3ZqN3h3aWpyWG94ajM1Z2lPY2g1YkVHUlZjX3BKS2hGaldFRWctS1ZOY2MtOWdnSlNvZGVKS0VMdWdCUTllbmpDeHRCcVN2UTJhRkdXU0xQ?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-25",
         "title": "Tài chính doanh nghiệp 24/7: Trung Nam - KITA Group đầu tư hơn 3.354 tỷ đồng, ACB lãi hơn 16.600 tỷ đồng - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về ACB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-10-27.",
         "category": "biz",
@@ -2013,7 +2069,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-22",
+        "id": "news-ACB-26",
         "title": "9 tháng, ACB đạt hơn 16.600 tỷ đồng lợi nhuận trước thuế, thực hiện 74% kế hoạch cả năm 2026",
         "summary": "Bản tin phân tích về ACB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-10-26.",
         "category": "biz",
@@ -2027,7 +2083,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-ACB-23",
+        "id": "news-ACB-27",
         "title": "ACB được dự báo lãi gần 22.900 tỷ đồng, biên lãi ròng phục hồi",
         "summary": "Bản tin phân tích về ACB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-10-09.",
         "category": "biz",
@@ -2041,7 +2097,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-24",
+        "id": "news-ACB-28",
         "title": "Lợi nhuận 10.700 tỷ đồng và nghịch lý trong bảng cân đối của ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn VIETTIMES. Cập nhật ngày 2026-09-25.",
         "category": "biz",
@@ -2055,7 +2111,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-25",
+        "id": "news-ACB-29",
         "title": "ACB đóng góp 5.800 tỷ đồng vào ngân sách Nhà nước, Top 3 Khối ngân hàng tư nhân",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-08-25.",
         "category": "biz",
@@ -2069,7 +2125,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-26",
+        "id": "news-ACB-30",
         "title": "Cổ phiếu ACB còn bao nhiêu dư địa? - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về ACB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-08-22.",
         "category": "biz",
@@ -2083,7 +2139,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-27",
+        "id": "news-ACB-31",
         "title": "Khối ngoại bán ròng hàng nghìn tỷ đồng cổ phiếu ACB, ngân hàng nói gì?",
         "summary": "Bản tin phân tích về ACB từ nguồn VietnamBiz. Cập nhật ngày 2026-08-17.",
         "category": "biz",
@@ -2097,7 +2153,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-28",
+        "id": "news-ACB-32",
         "title": "54 quỹ cùng mua cổ phiếu ACB trong tháng 6 - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về ACB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-07-29.",
         "category": "analyst",
@@ -2111,7 +2167,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-29",
+        "id": "news-ACB-33",
         "title": "ACB tăng mạnh dự phòng, lợi nhuận quý 2 giảm gần 12% so với năm trước",
         "summary": "Bản tin phân tích về ACB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-07-26.",
         "category": "biz",
@@ -2125,21 +2181,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-30",
-        "title": "ACB tăng trưởng tín dụng 8,6% trong 6 tháng đầu năm",
-        "summary": "Bản tin phân tích về ACB từ nguồn Báo Khánh Hòa. Cập nhật ngày 2026-07-26.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-07-26",
-        "source": "Báo Khánh Hòa",
-        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOU0wQ1hhU21rRG9hMWZac2JFLVYxdFVvYmJXMDlTckJnZUlwYUVCYUc2NmF2cEhUaHRWS3libDl2cWozcU9rcHUzV3dOR25HOFZEdml4OEZTTktlQ0F4cW5RQXo4SlZNRXNJeVBhc2NBaktHX3A2YVo2TjVOLTlzSmg0RFhBZ0FwdzNJWlVwUExmQUtxZmUzcWNmOV9UcWRjZGJCQkt1YVh0aXc2OEpBQk1aOXQ2Xzg?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-ACB-31",
+        "id": "news-ACB-34",
         "title": "ACB gia cố ‘tấm đệm’ dự phòng, lợi nhuận quý II giảm 12%",
         "summary": "Bản tin phân tích về ACB từ nguồn Nhadautu.vn. Cập nhật ngày 2026-07-24.",
         "category": "biz",
@@ -2153,7 +2195,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-32",
+        "id": "news-ACB-35",
         "title": "Bức tranh lợi nhuận ACB nửa đầu năm 2026: Động lực cốt lõi và áp lực từ chiến lược trích lập dự phòng",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Đại biểu Nhân dân. Cập nhật ngày 2026-07-23.",
         "category": "biz",
@@ -2167,21 +2209,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-33",
-        "title": "ACB lãi 10.700 tỷ sau nửa năm, trả thu nhập nhân viên 40 triệu/tháng",
-        "summary": "Bản tin phân tích về ACB từ nguồn Znews. Cập nhật ngày 2026-07-23.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-07-23",
-        "source": "Znews",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQME4xdHlXdG9ZV2dIZU5qVkUzcTFITEVSZ3Q2UnVXaHpfWDlibmdlYlVMQm4zME5NdzR3MzVaQ1hYc2R0a28zNW1FNjlGeWhudjRWdHJ0bDgzYk8tbTVfMDg0MG5lUG5XZVhUaFkyNTlDdGI2OW0zWVpwZm1MWmhjMlZOcGpEUFdITHpYZi1UcU5ZVjJFMlY3dG9IdDZRNzNt?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-ACB-34",
+        "id": "news-ACB-36",
         "title": "6 tháng đầu năm, ACB đạt lợi nhuận hơn 10.700 tỷ đồng",
         "summary": "Bản tin phân tích về ACB từ nguồn baochinhphu.vn. Cập nhật ngày 2026-07-22.",
         "category": "biz",
@@ -2195,7 +2223,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-35",
+        "id": "news-ACB-37",
         "title": "Diễn biến gây chú ý của cổ phiếu ACB",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-06-22.",
         "category": "biz",
@@ -2209,7 +2237,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-36",
+        "id": "news-ACB-38",
         "title": "ACB đã thanh toán cổ tức 2025 bằng cổ phiếu, tăng vốn lên 58.044 tỷ đồng",
         "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-06-22.",
         "category": "disclosure",
@@ -2223,7 +2251,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-37",
+        "id": "news-ACB-39",
         "title": "Nhóm Âu Lạc áp sát mốc 10% vốn ACB: Cuộc đua quyền lực giữa ba “đại gia” cổ đông ngày càng nóng",
         "summary": "Bản tin phân tích về ACB từ nguồn hangthat.thuonghieucongluan.com.vn. Cập nhật ngày 2026-06-22.",
         "category": "biz",
@@ -2237,7 +2265,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-38",
+        "id": "news-ACB-40",
         "title": "Sau 12 ngày tăng tốc gom cổ phiếu, một nhóm cổ đông nắm gần 10% cổ phần ACB, giá trị gần 13.000 tỷ đồng",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-06-20.",
         "category": "biz",
@@ -2251,7 +2279,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-39",
+        "id": "news-ACB-41",
         "title": "Nhóm Âu Lạc gom thêm cổ phiếu ACB, nâng sở hữu sát mốc 10%",
         "summary": "Bản tin phân tích về ACB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-06-19.",
         "category": "biz",
@@ -2265,21 +2293,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-40",
-        "title": "Cổ đông lớn của ACB tiếp tục tăng sở hữu lên hơn 9%",
-        "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-06-19.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-06-19",
-        "source": "VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVTEtMHdUWVJOYldwV0gyc2t5NkpBMnRjWVc2UDhVZGQ0a0E2R0oySjViVW1iVlpTNTdFR0FYb3lWLUhqdDVYamJXMkRxZ2FMS3V1czdWckRXWDRsb0gzMXk0cy1GSjdOdkEwRUtWYkhTZjZHUkdXOEFKWkQ4SGM2Xw?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-ACB-41",
+        "id": "news-ACB-42",
         "title": "Cổ phiếu ACB - ngân hàng sắp bị thâu tóm ?",
         "summary": "Bản tin phân tích về ACB từ nguồn 24HMoney. Cập nhật ngày 2026-06-15.",
         "category": "biz",
@@ -2293,7 +2307,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-42",
+        "id": "news-ACB-43",
         "title": "Nhóm đang gom lượng lớn cổ phiếu ACB có tiềm lực 'khủng' cỡ nào?",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-06-12.",
         "category": "biz",
@@ -2307,7 +2321,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-43",
+        "id": "news-ACB-44",
         "title": "Cổ phiếu ACB bùng nổ thanh khoản trong ngày VN-Index mất mốc 1.800 điểm",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-06-12.",
         "category": "biz",
@@ -2321,7 +2335,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-44",
+        "id": "news-ACB-45",
         "title": "Nhóm cổ đông Âu Lạc chi hơn 1.400 tỷ đồng gom cổ phiếu ACB trước thềm chốt quyền chia cổ tức",
         "summary": "Bản tin phân tích về ACB từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-06-12.",
         "category": "disclosure",
@@ -2335,7 +2349,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-45",
+        "id": "news-ACB-46",
+        "title": "Cổ đông lớn của ACB tiếp tục tăng sở hữu lên 8,09%",
+        "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-06-11.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-06-11",
+        "source": "VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5JMWJSN2I3ZVdxREF4TDZZSlFSdUhhdGlsUUozVGFHSmhtVmV5RnJVTkNNRV9ESXRYX0x2bHJpZTJYcVozb3FfMmlmbHE3NGdTWHZ4QXYtcHZ3UWU3MlduQjVGN2RlVXZKazJ5cEZMb3lwWFp5M3NQbGYxLWhmZw?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-ACB-47",
         "title": "Nữ đại gia ngành giáo dục gom thêm 102 triệu cổ phiếu ACB chỉ trong 2 tháng, nắm giữ danh mục trị giá gần 10.000 tỷ đồng",
         "summary": "Bản tin phân tích về ACB từ nguồn CafeF. Cập nhật ngày 2026-06-10.",
         "category": "sector",
@@ -2349,7 +2377,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-ACB-46",
+        "id": "news-ACB-48",
         "title": "Ngân hàng ACB chốt quyền chia cổ tức, cổ phiếu lên cao nhất 7 tháng",
         "summary": "Bản tin phân tích về ACB từ nguồn Nhadautu.vn. Cập nhật ngày 2026-06-05.",
         "category": "disclosure",
@@ -2363,7 +2391,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-47",
+        "id": "news-ACB-49",
         "title": "ACB chốt ngày thanh toán cổ tức bằng tiền và cổ phiếu",
         "summary": "Bản tin phân tích về ACB từ nguồn VnEconomy. Cập nhật ngày 2026-06-04.",
         "category": "disclosure",
@@ -2377,50 +2405,22 @@
         "weight": 2.0
       },
       {
-        "id": "news-ACB-48",
+        "id": "news-ACB-50",
         "title": "Cổ đông ACB sắp nhận cổ tức tổng tỷ lệ 20%",
         "summary": "Bản tin phân tích về ACB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-06-03.",
         "category": "disclosure",
         "categoryLabel": "Công Bố TT & Cổ Tức",
         "date": "2026-06-03",
         "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOczNIVVJtVlpmNVZUNlU0YUh2dTVzai12UDR2WkNSSWllcmE3d25KVUZsM0E3dXNSc1AzQTJRd0tGN2xnR3RSMkpxb3dQQVQ1RjlOdDBCZUZSOHdHZXZDM0pQX01oYmxMWEM5bjRaMEpMY1BpazU0c0p6SHBHb05hUjhBaDVfVFFWb1B0THR5N1VYZW1WS3c?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOczNIVVJtVlpmNVZUNlU0YUh2dTVzai12UDR2WkNSSWllcmE3d25KVUZsM0E3dXNSc1AzQTJRd0tGN2xnR3RSMkpxb3dQQVQ1RjlOdDBCZUZSOHdHZXZDM0pQX01oYmxMWEM5bjRaMEpMY1BpazU0c0p6SHBHb05hUjhBaDVfVFFWb1B0THR5N1VYZW1WS3fSAZIBQVVfeXFMUFFqVTB1NkJDLUloVDY1bFZ4TXFXRUl2TndhYVVYNW16dnhKZi01WHpYQUZvQVBWSHRtQ0NpcXhmNk1zem5CUmdTVVR0OVYxUEVvS3N2QXE0d0tuaEZvVmxtcFpSdkFmMU8tN25iQkRkN2JBYXRmX1hCVmN0SXNBUkliWmo1X0M0UlIzOUxuZUFIa1E?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Rất cao",
         "weight": 2.0
-      },
-      {
-        "id": "news-ACB-49",
-        "title": "Cổ phiếu ACB 'bật' xanh giữa biển lửa",
-        "summary": "Bản tin phân tích về ACB từ nguồn VietnamFinance. Cập nhật ngày 2026-06-02.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-06-02",
-        "source": "VietnamFinance",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4zYVRoWXNVUllNS2p4NHdlSXBnMVNiUFZ5RVcxRmUtWmNMNEJwMWhlRnFDZWkwNlZyTDljek5JN05DQ1lSTmoxM1BHSUd4bW9sQ25jUUhILVREZUFYemwwTXlxTEFBZ3F0ZTBDQnM5QVBaLVl3T0xmN3JEcE1Yclk?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-ACB-50",
-        "title": "Cổ phiếu ACB - Có còn tiềm năng? Điều chỉnh có phải là cơ hội?",
-        "summary": "Bản tin phân tích về ACB từ nguồn 24HMoney. Cập nhật ngày 2026-05-21.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-05-21",
-        "source": "24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZG9BTFpDZktFZW8tWUZZaU5ScVYtd2J2bTh4RTBmeTZGREczWHNNa25Vb1hMMEIzS004RGNhcGRYM09teDNYdjU3cEJRVlAxanR2NWJlYlYxa0kwTVBpX2FiTmtCMVJfWFBSWWdhS2lBa1REbk1Qc21KdThkUXdVNmR2eE9kM002Ui1PYTA2OFd1T0xQYnc5aXhtSWl5THF4S1E?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
       }
     ],
     "sentiment": {
-      "score": 28.3,
+      "score": 28.9,
       "verdict": "BULLISH",
       "verdictText": "Tích Cực (Dòng thông tin ủng hộ xu hướng tăng)",
       "verdictBadge": "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
@@ -2429,15 +2429,15 @@
       "bearishCount": 3,
       "totalCount": 50,
       "categoryScores": {
-        "biz": 22.2,
-        "disclosure": 42.9,
+        "biz": 23.8,
         "analyst": 0.0,
+        "disclosure": 42.9,
         "sector": 0.0
       }
     },
     "tldr": {
       "title": "ACB 30 Ngày: Toàn Cảnh Bản Tin & Tâm Lý Thị Trường",
-      "summary": "Trong 30 ngày qua, dòng thông tin về ACB nghiêng rõ rệt về chiều hướng tích cực với 15/50 tin tức mang gam màu tươi sáng (30.0%). Tâm điểm chú ý xoay quanh: 'ACB huy động 500 triệu USD từ 20 định chế tài chính quốc tế, liên tiếp được Moody’s và Fitch nâng hạng tín nhiệm trong vòng 2 tháng'. Động lực hỗ trợ giá đến từ tăng trưởng kết quả kinh doanh và chính sách cổ tức hấp dẫn.",
+      "summary": "Trong 30 ngày qua, dòng thông tin về ACB nghiêng rõ rệt về chiều hướng tích cực với 15/50 tin tức mang gam màu tươi sáng (30.0%). Tâm điểm chú ý xoay quanh: 'Cổ phiếu đáng chú ý ngày 3/12: ACB, HVN, VGC'. Động lực hỗ trợ giá đến từ tăng trưởng kết quả kinh doanh và chính sách cổ tức hấp dẫn.",
       "metricBoxes": [
         {
           "label": "Tổng Tin & Sự Kiện",
@@ -2451,7 +2451,7 @@
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "+28.3",
+          "value": "+28.9",
           "type": "positive"
         },
         {
@@ -2546,16 +2546,16 @@
     "summary": "M-Score = -1.69 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
   },
   "magicFormula": {
-    "earningsYield": 6.63,
+    "earningsYield": 6.51,
     "roic": 411.66,
-    "compositeScore": 72.1,
+    "compositeScore": 71.7,
     "category": "Hạng 2: Cổ Phiếu Tăng Trưởng Chất Lượng (Định Giá Cao)",
     "tier": "QUALITY_GROWTH",
     "recommendation": "Cổ phiếu sinh lời vốn tuyệt vời, có thể canh mua khi thị trường điều chỉnh.",
     "parameters": {
       "ebitTTM": 16096.0,
-      "enterpriseValue": 242743.7,
-      "marketCap": 113766.7,
+      "enterpriseValue": 247097.0,
+      "marketCap": 118120.0,
       "netDebt": 128977.0,
       "capitalEmployed": 3910.0
     },
@@ -2665,16 +2665,16 @@
       "summary": "M-Score = -1.69 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
     },
     "magicFormula": {
-      "earningsYield": 6.63,
+      "earningsYield": 6.51,
       "roic": 411.66,
-      "compositeScore": 72.1,
+      "compositeScore": 71.7,
       "category": "Hạng 2: Cổ Phiếu Tăng Trưởng Chất Lượng (Định Giá Cao)",
       "tier": "QUALITY_GROWTH",
       "recommendation": "Cổ phiếu sinh lời vốn tuyệt vời, có thể canh mua khi thị trường điều chỉnh.",
       "parameters": {
         "ebitTTM": 16096.0,
-        "enterpriseValue": 242743.7,
-        "marketCap": 113766.7,
+        "enterpriseValue": 247097.0,
+        "marketCap": 118120.0,
         "netDebt": 128977.0,
         "capitalEmployed": 3910.0
       },
