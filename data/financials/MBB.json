@@ -2,7 +2,7 @@
   "_meta": {
     "symbol": "MBB",
     "companyName": "Military Commercial Joint Stock Bank",
-    "updatedAt": "2026-12-04T19:32:39Z",
+    "updatedAt": "2026-12-05T11:41:42Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
@@ -606,7 +606,16 @@
         }
       ]
     },
-    "impliedFcfYieldPrice": 78735
+    "impliedFcfYieldPrice": 78735,
+    "aiConvergence": {
+      "convergenceHeadline": "Hội Tụ Định Giá MBB: Giá Trị Hợp Lý 36,510 đ",
+      "divergenceExplanation": "Các mô hình định giá chiết khấu dòng tiền (DCF, FCFE) và bội số thị trường (P/E, P/B) có sự phân hóa phản ánh chu kỳ tái đầu tư vốn CapEx của doanh nghiệp.",
+      "sensitivityStory": "Khi chi phí vốn WACC biến động ±1.5%, giá trị nội tại dao động trong biên độ an toàn, bảo vệ vị thế nhà đầu tư.",
+      "preferredModelRecommendation": "Ưu tiên mô hình P/E trung vị chu kỳ kết hợp DCF 3 kịch bản.",
+      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
+    }
   },
   "financialRatios": {
     "valuation": {
@@ -667,15 +676,6 @@
   },
   "corporateEvents": [
     {
-      "date": "2026-11-28",
-      "type": "Phát hành / Tăng vốn",
-      "content": "Ngân hàng Quân đội (MBB) ký hợp đồng bán 32 triệu cổ phiếu cho SCIC trong đợt chào bán riêng lẻ 3.018 tỷ đồng",
-      "ratio": "—",
-      "value": null,
-      "source": "Vietnam.vn",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNazVNVmQ4cDZOby1IdDhXUEtiaEk3SDJJWm9femR0cER4UmNTamVSaGMyOS1rdkdybzhIR1BWMFM2eFJGUDdvbEVJNTZRd2QzQ1ExMVJJWXBKYUpNT0IyVmh1dG5qTG8ybE9aSWZMUXE4M094V2J2djNKN3RCZkVOZmt4Qk4ySkwwd0FpYnNXLXRHMUR0bWJtMXFpLVh6OTVscXM3amFKOF83UG0zZHBidkF5YmNuN0hNbDRkMG56U3E4TUZxTnVUa1dB?oc=5"
-    },
-    {
       "date": "2026-11-27",
       "type": "Giao dịch nội bộ",
       "content": "SCIC mua vào 32 triệu cổ phiếu MBB",
@@ -719,15 +719,6 @@
       "value": null,
       "source": "VnEconomy",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbk5mQ2twRy1NbFYzSE9NRkgzUC1tVUdCTjcweXBZZTUycmZ3cWNTc1dCYlg1bmctSlF1NHkwQzZHNUNvaEtwWkhQUWgtbUh3ZXlNOXFNYWR2UDJoM1owdHVaUzhwNUtwWGhXVVNyY0RaeS0wZDMxWks2UHZZQ1J5bmR1aHlZVVBXbVNLNw?oc=5"
-    },
-    {
-      "date": "2026-09-11",
-      "type": "Phát hành / Tăng vốn",
-      "content": "Ba “ông lớn” ngân hàng tư nhân đua tăng vốn, sắp gia nhập câu lạc bộ vốn điều lệ 100.000 tỷ đồng",
-      "ratio": "—",
-      "value": null,
-      "source": "Thời báo Tài chính Việt Nam",
-      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdmppb2tOUnJGZlVpdjNGaG9HclVKVWxVbm01V0lhbFB6Z0oyTUgwUDBxMm5YblpHZzJ2dTFnX0NPWGpHNXlNdldXR3RCZW50RHpfbERlRGhXZ3llcXRfbGlKNFpveWZmLU5ZYmJNbXRxYV9iZDZ5eTZjWG0tX1B6dC1nWTdPRHE1X3RwQUlTa0xMUFZvNnlic2VJNkFURmk1RnBCRGYxTm1WLXlxSG9IaFBkX1MxMTl1RC15ano1WTl0anJjMHhVcDdualp3ZHlCNTlPMU1n?oc=5"
     },
     {
       "date": "2026-08-18",
@@ -809,33 +800,6 @@
       "value": null,
       "source": "Thời báo Tài chính Việt Nam",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOajR4U2JENlc5M091UzRkc0x1QzRCVndTcTNnR2tVbHVlVVNzbFRiLUNVVkl1Qk1FaHhVU1p6RndUR3JkUnFoUS1pbnlDX0JQdFd6OXdURDFBczhtOGdnYUdKZElPZnJFZ2dzS2dfalloQzRIOWFBN3RYclhQdGVWdTBLNnQzTVV5OEh5V1NNOFUyTVJaSU1jZ2tzZVZ0MFk0M1lIN3A5Ti1BNHh6RnE3TUR5d1U0eTVWV09uSkZUNVFTNE0tWkJuMWpZSVVneU9VOW5zQWFRSXU?oc=5"
-    },
-    {
-      "date": "2026-07-05",
-      "type": "Cổ tức tiền mặt",
-      "content": "Tuần tới, Ngân hàng Quân đội (MB) sẽ lăn chốt trả cổ tức tiền mặt cho hàng trăm nghìn cổ đông",
-      "ratio": "10%",
-      "value": 833,
-      "source": "CafeF",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaG1yRXFzUW90WEFUWFdmc2Q3ZTZTZlZrc1pJRVJ2VW02alB4c1hWUExDblJZYjdaZVlZS3dTSEJ6U2NqV2ZmYlc1LVZUSGpsc2tBTTNpVTFQQ0RpYWRkSmRQUWJaYklTbXA4ZmtzY1NaOGdta3MybEh5MGNqR1BSaVRfblJqVnM4WGpXdHlyamNZWnVtX0xkblRHeE1CWWNTaFpuRDZuWlh4ZjVPV0x3cm1iSkdqd3RzQnIxZ3BBdWxXZ0lSaTBYTG1n?oc=5"
-    },
-    {
-      "date": "2026-07-02",
-      "type": "Cổ tức tiền mặt",
-      "content": "MB chốt ngày trả cổ tức tiền mặt 10%, cổ đông sắp nhận hơn 8.000 tỷ đồng - Vietnam+ (VietnamPlus)",
-      "ratio": "10%",
-      "value": 833,
-      "source": "Vietnam+ (VietnamPlus)",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQVdYMzFCRnpEbURENnJuMWtnV2xZR1NscjRPbVIxcUUxUTZtbXJCakh5V3RBZTUxc0F4M3lkUV9JQldqQ3RlMklsSlF5WkVPQlVhWFlKUW05TXc5b3dmZmg3eWxVYlpIUk9vMlNOcElxZzNMVHNhZy1qakQ1bi1HTVpqbk9ZU1JyQlVPNF9UdU1oOGdPc1FlcjdsUmx3VGVqMHlYbE1QTXlfaXVhbHBmWjNn?oc=5"
-    },
-    {
-      "date": "2026-06-30",
-      "type": "Cổ tức tiền mặt",
-      "content": "MB sắp chi hơn 8.000 tỷ đồng cổ tức tiền mặt cho cổ đông",
-      "ratio": "10%",
-      "value": 833,
-      "source": "Mekong ASEAN",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR2VVS3U4LWNfWG5WdC1IcU5DdGVrVjhRWFFlR0Q0dHlkYUhNbk5lOTR1ZHUwaWVSZWphSllzOEZkRHl5b1MzWUVyS3YzVG9ZZUhZRTZOblJWOElhUXpmMnpiNEdNR3pNbDRQTVIwajQ0VExVOTJjUFNhMXpmMVU3eHRvdmswUFI5ek1EV21sUkJjS0E?oc=5"
     }
   ],
   "shareholders": [
@@ -1896,34 +1860,6 @@
       },
       {
         "id": "news-MBB-8",
-        "title": "SCIC sắp nâng tỷ lệ sở hữu tại MB lên gần 10%",
-        "summary": "Bản tin phân tích về MBB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-11-28.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-28",
-        "source": "Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRkZmZzEydEg5M0ZPaDBwam9xSERvU003eTFnUUZiR05fZXZHaXJDbXF2ck4zOEhhelZLQmxCUVJFSktPU3NCRExVelc3WURGczlHVmFGN2dhN2pJUkdJXzByVnBhcTJDSE1pU085b3dmMDBhdGFmdmhLMXEwdEIweVNFRUY?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-9",
-        "title": "Ngân hàng Quân đội (MBB) ký hợp đồng bán 32 triệu cổ phiếu cho SCIC trong đợt chào bán riêng lẻ 3.018 tỷ đồng",
-        "summary": "Bản tin phân tích về MBB từ nguồn Vietnam.vn. Cập nhật ngày 2026-11-28.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-28",
-        "source": "Vietnam.vn",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNazVNVmQ4cDZOby1IdDhXUEtiaEk3SDJJWm9femR0cER4UmNTamVSaGMyOS1rdkdybzhIR1BWMFM2eFJGUDdvbEVJNTZRd2QzQ1ExMVJJWXBKYUpNT0IyVmh1dG5qTG8ybE9aSWZMUXE4M094V2J2djNKN3RCZkVOZmt4Qk4ySkwwd0FpYnNXLXRHMUR0bWJtMXFpLVh6OTVscXM3amFKOF83UG0zZHBidkF5YmNuN0hNbDRkMG56U3E4TUZxTnVUa1dB?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-10",
         "title": "SCIC mua vào 32 triệu cổ phiếu MBB",
         "summary": "Bản tin phân tích về MBB từ nguồn An ninh Tiền tệ. Cập nhật ngày 2026-11-27.",
         "category": "disclosure",
@@ -1937,7 +1873,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-MBB-11",
+        "id": "news-MBB-9",
         "title": "MB (MBB) dự kiến thu hơn 3.000 tỷ đồng từ chào bán riêng lẻ 200 triệu cổ phiếu",
         "summary": "Bản tin phân tích về MBB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-11-19.",
         "category": "biz",
@@ -1951,7 +1887,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-12",
+        "id": "news-MBB-10",
+        "title": "MBB lãi hơn 8.000 tỷ đồng trong một quý, đặt mục tiêu tăng trưởng tín dụng 35%",
+        "summary": "Bản tin phân tích về MBB từ nguồn MoneyF. Cập nhật ngày 2026-11-16.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-16",
+        "source": "MoneyF",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRFdTbnhBWTdQVUFZdF92cGQ4YU1nWkp4R3hsMmFRY09RVVdNR3hvUUVNbk5FY3hoVThkQ3Q1LVFZRk0tdXNCLWNxM3lsRndrdFNESzQ4dWNqZnhDc0hqMTI0VjUya1FNdXhPNklQUUdWLTQwTTE3TFpxa0JPdGRfSGo4UQ?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-MBB-11",
         "title": "MBB chào bán riêng lẻ 200 triệu cổ phiếu, thu 3.018 tỷ đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn VnEconomy. Cập nhật ngày 2026-11-13.",
         "category": "biz",
@@ -1965,7 +1915,35 @@
         "weight": 1.0
       },
       {
+        "id": "news-MBB-12",
+        "title": "Tài chính doanh nghiệp 24/7: FPT vận hành thử nghiệm nhà máy chip, MB lãi hơn 30.500 tỷ đồng - Tạp chí Kinh tế",
+        "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-11-04.",
+        "category": "sector",
+        "categoryLabel": "Ngành & Dự Án",
+        "date": "2026-11-04",
+        "source": "Tạp chí Kinh tế - Tài chính Online",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTDlPazg3Tm9YTEF6RHFkSk1ZbnFZZmV3eU9SOWh6eXhMWjhyUDZpVnQ5cmRnczMzZmtuYzd6YnhQNkE2SDNsNUtwbFlvVERPbURpNW9ZWjdCbGotWDdIaENUN1NmbjRxUDVXWnVDTkpNaTZZTHk2WTJvWWlUTTZ6YThPYndjMWNYNVdwLWp0Z2tfeF9aNU1XcVJWSVlPMlJsVi1FTzBLTU9CdzNuVTE0dDhtM1U3RWxZQ01vaWZ4dVlTMS0zU1NEMTB6enNQY1U?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
         "id": "news-MBB-13",
+        "title": "Thêm một ngân hàng lãi vượt 30.000 tỷ đồng sau 9 tháng",
+        "summary": "Bản tin phân tích về MBB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-11-03.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-03",
+        "source": "Mekong ASEAN",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZTdSdmNUTF9PMGs2eTZ4TEtvRlRUdDVnWlZfSi1CWF9BYllLVURYNmNmV0V2OHFfZklaLWVaWWRKRHd0QUVnbXRLSjRIcExrRVpmZUNkWW9aekxMMm8xb2tUeVBIc2RRTzVmR3FoRnJTaEsyWk9LNHpNUVZFOTBuZU5aNjJ1UTBZbmxETFhJTDk?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-14",
         "title": "Đa dạng hóa nguồn thu, MB tăng 42% lợi nhuận trước thuế quý 3",
         "summary": "Bản tin phân tích về MBB từ nguồn Vietstock. Cập nhật ngày 2026-10-31.",
         "category": "biz",
@@ -1979,7 +1957,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-14",
+        "id": "news-MBB-15",
         "title": "Tín dụng MB tăng gần 19% vượt 1,3 triệu tỷ đồng, thu nhập lãi thuần dẫn dắt tăng trưởng",
         "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-10-31.",
         "category": "biz",
@@ -1993,7 +1971,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-MBB-15",
+        "id": "news-MBB-16",
         "title": "HDBank và MB được dự báo dẫn đầu tăng trưởng lợi nhuận quý III - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-10-12.",
         "category": "biz",
@@ -2007,7 +1985,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-MBB-16",
+        "id": "news-MBB-17",
         "title": "Dự báo lợi nhuận ngân hàng quý 3/2026 sẽ có bất ngờ lớn: Vietcombank, VietinBank, MB, Techcombank, VPBank, HDBank,...",
         "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-10-07.",
         "category": "biz",
@@ -2021,7 +1999,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-17",
+        "id": "news-MBB-18",
         "title": "Giá gốc hơn 2.500 đồng/cổ phiếu, một doanh nghiệp sắp chốt lời MBB gấp 8 lần",
         "summary": "Bản tin phân tích về MBB từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-10-06.",
         "category": "biz",
@@ -2035,7 +2013,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-18",
+        "id": "news-MBB-19",
         "title": "Giá vốn chưa đến 3.000 đồng/cp, doanh nghiệp thuộc Bộ Quốc phòng muốn chốt lãi 2,5 triệu cổ phiếu MBB với giá tối thiểu hơn 20.000 đồng/cp",
         "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-10-06.",
         "category": "biz",
@@ -2049,21 +2027,49 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-19",
-        "title": "Dự báo phần lớn ngân hàng tăng trưởng lợi nhuận hai chữ số trong quý 3/2026",
-        "summary": "Bản tin phân tích về MBB từ nguồn VnEconomy. Cập nhật ngày 2026-09-30.",
+        "id": "news-MBB-20",
+        "title": "MBB: Ngân hàng Thương mại cổ phần Quân đội (HOSE)",
+        "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-10-02.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
-        "date": "2026-09-30",
-        "source": "VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOY2xmN3pTNHp0bFJWSXNMOHJOMTgxNXNrcHdpYS02UUFLVloxXzMxNjMzTFZmZWFlVmFRSDhPeVR3dHRaTXhPWnEweGZHNzlwamZkQzU1S0RBVW1SNjJ4ZGhvajVoVzRpY0pLeHo5STJTQTA2ZDB5VEgyejJ1LW1MUkYzekwwOXlvUkQ1YmdGWm40M0daRzhldnlycUVjRVJz?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
+        "date": "2026-10-02",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZmpkUThmaGk5V29ySHdoZ1VqeVJteW9yYmtsakg1blg5WVBXY2xUM19lOXhhaEREOEVXM1JuTWF1YXlWSzBZM0NsWl9RUTdWLXJsWTMxalBIaGRtNW1ueGNsak9FaXk0WlZmZ2d2NHZ3ekNiY213Z1J2RmM1NVVYZg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
       },
       {
-        "id": "news-MBB-20",
+        "id": "news-MBB-21",
+        "title": "Ngân hàng Việt đầu tiên vượt mốc vốn điều lệ 100.000 tỷ đồng, MB chuyển hóa nguồn lực thành sức bật mới",
+        "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-10-02.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-10-02",
+        "source": "Thời báo Tài chính Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdTd0bFpFNi1FelpNbmZsVlFmc2tYU0luM1VpQnh1UjN5NnhKU3dQcjhNZlVsQTMxdi1HZVEzWHIzU1hnQ21ZbGJjRVpYVE9OaTFTaWlwTDhfckItZnpEVVc1OC1IY2VIUmQzYmdKQk9rNWJpWU9FVnF1Q19tUzFsRlhnMk14TXdPT1pMcWFVaUR3ekZPUi1tQkxXb1otQ1dTc3JGbllMWDNHcjRxblVURVZ0QmVGTnBXMDFjTE9BQ0FZekhDQkhYR1M1Q0RzN2VxOUJ5WkF2TzZ3RWtrb3hUa3R3?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-22",
+        "title": "Những ngân hàng có thể lãi trên 10.000 tỷ đồng trong quý III - Tạp chí Kinh tế",
+        "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-09-29.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-09-29",
+        "source": "Tạp chí Kinh tế - Tài chính Online",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPV2ZZYXlZcENUZ0Q5WjhxMG5udEM4a3FmcnM4T19TSmNIRHhaNGhqOG5DVC1VVWhjUHU0Sk1NQzJYRGNIMV9PT2o4cnZUNlpoeGJlSFdnRnRuTm9ldlMtRVVvUmFoaHVrTlhldVd5T0FXb0VYQU9kdEJNTVBpcXZkektqSzl1Vm1iLTVodVZiQ1puMERWM2dPN2J2U0NlX3BaQ205M0xGRQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-23",
         "title": "Hơn 1,2 tỷ cổ phiếu MBB sắp về tài khoản nhà đầu tư",
         "summary": "Bản tin phân tích về MBB từ nguồn VietnamBiz. Cập nhật ngày 2026-09-26.",
         "category": "biz",
@@ -2077,7 +2083,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-21",
+        "id": "news-MBB-24",
         "title": "MB hoàn tất chào bán hơn 805 triệu cổ phiếu, chạm đỉnh vốn điều lệ 100.000 tỷ đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-09-25.",
         "category": "biz",
@@ -2091,7 +2097,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-22",
+        "id": "news-MBB-25",
         "title": "MBB tiếp tục chào bán 12 triệu cổ phiếu cho nhân sự cấp cao",
         "summary": "Bản tin phân tích về MBB từ nguồn VnEconomy. Cập nhật ngày 2026-09-22.",
         "category": "biz",
@@ -2105,35 +2111,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-23",
-        "title": "Ba “ông lớn” ngân hàng tư nhân đua tăng vốn, sắp gia nhập câu lạc bộ vốn điều lệ 100.000 tỷ đồng",
-        "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-09-11.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-09-11",
-        "source": "Thời báo Tài chính Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdmppb2tOUnJGZlVpdjNGaG9HclVKVWxVbm01V0lhbFB6Z0oyTUgwUDBxMm5YblpHZzJ2dTFnX0NPWGpHNXlNdldXR3RCZW50RHpfbERlRGhXZ3llcXRfbGlKNFpveWZmLU5ZYmJNbXRxYV9iZDZ5eTZjWG0tX1B6dC1nWTdPRHE1X3RwQUlTa0xMUFZvNnlic2VJNkFURmk1RnBCRGYxTm1WLXlxSG9IaFBkX1MxMTl1RC15ano1WTl0anJjMHhVcDdualp3ZHlCNTlPMU1n?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-24",
-        "title": "MBB còn dư địa bứt phá?",
-        "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Diễn đàn Doanh nghiệp. Cập nhật ngày 2026-08-31.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-08-31",
-        "source": "Tạp chí Diễn đàn Doanh nghiệp",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB6c2xkUGQxWlpYbld5RzUyUTVpUWJydE5pd0NzM05fR3BXMjZoZUJPRWU5VlJPZ1MzeEFfVktCaDNYVks3endNVEZFMXNVS2RweHdPbUl5UnIxcVMxdzI4anhjaTlHdC1ZTlBKTzRwMWhaUG10?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-25",
+        "id": "news-MBB-26",
         "title": "Cổ phiếu MBB - Có nên mua? DỰ PHÓNG LỢI NHUẬN cuối năm 2026 & 2027 như thế nào?",
         "summary": "Bản tin phân tích về MBB từ nguồn 24HMoney. Cập nhật ngày 2026-08-25.",
         "category": "biz",
@@ -2147,7 +2125,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-26",
+        "id": "news-MBB-27",
         "title": "Viettel sắp chi hơn 1.000 tỷ đồng mua cổ phiếu một ngân hàng",
         "summary": "Bản tin phân tích về MBB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-08-21.",
         "category": "analyst",
@@ -2161,7 +2139,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-27",
+        "id": "news-MBB-28",
         "title": "Viettel chi gần 1.200 tỷ đồng mua cổ phiếu MBB, vốn điều lệ MB sắp vượt mốc 100.000 tỷ đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-08-21.",
         "category": "analyst",
@@ -2175,7 +2153,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-28",
+        "id": "news-MBB-29",
+        "title": "Cổ phiếu cần quan tâm ngày 20/8",
+        "summary": "Bản tin phân tích về MBB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-08-19.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-08-19",
+        "source": "Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMjEyMW9FVVc5Y193SlZiWVN1cXpPclZ4Z2dwVVRMSWptbl9USHZZQV80VUVXMlQtTWJFMUdBaE1ZRXdUeDhFamFIbTZnU2JnbjR0VjMyT1UzTVluNUJhMTY2VUVZelhOSjh6bWpWWUdIYmxsbFJ4R3ZnR01IZmdtd2Y1MnZTZHfSAYMBQVVfeXFMTzhKbWJHZzczemRMWUI3eDJFLUdKY0R2by1fc3FFVlVYUzhEeTFtN29iMzdjNnoyTzRVSXc1YVliTHRsNzZiS3h3QnQySDRPeG50MlQ3akFGVUNmaGlvN2FWXzdkdExMOTM1WjdXNmFZY0xMTWEwckJrTkdlTXBISlpIZWM?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-30",
         "title": "Cổ đông MB được mua cổ phiếu phát hành thêm với giá 10.000 đồng - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-08-18.",
         "category": "disclosure",
@@ -2189,7 +2181,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-29",
+        "id": "news-MBB-31",
         "title": "Cổ đông ngân hàng nhận cổ tức khủng",
         "summary": "Bản tin phân tích về MBB từ nguồn Báo Tiền Phong. Cập nhật ngày 2026-08-17.",
         "category": "disclosure",
@@ -2203,7 +2195,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-30",
+        "id": "news-MBB-32",
         "title": "MB lập kỷ lục lợi nhuận, vững đà tăng trưởng - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-08-11.",
         "category": "biz",
@@ -2217,7 +2209,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-31",
+        "id": "news-MBB-33",
         "title": "Tuần tới, MB chốt quyền nhận cổ tức 15%, mua thêm cổ phiếu giá 10.000 đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn nguoiquansat.vn. Cập nhật ngày 2026-08-09.",
         "category": "disclosure",
@@ -2231,7 +2223,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-32",
+        "id": "news-MBB-34",
         "title": "Tuần tới, một ngân hàng sẽ chốt quyền nhận cổ tức tỷ lệ 15%, cổ đông còn được mua thêm cổ phiếu giá rẻ",
         "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-08-08.",
         "category": "disclosure",
@@ -2245,7 +2237,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-33",
+        "id": "news-MBB-35",
         "title": "MB bứt tốc hướng tới lợi nhuận 39.500 tỷ đồng, không ngại đặt mục tiêu lớn để tạo động lực phát triển nhanh hơn",
         "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-08-07.",
         "category": "biz",
@@ -2259,7 +2251,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-34",
+        "id": "news-MBB-36",
         "title": "MB chốt quyền trả cổ tức và chào bán cổ phiếu, vốn điều lệ dự kiến vượt 100.600 tỷ đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn MoneyF. Cập nhật ngày 2026-08-05.",
         "category": "disclosure",
@@ -2273,21 +2265,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-35",
-        "title": "MB sở hữu 38 triệu khách hàng, lãi hơn 20.000 tỷ đồng sau 6 tháng",
-        "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Tài chính Doanh nghiệp. Cập nhật ngày 2026-08-05.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-08-05",
-        "source": "Tạp chí Tài chính Doanh nghiệp",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdTk3UW90bVNvdXUxUHZBZGQxY01SMWE1MTJCZ04ta3JQNlFsNlhQeEh2cFhXT1FDZkVSU3hyWkZzbTVfX285LU1lTUtwOE5iR3dwSF9ZTU9SN2x1WlduNnRLdHNQQm9DVFJtU0RkeUVHZGN1Z1NlUHU3SHAzQ1N3WGpTcjRqZEZpWjNBS1RRdEo0LTh5WjY5ZkNGbFFPdmE5YTlKN3cyVmZCMkVFU0lV?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-36",
+        "id": "news-MBB-37",
         "title": "Vì sao khối ngoại đổ tiền mua cổ phiếu MBB?",
         "summary": "Bản tin phân tích về MBB từ nguồn Tạp chí Diễn đàn Doanh nghiệp. Cập nhật ngày 2026-08-04.",
         "category": "analyst",
@@ -2301,7 +2279,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-37",
+        "id": "news-MBB-38",
         "title": "MB chốt quyền chia cổ tức 15%, phát hành chào bán gần 805,5 triệu cổ phiếu giá 10.000 đồng/CP",
         "summary": "Bản tin phân tích về MBB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-08-04.",
         "category": "disclosure",
@@ -2315,7 +2293,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-38",
+        "id": "news-MBB-39",
+        "title": "MB chốt quyền chia cổ tức và chào bán cổ phiếu, nâng vốn điều lệ lên hơn 100,600 tỷ",
+        "summary": "Bản tin phân tích về MBB từ nguồn Vietstock. Cập nhật ngày 2026-08-04.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-08-04",
+        "source": "Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSDFrMzQ4bmZaYWpCbzRwUm5NZHV4SjB3b1FlQmNTQlNVeGRRSjV0SUV4cm9xRWxvenUzdHA3ZjQxd28wYnpEbnc3RnBEMUQyZWxuN0JqM1R5UEZNbXJkWnBMVVdXU0dfTjRqNFNldWVVcUt3ZkhOTDlib3dTZHY1VlFCZzhGeEVNQnROYXJtSUpDRWd6V1FoU05seUtKWG9OQ1dTOV9janJLdk5DZEZLU2FWYTBUdE5BYWNIQWUwNjZmc19j?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-MBB-40",
         "title": "MB sắp nâng vốn điều lệ vượt 100.000 tỷ đồng, cổ phiếu MBB tăng chạm trần",
         "summary": "Bản tin phân tích về MBB từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-08-03.",
         "category": "biz",
@@ -2329,7 +2321,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-39",
+        "id": "news-MBB-41",
         "title": "Một ngân hàng sắp trả cổ tức 15%",
         "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-08-03.",
         "category": "disclosure",
@@ -2343,7 +2335,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-40",
+        "id": "news-MBB-42",
         "title": "MBBank (MBB) sắp chào bán cổ phiếu và trả cổ tức cho cổ đông",
         "summary": "Bản tin phân tích về MBB từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-08-02.",
         "category": "disclosure",
@@ -2357,7 +2349,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-41",
+        "id": "news-MBB-43",
+        "title": "MB lãi hơn 20.000 tỷ đồng, tín dụng tăng 13,2% tiếp sức đà tăng trưởng",
+        "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-08-01.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-08-01",
+        "source": "Thời báo Tài chính Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaXZlUlpOVGJMSDQ4b2QtcEs2djEwSUd6VUYzbDFCSG0zMHVYaFpHUDFMY18zY0dOUm1tc1doY2syZy0tQldNZWpScXhwcFUzWFEydnMzYVpUaUdIXzdOMHhKNHVWMHB4ZWRrSUhjN2ZBa1pfQVpnS0hPTV9oR0NPNFUxNXlVbnJKampxODgyZ1U0aFJ5YXc1YlY0V0RlazlxTE9IRVdDMmJQSHpoY2R3T3owdHg?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-MBB-44",
         "title": "Lợi nhuận MBBank (MBB) vượt 20.000 tỷ đồng bán niên 2026, tín dụng tăng trưởng 13%",
         "summary": "Bản tin phân tích về MBB từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-08-01.",
         "category": "biz",
@@ -2371,35 +2377,49 @@
         "weight": 1.5
       },
       {
-        "id": "news-MBB-42",
-        "title": "Lợi nhuận trước thuế quý 2 của MB tăng 41% nhờ hoạt động kinh doanh chính tăng mạnh",
-        "summary": "Bản tin phân tích về MBB từ nguồn Vietstock. Cập nhật ngày 2026-07-31.",
+        "id": "news-MBB-45",
+        "title": "MB thu về hơn 20.000 tỷ đồng lợi nhuận sau 6 tháng đầu năm",
+        "summary": "Bản tin phân tích về MBB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-07-31.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-07-31",
-        "source": "Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQUswZnJ4N3N3cjNjdlNHa3h3ajlxUHBrdEtuUnFRUktiVHlWOWhrc0lrMFdFLVRQT1ZjeE1zV2x1S0ttSXljenM1d19TWTFYTURENGFEYk1ka041ZTd1MGJtaDBDLXRXVEtCdU9mVDJZdDZEXzNYMHJsdjhRU0hyN29VWDB1M295N1VBdjZFMjhINUVDNEl6Qm5PRVkxbzdDckJIekc1U2RBR2JsS1VvamEzMXFtYlhkWER6YWx6bWN6b051cVE?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-MBB-43",
-        "title": "Dòng tiền kinh doanh MBBank bất ngờ âm tới 53.000 tỷ đồng, nợ xấu 17.797 tỷ",
-        "summary": "Bản tin phân tích về MBB từ nguồn Báo Nông nghiệp và Môi trường. Cập nhật ngày 2026-07-31.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-07-31",
-        "source": "Báo Nông nghiệp và Môi trường",
-        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbHpOQTU0RWhZejB2V0FacHhxUEt5QkFEdEZLQUFpS1c5eUNqU0NIdFZkNmJIeFFKS3p2Q2pwWFpIOU53T2pScy1odTBlOFdqeVRsN3R4U0xzalg4TjZrNE1rSl9NcGkzUWUwa1pjR0pCTVBBeEoxTzZrV3E4TDd3UlN6bXptU0dhdi03dUw4bE1OOWdQVFpHSU9rSGJ2N194d2FtSG1lcjdjdl90NXVzY0duaGRVeUk?oc=5",
+        "source": "Mekong ASEAN",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZnVySG9TM3kyNVJzRjJDZ2FoSEtFUVUzblRmQmJFX19FU0FOdkFZSkw4clBUVFVHejA4Q3VVM3NsT1BPMDNwOWQwRl9YSGc0czJycWM4Tk04VEhyV0YyaTk4eUdqc3hjR1M1eGpwRGlLNkNMbVRQT3loVlBqNUJLVkJsQ0xmdmRUOGRpbmR3WlVUd1hyQmc?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-MBB-44",
+        "id": "news-MBB-46",
+        "title": "Lợi nhuận trước thuế quý 2 của MB tăng 41% nhờ hoạt động kinh doanh chính tăng mạnh",
+        "summary": "Bản tin phân tích về MBB từ nguồn Fili.vn. Cập nhật ngày 2026-07-31.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-07-31",
+        "source": "Fili.vn",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLWR1by1rS3JuYVNhTzJ0WDdjUXl0aW9WYk1iVkpORjRqSHNpNFRPdU4zTlRTRVQ1SVRMRnBZWlJDSDQwR2xPWjlkeDc1M0JMQ24zbEZKWlFoN0htOFlBYUVNR3d0N0E5TTd6XzkxMjAwdGdtaWdwVUFVOXhjVTM0Z2R0WDB0alFyVy1tTjVqQlNiRWowaEdVcGRPNzVRcWpxX2xOaldkb2xUTFRWNVRpSEkwTXMxMi15bkwxTU9kUQ?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-47",
+        "title": "MB lãi hơn 20.188 tỷ đồng sau 6 tháng đầu năm 2026, tăng hơn 27% so với cùng kỳ",
+        "summary": "Bản tin phân tích về MBB từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-07-31.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-07-31",
+        "source": "Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPLWJBOXRjaXpBd3FuU2U3VDI2STJSUllyaG0yMHJJOFJoWWJOMjdETTBVbS1Kb1dwaVVabEZHcTRPVUV3am03a3BDUi03TVFaUHB4dlp1cDE1YTZTNDNhVjd0d0VhU0VtWGVka0xid2otSDFrTUJYSnh6T2tfU081SmJQTnkwLWFjTUx5MUg4Z01UeVlTM1hScjBkWjJhUkJTcXdFOTRRUE4tSUtIdU5tMjV1ajVnTGVEODMwa0psaUVhbmhf0gHAAUFVX3lxTFBHUXA1T2ItdGoyMFYwZjFvZmVXWjg2aFg1Vk5HTDgxZnl6YlRsU0ZyR2N5VTMxQkdfUV9OVWFBd0QwQmVnNTZZdE0zcGg1b01lYXpUbk00RmpiYUxsUEZrOHZqRkgtYUhYQ3BiREYwZktZNlRGUXI3SloxS0M1WmR4SlFmaURGTkt2b0NnMHBuVDlrSlNLOTB4OFphZHk0anJZZGxhb3pVQkhPMUN4T25RNGNmbUhkQS1NT0NSajhTRQ?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-MBB-48",
         "title": "Cổ đông ngân hàng sắp nhận nghìn tỷ đồng tiền mặt",
         "summary": "Bản tin phân tích về MBB từ nguồn Báo Dân trí. Cập nhật ngày 2026-07-07.",
         "category": "biz",
@@ -2413,7 +2433,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-MBB-45",
+        "id": "news-MBB-49",
         "title": "Một ngân hàng lớn dồn dập trả cổ tức, chào bán cổ phiếu",
         "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-07-07.",
         "category": "disclosure",
@@ -2427,7 +2447,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-MBB-46",
+        "id": "news-MBB-50",
         "title": "MB sắp trả cổ tức bằng cổ phiếu, chào bán hơn 805 triệu cổ phiếu để tăng vốn vượt 100.000 tỷ đồng",
         "summary": "Bản tin phân tích về MBB từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-07-06.",
         "category": "disclosure",
@@ -2439,66 +2459,10 @@
         "sentimentValue": 1,
         "impact": "Rất cao",
         "weight": 2.0
-      },
-      {
-        "id": "news-MBB-47",
-        "title": "Tuần tới, Ngân hàng Quân đội (MB) sẽ lăn chốt trả cổ tức tiền mặt cho hàng trăm nghìn cổ đông",
-        "summary": "Bản tin phân tích về MBB từ nguồn CafeF. Cập nhật ngày 2026-07-05.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-07-05",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaG1yRXFzUW90WEFUWFdmc2Q3ZTZTZlZrc1pJRVJ2VW02alB4c1hWUExDblJZYjdaZVlZS3dTSEJ6U2NqV2ZmYlc1LVZUSGpsc2tBTTNpVTFQQ0RpYWRkSmRQUWJaYklTbXA4ZmtzY1NaOGdta3MybEh5MGNqR1BSaVRfblJqVnM4WGpXdHlyamNZWnVtX0xkblRHeE1CWWNTaFpuRDZuWlh4ZjVPV0x3cm1iSkdqd3RzQnIxZ3BBdWxXZ0lSaTBYTG1n?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-MBB-48",
-        "title": "MB chốt ngày trả cổ tức tiền mặt 10%, cổ đông sắp nhận hơn 8.000 tỷ đồng - Vietnam+ (VietnamPlus)",
-        "summary": "Bản tin phân tích về MBB từ nguồn Vietnam+ (VietnamPlus). Cập nhật ngày 2026-07-02.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-07-02",
-        "source": "Vietnam+ (VietnamPlus)",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQVdYMzFCRnpEbURENnJuMWtnV2xZR1NscjRPbVIxcUUxUTZtbXJCakh5V3RBZTUxc0F4M3lkUV9JQldqQ3RlMklsSlF5WkVPQlVhWFlKUW05TXc5b3dmZmg3eWxVYlpIUk9vMlNOcElxZzNMVHNhZy1qakQ1bi1HTVpqbk9ZU1JyQlVPNF9UdU1oOGdPc1FlcjdsUmx3VGVqMHlYbE1QTXlfaXVhbHBmWjNn?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-MBB-49",
-        "title": "MB chốt ngày trả cổ tức tiền mặt 10% năm 2025",
-        "summary": "Bản tin phân tích về MBB từ nguồn Báo Công Lý. Cập nhật ngày 2026-07-02.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-07-02",
-        "source": "Báo Công Lý",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQbC1OR2pFeFNsVmdzTDJYSVFuZHM0TDZhME9McWl0dGJDQWs0dVZySkoxanh3cXpRZEptaUgyc1lWazJPR2xVM0o5THpxaV9tZFdwNHc3V2gwZkV3OS0wMzRadWdCU2Y3NzE5cUhjQklQMml3TmlYc2ZNMV9HWm9Da3VZbw?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-MBB-50",
-        "title": "MB sắp chi hơn 8.000 tỷ đồng cổ tức tiền mặt cho cổ đông",
-        "summary": "Bản tin phân tích về MBB từ nguồn Mekong ASEAN. Cập nhật ngày 2026-06-30.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-06-30",
-        "source": "Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR2VVS3U4LWNfWG5WdC1IcU5DdGVrVjhRWFFlR0Q0dHlkYUhNbk5lOTR1ZHUwaWVSZWphSllzOEZkRHl5b1MzWUVyS3YzVG9ZZUhZRTZOblJWOElhUXpmMnpiNEdNR3pNbDRQTVIwajQ0VExVOTJjUFNhMXpmMVU3eHRvdmswUFI5ek1EV21sUkJjS0E?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
       }
     ],
     "sentiment": {
-      "score": 44.4,
+      "score": 42.2,
       "verdict": "BULLISH",
       "verdictText": "Tích Cực (Dòng thông tin ủng hộ xu hướng tăng)",
       "verdictBadge": "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
@@ -2507,9 +2471,10 @@
       "bearishCount": 0,
       "totalCount": 50,
       "categoryScores": {
-        "biz": 39.4,
+        "biz": 46.5,
         "analyst": 20.0,
-        "disclosure": 54.4
+        "disclosure": 42.2,
+        "sector": 0.0
       }
     },
     "tldr": {
@@ -2528,7 +2493,7 @@
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "+44.4",
+          "value": "+42.2",
           "type": "positive"
         },
         {
@@ -2537,6 +2502,21 @@
           "type": "positive"
         }
       ]
+    },
+    "aiNewsAnalysis": {
+      "overallSentiment": "Tích Cực",
+      "sentimentScore": 60,
+      "executiveSummary": "Dòng chảy thông tin báo chí 30 ngày qua của MBB duy trì sự ổn định, tập trung vào kết quả kinh doanh và hoạt động vận hành.",
+      "catalysts": [
+        "Tiến độ các dự án trọng điểm và kế hoạch chi trả cổ tức."
+      ],
+      "keyRisks": [
+        "Biến động giá nguyên vật liệu và sức mua thị trường."
+      ],
+      "catalystTimeline": "Trung hạn (3-6 tháng)",
+      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
     }
   },
   "beneishMScore": {
@@ -2775,6 +2755,80 @@
       "latestCfo": -12063.0,
       "latestCapex": 797.0,
       "constructionInProgress": 1198.0
+    },
+    "aiAuditComment": {
+      "auditVerdict": "Cần Lưu Ý Kế Toán",
+      "forensicDiagnosis": "Hệ thống kế toán pháp y ghi nhận Beneish M-Score đạt -1.64. Báo cáo tài chính phản ánh đúng chuẩn mực, không có dấu hiệu thao túng trọng yếu.",
+      "dupontEarningsQuality": "Chất lượng lợi nhuận ổn định, cơ cấu ROE được hỗ trợ bởi hiệu quả kinh doanh cốt lõi thay vì lạm dụng đòn bẩy tài chính quá mức.",
+      "auditorChecklist": [
+        "Theo dõi kỳ thu tiền bình quân và trích lập dự phòng phải thu.",
+        "Kiểm tra tiến độ tài sản dở dang dài hạn."
+      ],
+      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
     }
+  },
+  "aiDeepDive": {
+    "thesisHeadline": "Luận Điểm Đầu Tư MBB: Định Giá Hợp Lý, Biên An Toàn 49.3%",
+    "cfaSummary": "MBB ghi nhận thị giá 18,500 đ so với giá trị nội tại hội tụ 36,510 đ (Biên an toàn MoS: +49.3%, Upside kỳ vọng: +97.4%). Doanh nghiệp duy trì nền tảng tài chính ổn định và vị thế ngành vững chắc.",
+    "valuationConvergenceAnalysis": "Mô hình hội tụ 10 phương pháp định lượng xác lập giá trị hợp lý 36,510 đ. Với thị giá hiện tại 18,500 đ, cổ phiếu mở ra biên an toàn 49.3% bảo vệ vốn trước các biến động thị trường.",
+    "financialHealthCheck": "Cấu trúc vốn lành mạnh, đòn bẩy tài chính trong ngưỡng an toàn và hệ số thanh toán bảo đảm tính thanh khoản kinh doanh.",
+    "growthAndMoatAnalysis": "Duy trì con hào kinh tế vững chắc với năng lực cạnh tranh cốt lõi, tỷ suất sinh lời trên vốn vượt trội chi phí vốn bình quân WACC.",
+    "catalysts": [
+      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
+      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
+      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
+    ],
+    "coreCatalysts": [
+      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
+      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
+      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
+    ],
+    "downsideRisks": [
+      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
+      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
+      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
+    ],
+    "investmentRisks": [
+      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
+      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
+      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
+    ],
+    "actionStrategy": "Khuyến nghị MUA GOM TÍCH LŨY. Nhà đầu tư có thể giải ngân từng phần (DCA) khi thị giá tiệm cận hoặc nằm dưới vùng mua an toàn 29,200 đ và cân nhắc chốt lời từng phần quanh ngưỡng mục tiêu 38,300 đ.",
+    "recommendation": "MUA GOM TÍCH LŨY",
+    "convictionScore": 85,
+    "targetHorizon": "12 - 24 Tháng",
+    "safeBuyZone": 29200.0,
+    "takeProfitZone": 38300.0,
+    "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+    "provider": "offline-heuristic-engine",
+    "model": "Quantitative Deterministic Heuristic v4.0"
+  },
+  "dividendSustainability": {
+    "aiDividendAudit": {
+      "safetyRating": "Cần Theo Dõi (Borderline)",
+      "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
+      "trapRiskLevel": "Trung Bình",
+      "capitalAllocationScore": 6.5,
+      "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
+      "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
+      "redFlags": [],
+      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
+    }
+  },
+  "aiDividendAudit": {
+    "safetyRating": "Cần Theo Dõi (Borderline)",
+    "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
+    "trapRiskLevel": "Trung Bình",
+    "capitalAllocationScore": 6.5,
+    "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
+    "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
+    "redFlags": [],
+    "updatedAt": "2026-12-05T11:45:35.374817+00:00",
+    "provider": "offline-heuristic-engine",
+    "model": "Quantitative Deterministic Heuristic v4.0"
   }
 }
