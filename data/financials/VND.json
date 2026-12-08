@@ -2,7 +2,7 @@
   "_meta": {
     "symbol": "VND",
     "companyName": "VNDirect Securities Corp.",
-    "updatedAt": "2026-12-05T11:41:45Z",
+    "updatedAt": "2026-12-08T00:14:31Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
@@ -17,9 +17,9 @@
     "pcfFairPrice": 60041,
     "psFairPrice": 2356,
     "consensusFairValue": 9907,
-    "marginOfSafety": -36.3,
-    "upside": -26.6,
-    "consensusDiffPercent": -26.6,
+    "marginOfSafety": -35.3,
+    "upside": -26.1,
+    "consensusDiffPercent": -26.1,
     "valuationRating": "🔴 SELL",
     "valuationRatingText": "Định giá đắt đỏ (> 15% Fair Value)",
     "valuationRatingBadge": "bg-rose-600 text-white",
@@ -32,7 +32,7 @@
         "cleanName": "Benjamin Graham",
         "value": 12055,
         "targetPrice": 12055,
-        "diffPercent": -10.7,
+        "diffPercent": -10.0,
         "weight": 0.017,
         "baseWeight": 0.05,
         "suitability": 0.35,
@@ -61,7 +61,7 @@
         "cleanName": "P/E Chuẩn Hóa",
         "value": 15169,
         "targetPrice": 15169,
-        "diffPercent": 12.4,
+        "diffPercent": 13.2,
         "weight": 0.13,
         "baseWeight": 0.13,
         "suitability": 1.0,
@@ -87,7 +87,7 @@
         "cleanName": "P/B Ngành & Gordon",
         "value": 7148,
         "targetPrice": 7148,
-        "diffPercent": -47.1,
+        "diffPercent": -46.7,
         "weight": 0.22,
         "baseWeight": 0.22,
         "suitability": 1.0,
@@ -116,7 +116,7 @@
         "cleanName": "DCF Đa Giai Đoạn",
         "value": 134939,
         "targetPrice": 134939,
-        "diffPercent": 899.5,
+        "diffPercent": 907.0,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -141,7 +141,7 @@
         "cleanName": "Chiết Khấu DDM",
         "value": 7962,
         "targetPrice": 7962,
-        "diffPercent": -41.0,
+        "diffPercent": -40.6,
         "weight": 0.25,
         "baseWeight": 0.25,
         "suitability": 1.0,
@@ -164,7 +164,7 @@
         "cleanName": "FCFF Doanh Nghiệp",
         "value": 125131,
         "targetPrice": 125131,
-        "diffPercent": 826.9,
+        "diffPercent": 833.8,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -198,7 +198,7 @@
         "cleanName": "FCFE Cổ Đông",
         "value": 110609,
         "targetPrice": 110609,
-        "diffPercent": 719.3,
+        "diffPercent": 725.4,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -222,7 +222,7 @@
         "cleanName": "Residual Income RIM/EVA",
         "value": 5854,
         "targetPrice": 5854,
-        "diffPercent": -56.6,
+        "diffPercent": -56.3,
         "weight": 0.18,
         "baseWeight": 0.18,
         "suitability": 1.0,
@@ -247,7 +247,7 @@
         "cleanName": "Book NAV / P/B Chuẩn Hóa",
         "value": 16010,
         "targetPrice": 16010,
-        "diffPercent": 18.6,
+        "diffPercent": 19.5,
         "weight": 0.17,
         "baseWeight": 0.17,
         "suitability": 1.0,
@@ -396,7 +396,7 @@
         "p50": 11.0,
         "p75": 11.95,
         "mean": 11.64,
-        "current": 9.79,
+        "current": 9.72,
         "yearsUsed": 4
       },
       "pbBand": {
@@ -451,9 +451,9 @@
           "key": "pe",
           "label": "Hệ số P/E",
           "unit": "x",
-          "current": 9.79,
+          "current": 9.72,
           "sma5y": 11.64,
-          "deltaPct": -15.9,
+          "deltaPct": -16.5,
           "status": "Cải thiện rõ rệt",
           "badgeColor": "text-emerald-500 font-semibold",
           "invertLogic": true
@@ -603,25 +603,16 @@
         }
       ]
     },
-    "impliedFcfYieldPrice": 90971,
-    "aiConvergence": {
-      "convergenceHeadline": "Hội Tụ Định Giá VND: Giá Trị Hợp Lý 9,907 đ",
-      "divergenceExplanation": "Các mô hình định giá chiết khấu dòng tiền (DCF, FCFE) và bội số thị trường (P/E, P/B) có sự phân hóa phản ánh chu kỳ tái đầu tư vốn CapEx của doanh nghiệp.",
-      "sensitivityStory": "Khi chi phí vốn WACC biến động ±1.5%, giá trị nội tại dao động trong biên độ an toàn, bảo vệ vị thế nhà đầu tư.",
-      "preferredModelRecommendation": "Ưu tiên mô hình P/E trung vị chu kỳ kết hợp DCF 3 kịch bản.",
-      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
+    "impliedFcfYieldPrice": 90971
   },
   "financialRatios": {
     "valuation": {
-      "pe": 9.79,
+      "pe": 9.72,
       "pb": 0.98,
-      "ps": 4.03,
+      "ps": 4.0,
       "pCf": 1.4,
-      "evEbitda": 6.6,
-      "dividendYield": 3.7
+      "evEbitda": 6.5,
+      "dividendYield": 3.73
     },
     "profitability": {
       "roe": 6.05,
@@ -673,6 +664,24 @@
   },
   "corporateEvents": [
     {
+      "date": "2026-12-07",
+      "type": "Phát hành / Tăng vốn",
+      "content": "AFIEX (AFX) chốt quyền phát hành 45,5 triệu cổ phiếu, dự nâng vốn lên 805 tỷ đồng",
+      "ratio": "—",
+      "value": null,
+      "source": "Báo Công Luận",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNTJzMWh5T2JoQ05RQ0tzb2R3UmlKU2hUYVVQNlVnT21ZRW9VUkFzTk5GRlJxN3c1SWFySVZad2FnUUE1eVptcHJNb2dwcUtEQzR4aG9PLVItSkt0am9YQ2JXZVE4VDRKTjRUVFZ6c0phaEpwQzhWek1fcmtvMUFDc0VJWE1MZEJmNldscDc0anVNV21wVzBWMVBlM3hOWUxPNXU5Q0Q5Qm92T3o3N2I3cy10TQ?oc=5"
+    },
+    {
+      "date": "2026-12-05",
+      "type": "Phát hành / Tăng vốn",
+      "content": "Vietcombank chào bán cổ phiếu giá 49,815 đồng/cp, 6 nhà đầu tư chi gần 18,000 tỷ đồng",
+      "ratio": "—",
+      "value": null,
+      "source": "Vietstock",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS0R4NGxOWUZSY3hmZHk1S2NYR1UxVTZFekVqVHNXVC1zRXRRZGxNalM3aDYteTZWTlNvaXBvNzRyWHBRRjhVcWpPOHdQSlVlWTN6cXVWeEdJc01kTWFmTnl6aXpqY3VzUjVCN2d6Z2QyYUZoeWhtNFA3YldyY20tTUxXcjRfS2ZvR21tTXh1ZE1ra1ZadGhIX1lORHBnaF84V3ROSDZnS2laakxlZkdNclNWTzFHX1BWdUZLcU45dUZ3WDVy?oc=5"
+    },
+    {
       "date": "2026-12-03",
       "type": "Cổ tức cổ phiếu",
       "content": "BIDV chốt ngày trả cổ tức bằng cổ phiếu, vốn điều lệ dự kiến tăng lên gần 91.800 tỷ đồng",
@@ -691,13 +700,31 @@
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRmJscDdBVGU4ZE9SOWk0anlZRzhucXM2eHpvSHVSaE9ZVUoyX0RMQWN6Rl9kV21wNVRCem8tRmx5cVJFU3pHNUdrY0t0bU12RU9KdlI4dzdzWVl2VWVNQTUxXzJmM2F6djZNYi1uU0ZLczRHWHhGdGZIb3h2Z1BwRXJvdFEwRGpRQkE?oc=5"
     },
     {
-      "date": "2026-11-13",
+      "date": "2026-11-23",
       "type": "Cổ tức cổ phiếu",
-      "content": "FPT Telecom sắp chi gần 1.500 tỷ đồng trả cổ tức, Bộ Công an nhận hơn 741 tỷ đồng và hàng chục triệu cổ phiếu thưởng",
+      "content": "BIDV dự kiến phát hành gần 1,4 tỷ cổ phiếu để trả cổ tức, tăng vốn thêm gần 14.000 tỷ đồng",
       "ratio": "10%",
       "value": null,
-      "source": "CafeF",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNa205V2twaEtod0V2dEZwZXdQSjBITDZVLWJDNzdLd3VqS2NHTEtiRFVPdVVQSnJIUVlER3VueDFYSC01TFd2dmJTNXIyR3VvVFdRTTlnZDYtVzJSSFVxc0VBVTRtX2g5TEdrZW1BcWhSeUNhb2ZKUEQ0TjY5THBremVTMFNPODNXamVpc0lHajFWM05Ydnd2T0c4YVFmSEZXU183T2VLRWVyeDZkN1NEdE5SUW5mZzZiWTFtYkhvTGcxRE9PYWY1bmZTWVVhTDJUNmRFNG9jYjktdTFNMTBTc3dWMEhONXZLWUE?oc=5"
+      "source": "thitruongtaichinhtiente.vn",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSzhKc19FNkhvUGJhODRUcmRrUE1RdUZjdVhKNTZQZWpoR2NReXFlbU1ldnBGSWxTWDNTNVhjRjU4Z3lIYmdJbTROajlIdHZoVE9tcDNhQVVIYWxKVE53MzhtcWpmZW84LWVpTXNpWUI5cmtpN3VWNUhhczFMb1pjM29HREpUbmFuN1VQN1AzWmZSVUZlVHVvWlZPdUNmNEtDOHFCN0hnSmF2MTBzQVdyVk01Sk4xcHZ6Q2lIcWVwVV9PSXFScDBhcTB6S0FvaUZJ?oc=5"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "Phát hành / Tăng vốn",
+      "content": "ABBank (ABB) phát hành gần 200 triệu cổ phiếu thưởng, lợi nhuận 9 tháng vượt 4.300 tỷ đồng",
+      "ratio": "—",
+      "value": null,
+      "source": "Báo Pháp Luật Việt Nam",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQLWo3S19fTUk4ZDJPa3BVNVhEUG1PYU82Wm1RWXkzbkpWN2FUMld4d3E0QUtRaHlsZW9lUldVaFBZNFlsanBlSVRwX2szeldTVGsxV0pJOG8zR1VYR0pQV1k2OFlFS0pydVRrUW1IYXJGaS1oWmpsU0xxZ0E1aDNINlJZRmtwTExQZzZTR2FPSEN6ZUhkRFNocWdJVS1ZdUVjRXI4Y0NHbzkteUtjU2l4V2ZkMnV4bm43ajBQRUxZZmtVQUE?oc=5"
+    },
+    {
+      "date": "2026-11-15",
+      "type": "Cổ tức cổ phiếu",
+      "content": "Tôn Đông Á (GDA) sắp phát hành thêm hơn 14,9 triệu cổ phiếu để trả cổ tức năm 2025",
+      "ratio": "10%",
+      "value": null,
+      "source": "Tin nhanh chứng khoán",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY0dGOWR1R3ZEOUI2ejlwZ3l2dHB0M3ZzNDY1X1lxNUctNlVYMVdpNzR4YzI2N1RDM00wSWcyOVFsdEd6c0dCVlI0OEhUdXhLSzJReFdRSEdSTGdkWVhGNGNfdEVxb0M2LWtTTEZjWlBzYno5aGQ4MzJadjVFdHZZVlU0QmYybmZRWEVGam1EamhISWY0ZEhheURveEdsc1NOQ0d0azRkV2dmdnZTZDVpVk9EQTRnVlItVlBMSXFrbzJSVU05OTRqbtIBxAFBVV95cUxNcXRSdDNLZHI4a0hYai1DYkdWNENHZ3l2QmJnZ1ExcVRvVkliNWtqRnJNbXpkWW44TmJOWVpLTmVtWHFQcWRud1VmVERlUHgyY1ItX1NER2s2eHBVRHBHOEo2Wjc1b0o0bHNweFRLYkl2bnRCN2ZsS1NPaUQtbmhaRzhvTURJd01CNUJTZ2huWUdjR1FUMnAzQ2ZTN1JUMzllQzcyaDZfZFlkcWxRNndBVFZPZHVqREQ4M1kxdEdGUW15aFRn?oc=5"
     },
     {
       "date": "2026-11-11",
@@ -707,15 +734,6 @@
       "value": null,
       "source": "VIETTIMES",
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVmVWZmtpNDd5QXNUNTB1M1BCcDgxOUhVZDZYUDIzV3lkelhyZlk4MzU4UUVTLUdsMFlRaEVmbl9tQUxNMUZXOTUySjZfVHBqQXBUZWFXcmdHZkpUNUhHaHQ3T0JvN1EtaDNBZURYekxGQXlJYzgyVGFTZi1PdjJ6Q1lsUW1fUERiOHBDQlpFRktBRU1ySml0V290dk9vSzRObThJZlZjRW5haGtoZGNpYUtnX19WRS1CZWhYWg?oc=5"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "Đại hội cổ đông",
-      "content": "Nhiều doanh nghiệp lớn sắp đại hội cổ đông bất thường",
-      "ratio": "—",
-      "value": null,
-      "source": "CafeBiz",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzNsTGh4X3VhRDRVUVJLTHZhbmhvb1hJUGtlb2x0bl9nSnNYdFJrY2cyN00wZnlJVU1peFdlbGlXeEJFZWJfdmxlV2VwQTFOeVhPczFCM3NqaGdQSGc3ZGVZNHJTanhqOTg2RHJHUmNZbjc2VnA0U1lKa0FTOXJCVC16Q1JaLVh2dU9LRGNzQWNjY2gyVzg3b1ljZw?oc=5"
     },
     {
       "date": "2026-11-06",
@@ -745,6 +763,24 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZVduYzE0dWtPSlZPYm81RHJrTUVBbF9EdlV0d044LVFfdC1hRjhIS0tKRlVRSjROblBLZGVaR3N2cHotdllPQ0RWcE9DM2tMR1BLVWk4dFVFYVo4ejE2WlpvZnp4TkNHT0RuSHdFcG1UekY1OWQ4ZWd5VmQ0dXpXSy1SeG5UYnVNVEJGTHVaNzZBZWM?oc=5"
     },
     {
+      "date": "2026-10-21",
+      "type": "Đại hội cổ đông",
+      "content": "PNJ tăng trần lên 19.750 đồng, chờ quyết định lớn tại đại hội bất thường",
+      "ratio": "—",
+      "value": null,
+      "source": "Báo VietNamNet",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenlpMGYwbFFaZm5MazhHaXZYbWVIdV9YMXhNRG1HVnYtVnBLN1VMeXMxenc1ZG5SdFlwNjE5TTZtMnFWUGVIM205dGRRMG5VaE9ha2xpVDNIWHVPcGV2eDcyNGdxS05nSHJtYkxyWTB3RTIxdEZCb0NjQmdyWTJtTVZ5Vk9ZWlVjdUJ5Y3k2ajRKNVlLMWtsWUt2RTJMVlVsLVV3MlVPOUFOZw?oc=5"
+    },
+    {
+      "date": "2026-10-04",
+      "type": "Cổ tức tiền mặt",
+      "content": "Lịch chốt quyền cổ tức tuần 5-9/10: Cổ tức tiền mặt cao nhất 6.500 đồng/cp",
+      "ratio": "10%",
+      "value": 500,
+      "source": "Thuonghieucongluan.com.vn",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdXgzZnlMTWVISEN5eUZYazQwdE50d3Z0aF95bHNkOW1TUndpOWtWNHE3bjRFeEVjMzVfcTZYeERqME5wem1EcFZ0X1NmOVZBNk5LOERZTHJfQmJaWHhvRE9Dc1lNdWduVV9qeURSd2lJbWRsQVk4cFFRMTV2UFp3V1diVlNDU1JTVEY0MHRaTVBOSFJSUGhzNFV0N0ZqaUZtTVdrZEEtWG1wUEluQmdrR2E1TklmVVY2WFQ4Mw?oc=5"
+    },
+    {
       "date": "2026-09-30",
       "type": "Cổ tức tiền mặt",
       "content": "SHS dự kiến chi gần 450 tỷ đồng trả cổ tức tiền mặt",
@@ -754,22 +790,22 @@
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVS03VTF0NlNxMmh1V1RxZHg5aXl2V1ZwWnlyUjVfME1GbVU3eWNJWjBCSU1SZXBBaW9kSFdzNHFnaUVNRXhPd01zTFRScXJOR2phT3Y4SWV4ZGtNWC05SlpaMVFSTU9yNU1ZOTU5bG5ac1FmZFdSWms5T3JnVTBpUXBPdF90Qld5T3N0RlhjSVZWcTMzMS11RHN5aVFFUQ?oc=5"
     },
     {
-      "date": "2026-08-13",
-      "type": "Cổ tức cổ phiếu",
-      "content": "Cổ đông VIX sắp nhận cổ tức bằng cổ phiếu tỷ lệ 5%",
-      "ratio": "10%",
-      "value": null,
-      "source": "thitruongtaichinhtiente.vn",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdm1qMFBpWm1TcXNrdEI3ZXViTkVMR3FJM2ZSUXFrYTFQSmNybmlhR3ZlREFQN2dVaVpUVExNcTFwTUtBaDhuNndZMlpyTVZTbEdsaG1sbG5SaGpDakllQ293S1o5ejVyeFc3N2JObEljay1nb1pGM0hBWWlNSHRmY2c2WHM4ZmVDY1FTdmN5U2FlOEJILXVPWjJfWQ?oc=5"
-    },
-    {
-      "date": "2026-07-22",
-      "type": "Đại hội cổ đông",
-      "content": "Eximbank sắp bầu bổ sung dàn lãnh đạo mới tại Đại hội đồng cổ đông bất thường",
+      "date": "2026-09-25",
+      "type": "Phát hành / Tăng vốn",
+      "content": "MB hoàn tất chào bán hơn 805 triệu cổ phiếu, chạm đỉnh vốn điều lệ 100.000 tỷ đồng",
       "ratio": "—",
       "value": null,
       "source": "Thời báo Tài chính Việt Nam",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaXdkMS1rNkdsX3Z4LW9mQUphTzM3TkxBdE45dHVZU3VkbWQ3TE4wcS1VVTdxQXpBczlfU1FvTkowSnZnb2llbWpBZldKVDZCNjhzN1dkaE12OEFfUDlSdjZaWXd4WG84clE4UHVIMWR4UzVvamZ0dlVrYUNocmFWRXh4dElrWExaQ1lfajVnTjB3T1ZUT3A1WUU5Wk8zaEZKOHVKY1BvTGJiVDIxRVUzRmpLOXl5QWxFN3JKSzRpTm8?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTjhCczBOQVJTVnRIb2RuTEw5UzhaUnhMdlUyT1hVWnlocVU2Zkc3bHNONEExRFlNaVNZLWVfYm5rb2RjdTNjeU9JZ2c5ZkpFQXB1Z2ozRTlmZzJfVVJ2emxQQi1lZzhYd1ZJSUtSRTAzYXhnZXVzX1VLd1REZl9CWlRQXzFicU5fV0ljVlZRTWJ6TEFtQnNuMXhXN0taVGIzOWFBOENOaG1sWHFxbmNTRktwS2ZnLVk1dnJmYUJONzJBLXk0eHc?oc=5"
+    },
+    {
+      "date": "2026-09-08",
+      "type": "Cổ tức cổ phiếu",
+      "content": "Chứng khoán Kỹ Thương (TCX) chia cổ tức tỷ lệ 5:1, vốn điều lệ sắp vượt mốc 33.000 tỷ đồng",
+      "ratio": "10%",
+      "value": null,
+      "source": "Báo Pháp Luật Việt Nam",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUlUwMzI5TTFwYU5xRThUUWZUYm1iOHFiX3lyamZLUEU2V0tMSTZaNkNIcllMUHIyd3BtM0tqZVlhMVJpQ1FndGhZdXFEVG5WZTdIa1lsWFVMXzlYX2JvakFnWFo1dUFjQWNTZWw4UF93QVNPMjhKZGd2RWZXQzNsOUpkWGFRbmExTG5jMGwyYTVkY291LWVjNW9GTWwzU01SdzY3WVc0UF8yZ2NqeXQ1R3UyVEExQnhCUmJBa0lORGdGV0k?oc=5"
     }
   ],
   "shareholders": [
@@ -1570,7 +1606,7 @@
           "priceHigh": 13130,
           "priceMid": 13015,
           "volume": 46427800.0,
-          "volumePercent": 7.1
+          "volumePercent": 7.2
         },
         {
           "index": 1,
@@ -1578,15 +1614,15 @@
           "priceHigh": 13360,
           "priceMid": 13245,
           "volume": 87392500.0,
-          "volumePercent": 13.4
+          "volumePercent": 13.6
         },
         {
           "index": 2,
           "priceLow": 13360,
           "priceHigh": 13590,
           "priceMid": 13475,
-          "volume": 51813800.0,
-          "volumePercent": 7.9
+          "volume": 56048100.0,
+          "volumePercent": 8.7
         },
         {
           "index": 3,
@@ -1594,7 +1630,7 @@
           "priceHigh": 13820,
           "priceMid": 13705,
           "volume": 67317100.0,
-          "volumePercent": 10.3
+          "volumePercent": 10.5
         },
         {
           "index": 4,
@@ -1602,7 +1638,7 @@
           "priceHigh": 14050,
           "priceMid": 13935,
           "volume": 100770600.0,
-          "volumePercent": 15.5
+          "volumePercent": 15.7
         },
         {
           "index": 5,
@@ -1610,7 +1646,7 @@
           "priceHigh": 14280,
           "priceMid": 14165,
           "volume": 31472400.0,
-          "volumePercent": 4.8
+          "volumePercent": 4.9
         },
         {
           "index": 6,
@@ -1618,7 +1654,7 @@
           "priceHigh": 14510,
           "priceMid": 14395,
           "volume": 84069500.0,
-          "volumePercent": 12.9
+          "volumePercent": 13.1
         },
         {
           "index": 7,
@@ -1626,7 +1662,7 @@
           "priceHigh": 14740,
           "priceMid": 14625,
           "volume": 58329000.0,
-          "volumePercent": 8.9
+          "volumePercent": 9.1
         },
         {
           "index": 8,
@@ -1634,15 +1670,15 @@
           "priceHigh": 14970,
           "priceMid": 14855,
           "volume": 95670600.0,
-          "volumePercent": 14.7
+          "volumePercent": 14.9
         },
         {
           "index": 9,
           "priceLow": 14970,
           "priceHigh": 15200,
           "priceMid": 15085,
-          "volume": 28558900.0,
-          "volumePercent": 4.4
+          "volume": 16031500.0,
+          "volumePercent": 2.5
         }
       ],
       "poc": {
@@ -1651,7 +1687,7 @@
         "priceHigh": 14050,
         "priceMid": 13935,
         "volume": 100770600.0,
-        "volumePercent": 15.5
+        "volumePercent": 15.7
       },
       "hvn": [
         {
@@ -1660,7 +1696,7 @@
           "priceHigh": 13360,
           "priceMid": 13245,
           "volume": 87392500.0,
-          "volumePercent": 13.4
+          "volumePercent": 13.6
         },
         {
           "index": 4,
@@ -1668,7 +1704,7 @@
           "priceHigh": 14050,
           "priceMid": 13935,
           "volume": 100770600.0,
-          "volumePercent": 15.5
+          "volumePercent": 15.7
         },
         {
           "index": 6,
@@ -1676,7 +1712,7 @@
           "priceHigh": 14510,
           "priceMid": 14395,
           "volume": 84069500.0,
-          "volumePercent": 12.9
+          "volumePercent": 13.1
         },
         {
           "index": 8,
@@ -1684,7 +1720,7 @@
           "priceHigh": 14970,
           "priceMid": 14855,
           "volume": 95670600.0,
-          "volumePercent": 14.7
+          "volumePercent": 14.9
         }
       ],
       "lvn": [
@@ -1694,28 +1730,28 @@
           "priceHigh": 14280,
           "priceMid": 14165,
           "volume": 31472400.0,
-          "volumePercent": 4.8
+          "volumePercent": 4.9
         },
         {
           "index": 9,
           "priceLow": 14970,
           "priceHigh": 15200,
           "priceMid": 15085,
-          "volume": 28558900.0,
-          "volumePercent": 4.4
+          "volume": 16031500.0,
+          "volumePercent": 2.5
         }
       ],
       "priceRange": {
         "min": 12900,
         "max": 15200
       },
-      "totalVolume": 651822200
+      "totalVolume": 643529100
     },
     "moneyFlow": {
-      "vpci": 0.55,
+      "vpci": 0.62,
       "vpciStatus": "VOLUME_FADING",
-      "cmf": -0.044,
-      "cmfStatus": "BALANCED",
+      "cmf": -0.218,
+      "cmfStatus": "DISTRIBUTION",
       "obvTrend": "BEARISH_FLOW"
     },
     "wyckoffEffort": {
@@ -1724,11 +1760,11 @@
       "state": "BALANCED_MARKET"
     },
     "tailRisk": {
-      "skewness": 0.62,
-      "kurtosis": 0.82,
-      "var95": 3.37,
+      "skewness": 0.66,
+      "kurtosis": 0.97,
+      "var95": 3.29,
       "var99": 4.08,
-      "es95": 3.98,
+      "es95": 3.89,
       "es99": 4.64,
       "tailRiskAssessment": "Phân phối lợi suất bình thường"
     },
@@ -1744,6 +1780,202 @@
     "items": [
       {
         "id": "news-VND-1",
+        "title": "AFIEX (AFX) chốt quyền phát hành 45,5 triệu cổ phiếu, dự nâng vốn lên 805 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo Công Luận. Cập nhật ngày 2026-12-07.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-07",
+        "source": "Báo Công Luận",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNTJzMWh5T2JoQ05RQ0tzb2R3UmlKU2hUYVVQNlVnT21ZRW9VUkFzTk5GRlJxN3c1SWFySVZad2FnUUE1eVptcHJNb2dwcUtEQzR4aG9PLVItSkt0am9YQ2JXZVE4VDRKTjRUVFZ6c0phaEpwQzhWek1fcmtvMUFDc0VJWE1MZEJmNldscDc0anVNV21wVzBWMVBlM3hOWUxPNXU5Q0Q5Qm92T3o3N2I3cy10TQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-2",
+        "title": "Ngân hàng điều chỉnh kế hoạch lợi nhuận để giảm lãi vay",
+        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-07.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-07",
+        "source": "Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZy05emFCQzNjR2xuX3hveklnWXdJWS1iNzJPd1RxakFFOVVlSktWcUZ1UkZoRzJ4X2tZUUh1S0JrS3lxMEZVejNNUUNHU2xtV0RDd05PT0hhSGZXVko3QzQ2bFNGcU9wZ0FCbEJ6UHpWLS1UN0lOWllySUl2YVpfSkNPbnNQTHgxQWhtMHZqTjV1VmxuZTNlb3dGZTJhTWF4Ml9qbzMteUnSAaQBQVVfeXFMTlhfTDY0Rm1GRFNZeUQ3dl95SkdHc0N1RHJ4ZEx5ZFdxY2dLZlRjTFhqcmlzR09NNEt0WVZOVERDR01oQXhWbE4wS0tvRHIwN2NEXzVlUl9POFJFY3RfeHlIVC1IeTZnaG1mbXdoZ2hQLUVDVWVWbkhySW42cGFtS0gwZnlDOGhqT0p2eEltRXFWSFU0bVI4R1lKbnBBQXVieGo4Tkg?oc=5",
+        "sentiment": "bearish",
+        "sentimentValue": -1,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-VND-3",
+        "title": "Thép Việt chuyển quyền sở hữu 12 triệu cổ phiếu POM theo yêu cầu thi hành án",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Nhịp sống thị trường. Cập nhật ngày 2026-12-07.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-07",
+        "source": "Tạp chí Nhịp sống thị trường",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVzgtemI5WHpyaTAzMTdiVFB5QmxrX3Q5T0dRZ09JN1lfOXZWc1l2Tk92ZnprYlhRUWtKcE1XbTV1RWc3c3VWeWZPLUhtdURHd3lFQmY5RzRSaGtVNUFFcnF0Nnp5Vk12MEVOVnltUFBEcGZ2U0o0emJkY1QwdHRYeTVzTTVPMUtMdnZlTzNwX3loZnhYSnR5Q09yVTRPM3V1WVQxdkNjMnRXQVEtR2VOTg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-4",
+        "title": "14 doanh nghiệp bất động sản ghi nhận hơn 221.000 tỷ đồng tiền khách hàng trả trước, riêng Vinhomes chiếm quá nửa",
+        "summary": "Bản tin phân tích về VND từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-07.",
+        "category": "sector",
+        "categoryLabel": "Ngành & Dự Án",
+        "date": "2026-12-07",
+        "source": "Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxON3kwckZzY053eTlDQ2hRTkVjVi1NVTlWTVBycmdmOWFNclJxeUV2REJoVUtqZlRId3dqNmVCLWRWRWZSM1lDNVFtb3VtSXlKeC1nY3d6MWZOa2NlMTlUM2tGNEtTNmpOdF9jQmZ4eFA3ZGdxUXNyakFINzA3YjJEYmJPRDdaTUl0eFFMM0taWUUyOWVJZnRUbVZvS3FfVFpuSFJtczQ3UW44bk9QTkRVdnlJY1AyYkhCa2hjS0pidFctSzVBb3htRDlaYXhDMTR0eU5YelJWS3BRdGt1TzJGTU53?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-5",
+        "title": "IPO hàng nghìn tỷ đồng: Dòng tiền chảy về doanh nghiệp, giá trị ở lại đâu?",
+        "summary": "Bản tin phân tích về VND từ nguồn VnBusiness. Cập nhật ngày 2026-12-07.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-07",
+        "source": "VnBusiness",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZ2hBUTBxcURFa0dXWFlEZVMwNHplaUNKSmVSLXdlWUZ2QTFDMl95b0t1bUNSTThFMDVqSTB3RjMtNVZjUURzS2ZNM1pNYlZDWWNLNXlKRkNYb3FKQVFldWFjZzdDUUxrVTJlVzRPMl9vRWdTQVUxTEk0bEJEYkRrakxUcUlaRURSZ3JVTGt4aE1JZWNPaGtRNXh6ZHpOcHc?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-6",
+        "title": "Tỷ lệ hoàn thành kế hoạch lợi nhuận ngân hàng: Đã đến lúc đo bằng \"chất\" thay vì \"lượng\"",
+        "summary": "Bản tin phân tích về VND từ nguồn Fili.vn. Cập nhật ngày 2026-12-07.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-07",
+        "source": "Fili.vn",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdzQ0OXM3OTloLUNjSEFhNkdPMXptd1ktS285WUFMVlYyQlZuQjdteEFNUGJMck5JTlFkR0Nmd2J3SEIxZlB4TmpuV21TbldxYmpHbFFmcm9WRkFPQW9kdmkzNVRXbFJ0bkEyM2hTQ0NSdkg1WkhhR3h1NFk4azVSaUVYNW9wa09CRF9IVjBnWmpRUXRWUDAwbDZQVmZzbUZqcnBMMTBDdE82OVUwMV9vTmhFTFhza0lSVTI5cFg1WGU?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-VND-7",
+        "title": "VNDirect muốn thành lập công ty con tại VIFC",
+        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-12-06.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-12-06",
+        "source": "Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTk00Q2Npb2xsRGw5RGRjc3dINHVCQ1g3c3VaeHpXNl80T1N6MHVJb3lSdGJxV0dDZ1RlMnBjR1ZRYXU0Y2ZYQ1NlLU9vT0RhS2ZoTXozbkw0cFI0c3B2emR1eEZSckUxRHk0NHZHRUpkUVZsXzI5LTBOOVJrQWc0SmR6WWdMZWd6d2ptMnExQmxfelFfUEE?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-8",
+        "title": "VNDirect muốn lập công ty vốn ít nhất 800 tỷ tại Trung tâm Tài chính",
+        "summary": "Bản tin phân tích về VND từ nguồn Znews. Cập nhật ngày 2026-12-06.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-12-06",
+        "source": "Znews",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOLVhFc3ViRGZrQjFhaW43dVVralBCTlBqWlJEaHNScHdBSlZQVHc1empZS1V4X191RkdJTkVQNW5SdFpVdVU4Q2ZFZ0R0MUdKX1B4eHFqaGkxUGloMGJNcG50SW9wNi1qNjZ2c2U2NDNFS2Z0NFpZaEkwU2dmN3lBTTVlNURNRDAzQk04WXlEOU4wd3R4M3ZqcG4yTVlRY0laV1A4Vw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-9",
+        "title": "Những cổ phiếu đáng chú ý ngày 7/12",
+        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-12-06.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-06",
+        "source": "Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNYzduQWJ0OUZjaXRyTHU4bUdOQkg1Qm1VckdqZ3h6dldOak50VHZZSlpBZklWU3BUZld4ZC1icFhiX2NjRzFsLWd4ZDY1T1JDLUpDLVlFM1BsTG5hcldHbnJvakVSLWhQaVdodHVqR1otYmJTNERXaTNackpYTWlVejZTNV90SzRHVHc?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-10",
+        "title": "DIC Corp (DIG) liên tiếp biến động nhân sự cấp cao, lợi nhuận 9 tháng mới đạt 40% kế hoạch",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo Công Luận. Cập nhật ngày 2026-12-06.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-06",
+        "source": "Báo Công Luận",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOEMtZDB1eFB6YmJZWGgta1lQNDRKbWZwUFh6OFZwSWVDWGtFTDlQTk1SUnpaQnRKeElOQy1yODd6ZUNzR3RhMmppOXRmUlBzcTBDZVhIWkVJekFaM2xOd1daU2NyZHkwcmRUWHRNSFNMX2JCTExYNHhvTUpucmJUY3BBZklJR2p5MHFLSWNkTVlUNlVJNGlpWVhnMnJIOTljdjh3MURLV1RTeFZYZXgxT2pyYi1MakhkeER0U1VSdw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-VND-11",
+        "title": "Nữ doanh nhân 25 tuổi kiếm hơn 3 tỷ VNĐ mỗi năm nhờ AI: Chỉ làm việc 2,5 giờ/ngày, vẫn thảnh thơi đi spa, bơi lội",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeBiz. Cập nhật ngày 2026-12-06.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-06",
+        "source": "CafeBiz",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOTY1U0tQLTFGekRYSFJ6akFjcXJoX0lacWl2X3p1by05UGNqc3VCN1p3eWk3T1BMdlZMZlljdkN2a1NWbWkta1BOQk9ZREFXYXpIaEpZWTM3ci12OFMtRk9SYXd6dk1oOTJlSVJtWW15dks2UFNxa1c4Rkx6NklFRjI4VUNhaG5vNnFRejJGLUdHQ1FrajB6dzRMal9UWHNMQjBvNzNFQXNlQUpyNDhzWlpKRTdvOTF3S0QxZjhUaUVMNnJHTXZoWVItMmlpQnBjX1lqM0pkRDY1bmJEMGZQaEVSYnlBUQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-12",
+        "title": "Vietlott 6/12 - Kết quả xổ số Vietlott Mega 6/45 ngày 6 tháng 12",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-06.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-06",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRzZjdEtyZkc4S2VrSjdES3JrQVVWZC1JLXNpM2tHdVJRN0RaOFR5c1o1SjJ3THMxbENJZVpRa3I1b1QwWnpZZWgtSUJVZVBUSG92T0RORmVVZ3JYeXdESEtxZDdfcjBNUzdrUldrdzU2TnktV3lqanVrSUQxMzFKT05NbUk3NG5vWUdfcmlDRk82bDZJYjN3aVpzR2xLNlJCUVlZRg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-13",
+        "title": "Vietcombank chào bán cổ phiếu giá 49,815 đồng/cp, 6 nhà đầu tư chi gần 18,000 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-05.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-05",
+        "source": "Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS0R4NGxOWUZSY3hmZHk1S2NYR1UxVTZFekVqVHNXVC1zRXRRZGxNalM3aDYteTZWTlNvaXBvNzRyWHBRRjhVcWpPOHdQSlVlWTN6cXVWeEdJc01kTWFmTnl6aXpqY3VzUjVCN2d6Z2QyYUZoeWhtNFA3YldyY20tTUxXcjRfS2ZvR21tTXh1ZE1ra1ZadGhIX1lORHBnaF84V3ROSDZnS2laakxlZkdNclNWTzFHX1BWdUZLcU45dUZ3WDVy?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-14",
+        "title": "Vietlott đạt doanh thu hơn 11.500 tỷ đồng sau 10 năm kinh doanh",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-05.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-05",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYzhZdnJCTzlRc0I5OUtTTWpfTUlJY3U4alB1bTNTSGpvS3gyVUpvdHl0RU9KYTNYdllic2dFRExXaTh1RUNndlN5XzRNZngxSDVDRHJoN0N1d1ZfVzJxQVU3cEVrSFpZbTVxVTBpRU9sdGd1ZnlFbGxDaTcwQkhnbjJwdmZicVpxbFZRbE1lTXZpWk8xWjRCekVLQmZvQXZpb0c3Sg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-15",
         "title": "Geely EX2 vừa phá kỷ lục doanh số tồn tại hơn 10 năm tại Trung Quốc",
         "summary": "Bản tin phân tích về VND từ nguồn Báo VietNamNet. Cập nhật ngày 2026-12-05.",
         "category": "biz",
@@ -1757,105 +1989,35 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-2",
-        "title": "Những trường hợp doanh nghiệp bắt buộc trả lương tháng 13",
-        "summary": "Bản tin phân tích về VND từ nguồn Laodong.vn. Cập nhật ngày 2026-12-05.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
+        "id": "news-VND-16",
+        "title": "Thuế TP. Đà Nẵng cần tiếp tục khai thác dư địa thu từ thương mại điện tử, bất động sản - Tạp chí Kinh tế",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-12-05.",
+        "category": "sector",
+        "categoryLabel": "Ngành & Dự Án",
         "date": "2026-12-05",
-        "source": "Laodong.vn",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaXV4QWh1b2VzV2lydGpxXzdpdDJ2czFnbTdoQ0NRMmpBMjcyOTdKVXZfUVRSb2o5eDBWSW1NRjQtVmk2dEUtNFVsVW15ZGJaSTZmTmdiWEUtZ1ZtbENpSGNKNlBXY0ZDYlYtSEp1MjJ6d25uaFZBSUFwTnMzMk5IVEIzdEp4NDBTalNxOWpoZTR5Q1M1RkZqbGt0R28?oc=5",
+        "source": "Tạp chí Kinh tế - Tài chính Online",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNNU02RGM0Nkd2b1JvakVFbkdKLWZaQ3BDT2R0N0Y0Z1hkSGxLOHZPYm9hMnlBdzlaMjIyY2x0cVpYV0JyQ1M4aTUyYXpNUVFqVW95U2o2WnIwUmFiZmxsdkQzREM5V3AyRlVmNUhFX0tIY0dZYzFManIwcTFMN2JqRm9kNnFnRzdORGJGVGZ1S3psVUpHR1lfQUtCLTh2MDVENFNvYTViZkN6V1QzbjVnbmFlc0R1ckNONTZteE1KRlpLQ0ZYVnl2czRoa2ZtMlZPS0hZcmkzNA?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-3",
-        "title": "Việt Nam trở thành \"mỏ vàng\" của đại gia bất động sản Malaysia: Lãi gần 3.800 tỷ đồng trong một năm, trong khi lợi nhuận tại quê nhà lao dốc",
-        "summary": "Bản tin phân tích về VND từ nguồn Kenh14.vn. Cập nhật ngày 2026-12-05.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-05",
-        "source": "Kenh14.vn",
-        "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOTjBVUGFVajBWbUgwU2o1UENHYklWUUluM1JKN0NKYUhvNjlDZ0ZnWHVpLWdCVFp0STdaTnlLX0xoejNFLUJBWnBQeEUtV1k0eVQyMk50aXhFaklfeG91Z3Z2Q0NXSlhXNVE4em9jRFR4enlpdWFOVGtHclRwM0trWmdXRFdKNncxSmRpMFh1R1ZSSWpHcmV5bl9ZeFJMbDYyZGtJR2dJYnBBdWpUZ05leTlELTlPbEdfRHZUeTVjVHhRQnBGNTEyUHRyTm56c2M3VnlmcDJ4WDFlZnJyQ0tjNXU2eDFFTl9MczlTSS1tcVNjMVVFeF9oeS00UWVqd0hmZ21JMDdtZw?oc=5",
-        "sentiment": "bearish",
-        "sentimentValue": -1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-4",
-        "title": "Der Bezirk Kinh Mon erzielte Einnahmen von über 413 Milliarden VND und übertraf damit das Jahresziel um 57 %.",
-        "summary": "Bản tin phân tích về VND từ nguồn Vietnam.vn. Cập nhật ngày 2026-12-05.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-05",
-        "source": "Vietnam.vn",
-        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNV0hrRFFCeEFUcllhbmxkN0xKeDBWOGxyd3k5cDdrUG9nZXhySzBnd09kUXlQQjNwTXM0djdmY2xycHZPbDNKZ2ktWFczVGJld2lQWHprZXJiQ2JwVE5tby1RRS1sMnNXVU1GbDZubG9YcGFqUGx3b3B2S3ZmSklOc0FsR1dyMExSNnNFRQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-5",
-        "title": "Công cụ hỗ trợ thanh khoản của Ngân hàng Nhà nước: Nhóm cổ phiếu nào hưởng lợi?",
-        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-04.",
-        "category": "macro",
-        "categoryLabel": "Vĩ Mô & Chính Sách",
-        "date": "2026-12-04",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOW9seVdNU3NSUmlzOW1ldm5CdzRIZFlVeFdRYjNRTWpTWFpsZGJCVXVuSjMzWXI2akVNTUxEZGVMb25Mblg3cWtSUWh4R2hUN1Bwc1hmTUVWVzJQODlJeThWQmk1clllSkl6WUt3M216RU9KV2ltbjJLSExvNk85VGVIdHlLeldVd0trdXlZQlNudWRja0Qtd01zSTJ0Ym5FUUdVQXRlcHZrcDZoWDd5M0ZreklFMl8zN2FKdnBoaVFnRDlha0HSAcIBQVVfeXFMUEVLRlhZX29weF9JT2ZXeXNhOS1NbWt4WUF0a09DV3Fjek05akVyUVhYR2UwcU9CU3BETGpmV1hpQS13M1FrQlJ3SmpQU2NsSVNUWHJ1b0d5WXM1LXhEMldNZVg3VmxFNUwwWkU3blZ6OTZtYm5RZks5UnlRM2h5aURxNHR0aVg2cjZZQWJLa2pEeGVDRHE2b3RiSjduQ3pkVkFHeE1pU3pCUy1pcUt5aW5ub3kwdFJLQVZWRjNBREQ4eGc?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-6",
-        "title": "Đổi mới nhưng giữ bản sắc, Phúc Long đạt lợi nhuận kỷ lục quý 1",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONmdZbVQ1dXJuNTcxcGpVRHpGUGFyQlpHSUpCNVB1YmRtNEJNcU55VEstaEJsTjNTb0tLbERrNFlwV0dKaWhrblMySUcwYnJ6dmtYbGlEaVl4X1BXUmN0T0htendXYWliSmNfZ1hiNU5YdFVxVjFPTXMtUTlETG5USURwS3ZYVE5TdHROMkdrTVJWUUVGZVhCY1QyWjNXVlUxOWVsWg?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-7",
-        "title": "Doanh nghiệp ô tô tăng tốc mùa cao điểm",
-        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZ0tIVDQzU0JhSGdjVFFlWWFDM1Z1OEYwa3h3dVBnNkNWbkFsY0FKVW83S3ZXTWJTWHBUUGNlaG8tc2JWWFFVTWlDNE84S0UwMDg1RTl2R1FnbFZKbVRRSFkwOXhMaXhQcmRzQm1VSXg1NUs3V3FNOVE3OU5RWFVURy1ZX182dWVzVk9FMTk0RFVRSWfSAY8BQVVfeXFMTmJTT2hINHJ5QjhKeWd4NHA4XzFNamVXNUJmTk80c3dlV21yVDlOaFE0dnlPOHdqR2V3cVJ6MjhXUzI2YTVlZ0dwLVNzRnVWaGVyZ3E2d1NlSElidWctWkgyckZOM3ZQWmtDN2ZUbkNQdFJBMDdjdmIxLTJVUXFIUW9HZy1aSnd0NmdvME1CY2s?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-8",
-        "title": "VNDirect sẽ lập công ty con tại Trung tâm tài chính quốc tế",
-        "summary": "Bản tin phân tích về VND từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-04.",
+        "id": "news-VND-17",
+        "title": "VNDIRECT muốn lập công ty con vốn tối thiểu 800 tỷ đồng tại VIFC",
+        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-04.",
         "category": "analyst",
         "categoryLabel": "Phân Tích CTCK",
         "date": "2026-12-04",
-        "source": "Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPejBCejM3VUxnSF95SDMtRlJpOWVCQlh6bW5fby1JOHNnODloRzd4eHQzelQwR2hoVmdjOEdNR3dLYmlRZmdJY19xWlN6WkJWQ2d0S1BmdDMxMG5fQjBuWDZTVnlyNFZoQ1lsakpJVkZtVjE5bC1xNUxrY1pNSXRXSDc4bGxuZ0FUYmk4U0s5S0NNaDBrSWJVZg?oc=5",
+        "source": "Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOTc4Q0xUUmlSeE5ydUdpREhROGFwR05qZy1yamwzWmJxQnhiMEhMcDRwYmFzZEp1ZnN1ZkI0V25BQnhxUzBZVTRFN3E2bzZ5WG1qTU9LbXlDZ21iQUx2VXZib01HRE4wTEJlZm81N1FRUHVNZmFqNzRxS2ZSdDBObHFEWEJMd2d5VkxNNmQ1VU9sNFVpal9QVWNzNHp1czRaVTBWclRKZWQ1VDlwRkE?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-9",
+        "id": "news-VND-18",
         "title": "Tài chính doanh nghiệp 24/7: VinMetal ký hợp đồng cung cấp dây chuyền sản xuất thép, VNDIRECT dự kiến lập công ty tại Trung tâm tài chính quốc tế - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-12-04.",
         "category": "biz",
@@ -1869,7 +2031,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-10",
+        "id": "news-VND-19",
         "title": "10 năm Vietlott đạt 65.000 tỷ đồng doanh thu, nhận Cờ thi đua của Chính phủ",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Nông nghiệp và Môi trường. Cập nhật ngày 2026-12-04.",
         "category": "biz",
@@ -1883,105 +2045,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-11",
-        "title": "Chứng khoán Kafi (KAI) bị phạt vì thiếu minh bạch thông tin sử dụng vốn, tiếp tục huy động 1.875 tỷ đồng",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Thương trường. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "Tạp chí Thương trường",
-        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOTVGWFNiOXZxM1l6RWZPMzRKQnNEVW94aVdDaGMyRHozeDlzdldSVFFSaUV0aktRVnJfWTN1SkhGMENhS1ZQVnNrVmp0MGYyNU1YUHEzemU4R2trdGxzTkRxS0hVcl93QkxkSlIzUzAzRExoV1RzX1hBVXVJREJnT2xuRjk0MUIwQnRZRFF4bnE1YzVrbUIzLVd6dXVpekcyNmo2SDFqM284QjZvelcwbUlxYlRpZmNPbWdndTYwRGRDQjRhNnB3aUlFbVU0MmRNOGFIdkF6QWdVaW9BTFE?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-12",
-        "title": "Khơi thông chính sách thuế, tạo động lực tăng trưởng hai con số",
-        "summary": "Bản tin phân tích về VND từ nguồn VOV.VN. Cập nhật ngày 2026-12-04.",
-        "category": "macro",
-        "categoryLabel": "Vĩ Mô & Chính Sách",
-        "date": "2026-12-04",
-        "source": "VOV.VN",
-        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNWd0bUNIQXZDT3ZlZm5vMEU3dUY1dE5ZejNzUV9DZHk0ZkRWU0J1RFFGcHJQSFFrYmVlRDFJN2k3ZWFTRllMVFlXUk5fTlFwSWdteFZRZDVGUGtUTDFZaEZtMkhuVDdKOXZFRWF0S3VFS3ZtMWYwbksxM01nTGJvczdyTmpudV9zMXI4T2RTUVRWT0VKWmdFZWFyYjlDTEJ3ZjZ3?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-VND-13",
-        "title": "Chuyển đổi Xanh du lịch Việt Nam: từ \"thước đo\" VITA GREEN đến hành động thực chiến của địa phương và doanh nghiệp",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Du lịch Việt Nam. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "Tạp chí Du lịch Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOazRORzhoUHpTUDZzV3dSNUx1bWdLRXJNeU1MMV91Zy1WY21DOFBJLWl6UlVQRHlEX1BLd3BrUzlqMm1ac2R1TE5oaHRLNEpsUm5OTi1pTmExYzFQT3NWdnV6R0x5UTllRXAyVmVnUURCcEFkZ3FUYnVFY1V1NldnSHBGRTljV0RzbXRhVVZrVE9iZjFWQ2xwbFdiOWFHcXpuSUVUY2JXeEhEWDFiOWVnNnhqSFh3eTgzU3AzSWN4R1RrUk9ZY1FQVVVVeWE0Q2RudVdpcEFsVVZjS29zckp6ag?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-14",
-        "title": "VinFast bán 82.580 ô tô điện, thu hơn 32.000 tỷ đồng trong quý III/2026",
-        "summary": "Bản tin phân tích về VND từ nguồn xehay.vn. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "xehay.vn",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSXBsYU1WYXhOdVFzM202QkMzQlQxVzBqb1dYTnRfUFlnbGhxVUI4S2VjbTVnVkxhRmhORE9fbktRb2dRUWVQQzd6RmlUUTU3cmlYc2FQbFEzekNsaE1jcjd1d1dQdmR6SmFtUE04Q3BSa3d3Q3hZeDhVVldyaUpSMVF5T0VmbngtT1ZhVnVKQjN0YkZJeDYw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-15",
-        "title": "Vietlott đạt doanh thu hơn 11.500 tỷ đồng sau 10 năm kinh doanh",
-        "summary": "Bản tin phân tích về VND từ nguồn VTC News. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "VTC News",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNb01jTmVNajBHamxvcVRob0xtUXZRbkhtcWZiSkxVUmhQc2xOYm1EYV9mQm1WWE9nQWdMbU91UVRSTXdzRjdpSHhPeF9BZjNBQ1laRTU2c1Y0SEg2ak44X09EVnFENmlWdGFXNGxnX2daZTRQczNzQkp3NS15bHlXc0JOYkRpUzhTZkRVUHZjZE03WDlDalYzbDJWa2lBUQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-16",
-        "title": "VNDIRECT công bố tài liệu quan trọng",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-04.",
-        "category": "analyst",
-        "categoryLabel": "Phân Tích CTCK",
-        "date": "2026-12-04",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaVlJdWNvZjEyR25IczVwdExpZDVXVEwwN2dFUll3cmhtOE5PZ3JkcG9xcXBsM0ZuMDd4ZnpLZVcwbnduamVla2J1REU2WTNaeUo3ZW1ScGllUW9SaE93d3AyUHNhREdFeXJRMWY1Ny1uV3dFSVJZTmxMUjZib2JzSmp3?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-17",
-        "title": "Kinh doanh và Phát triển Bình Dương (TDC) hạ mạnh kế hoạch kinh doanh năm 2026, lợi nhuận dự kiến còn hơn 113 tỷ đồng",
-        "summary": "Bản tin phân tích về VND từ nguồn Vietnam.vn. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "Vietnam.vn",
-        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdFJJb283aWplSDl0M19RT3FTSFNuRDhkaGRSTkJlcGFRSlZtWWhKTlRuRE1TN3BaSURSQjlVQVVad3l1dGMzc0lyX1E2clZ6QzB6dWQwemd4UW5yLXlvS0ZsTC16ZnpCd2VoSl9HT056al9SSnZCRkZLRU9oSEJMUGowQzM3ZTFnX25uelhsTl9sdDNZTHExOFpnSDU1ay1wR1RiREZJY3VieHk1VXc1QXRaczdUeE1VSFY3WGE5bXk4X3FzeXVoZ3R6S1NBR1ZaYWNZ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-VND-18",
+        "id": "news-VND-20",
         "title": "BIDV chốt ngày trả cổ tức bằng cổ phiếu, vốn điều lệ dự kiến tăng lên gần 91.800 tỷ đồng",
         "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-03.",
         "category": "disclosure",
@@ -1995,63 +2059,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-19",
+        "id": "news-VND-21",
         "title": "Toàn cảnh kinh doanh quý 3/2026: Tăng trưởng lợi nhuận bỏ xa doanh thu",
-        "summary": "Bản tin phân tích về VND từ nguồn Fili.vn. Cập nhật ngày 2026-12-03.",
+        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-03.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-03",
-        "source": "Fili.vn",
-        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcHdlRW1QTzREVHZQbVpYZDh4VGdrbV8xamtBYmU1UDVNQ09kSnZ3c2ZyX3g2WkZ4Y2o4SWNoOHFwaEZSM0k3WUdPUWRMa0NRWmNySV9kbVQ3d29OOGNzWUNqOHAyYUFROEZCcnZ3S0Zka05sQi14MFJ3NEF5V2VZSlZtMEdqQnh4RFJiWDlOUlFjRnJMaWp4c1NPS3ZPWURhenAzaktSd181c0E2?oc=5",
+        "source": "Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY2ZpbWUtQWViUmlWd2JCRlZCS0dsZ2d0cjRscDk2TEN5U2hRdkxhWk5teGw2XzRvN0JXdzZhUlVXOFpDUEVWZ3hKcjBmTm9pTkdIZ1RNQTlYTWItM0lSNTM5Nmt0Ukh4b1JGcEs4YTJrbFRqSkNLOEtyWDVITU5COHM3cWlIQkNIVzBHeWlKOUZGUmFxZkp1QVo0ZFhVSFhsVTV0ZjhKRHJWSEZFdXpqMXFmdw?oc=5",
         "sentiment": "bullish",
         "sentimentValue": 1,
         "impact": "Cao",
         "weight": 1.5
       },
       {
-        "id": "news-VND-20",
-        "title": "Thu trước hàng trăm nghìn tỷ đồng, doanh nghiệp địa ốc vẫn chịu sức ép lãi vay",
-        "summary": "Bản tin phân tích về VND từ nguồn Nhaquanly. Cập nhật ngày 2026-12-03.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-03",
-        "source": "Nhaquanly",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNV9wR3B6OHBoTXdsUnc5R3FUS1V4Q2lsLXowZ3BHMnp3T2V4U0F5dkRqeE5feUxraVRCZmNvNWZsLUljeWxkaHYzUnAwbktKeVJqa2pfSFNYWXJVV1Q0TUpmR3BZTzcxV29QSzF4dTZxRl9nbFRxRGxKZGdQQzVpMGtGekdkaEEyM2JvXzI1VVRxejViR2ViOXVKNkV4dXJZYzdHbTdNQlFwcTJvSnlF?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-21",
-        "title": "Investor asing melakukan penjualan bersih lebih dari 1,5 triliun VND di HOSE, menyebabkan VN-Index berbalik arah dan jatuh.",
-        "summary": "Bản tin phân tích về VND từ nguồn Vietnam.vn. Cập nhật ngày 2026-12-02.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-02",
-        "source": "Vietnam.vn",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYWsyNW9TVW91NUxfZEZOcXZpazRvRjA1ZF9rVTkwWm5KajhaU01FWF85S3pEZWRGQVA4RzBKTjVFWjB4eGl2Q0dyejQ1cmlBaVJ0VnlLOFFqbXJIeDdwa3l0dFc3LTNZeDFFWWt0WnB6Q1lmTzJkR1huOF9rTWdJRmdxOGs0ZzZteVRabXYzUUlGQjUxQ05RQ2pnSzg4UQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
         "id": "news-VND-22",
-        "title": "VND:Công ty cổ phần Chứng khoán VNDIRECT (HOSE)",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-01.",
-        "category": "analyst",
-        "categoryLabel": "Phân Tích CTCK",
-        "date": "2026-12-01",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HdEg1UXNSUnhpQk1wb2p1YzJVUmZXVVcyOWV2RFFQa1NKR21zdE9BeVVuZjVmUWIwRGF1MWFPS0VlT1NnbllBaVJFYlZFQTlfdGRETzFURQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-23",
         "title": "PNJ công bố ngày họp Đại hội cổ đông bất thường lần 1/2027",
         "summary": "Bản tin phân tích về VND từ nguồn VnEconomy. Cập nhật ngày 2026-12-01.",
         "category": "disclosure",
@@ -2065,21 +2087,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-24",
-        "title": "Sự kiện chứng khoán ngày 30/11 - Tạp chí Kinh tế",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-11-30.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-30",
-        "source": "Tạp chí Kinh tế - Tài chính Online",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE95Y3B2Z3lKa3MtQVU2aW1wbDZjOUVRcFp6RHUtN0ROTzd3QVkteENfaVlOeS1TTUE0TmZHRW9Qckw1NC1zajhlMzJvVXJTOFhUdEdxbmdfSk1FVl9nMEo1MWhQZTFUT01zdmJQai1HQnNvLXZ3S2NCVldvMVd2emM?oc=5",
+        "id": "news-VND-23",
+        "title": "Giao dịch càng nhiều, cơ hội nhận thưởng càng lớn với tài khoản Hộ kinh doanh Agribank!",
+        "summary": "Bản tin phân tích về VND từ nguồn Agribank. Cập nhật ngày 2026-12-01.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-01",
+        "source": "Agribank",
+        "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPcVBpMGFjQVI1d1pBd2ZDRmVMMXVyb3VMRG9HeXRJTm5mZWY0M19FM3pSNTBFT09RT240c2RtTHpkUkN6YlBHaWRITERYbFRDMFFydXp3QzhqVllaNFdzMWlmaDEya1pVTjdrYjE4V1JvR1p6RTdhY3h2OUhlWFZoSFBTVUM5ZERpdVdkNmttekRJM2tka1U5bVc4REh6OFdnc21oUkFIVEFlb2hFaGtYekZTWDdRU0F0Vk1YVHZvZUZMbEUxWUV6RkZidEpJU1dZb3dGZGR1NGk3bkpfWnh1M1BIaWItYjRWLTFzRnFlVXdmQkQtYjBfUzY3QWNuY1U?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-25",
+        "id": "news-VND-24",
         "title": "Hai công ty sữa lớn tại Việt Nam sắp “chia tiền” hơn 3.300 tỷ đồng",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Dân trí. Cập nhật ngày 2026-11-30.",
         "category": "biz",
@@ -2093,21 +2115,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-26",
-        "title": "Sabeco chịu sức ép chi phí, lợi nhuận 2027 dự báo đi ngang",
-        "summary": "Bản tin phân tích về VND từ nguồn hangthat.thuonghieucongluan.com.vn. Cập nhật ngày 2026-11-29.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-29",
-        "source": "hangthat.thuonghieucongluan.com.vn",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZl84Mlc3TWg0M0EtY1paby1GYkFsWTd1OG4yME82UGZQZGpaeTZfZE5XdVRTdlBjbE1oMzJ0eUR2YnpqSjg0N2xDOGJJblVNWVFfNjZmcEtoQ0lIVEZ3N3h1QlIxUXpQaXBycUNXaFNtOGtXRURlZ2x0eFBxQ1p4bWNNZmItOE9lYzQ4OXhJWXllSmhfM20zQkVmRWloZmNpYWVWMnhsRWItOFF2Rk9ZLXc5UQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-27",
+        "id": "news-VND-25",
         "title": "Bà Phạm Minh Hương: Tôi chỉ tích sản VND và IPA",
         "summary": "Bản tin phân tích về VND từ nguồn Fili.vn. Cập nhật ngày 2026-11-28.",
         "category": "biz",
@@ -2121,21 +2129,63 @@
         "weight": 1.0
       },
       {
+        "id": "news-VND-26",
+        "title": "Chủ tịch VNDIRECT Phạm Minh Hương tiết lộ danh mục tích sản gói gọn trong 2 cổ phiếu và lý do \"chưa bao giờ sợ thiếu tiền\"",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-11-28.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-11-28",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPQmlWTlNTdmxVUk01ejVFZXdxZEdVVXA2RGJrbkFxc0hjdFdoY3ZfMkZGWVNEMndaS2I3Z2UxOVZpRld1N2Y2ajJhWHNpb29ZWWNBMHJucjdQeFZtZF9KWFo1Y3p6Qk9oWWZzNWFjTEg2enpiOWV2UWN5dTRrOHlwZjZxazQ3QThvbVhBTHhpMDVJams5UnlhaXhvYlFERWJ0MHNoUlZMbV9kWlgzal9oc0l2NEpibThvdDM3eHUzU19kMmZZcTJSNndKbDE1VHNlRkpJa3VMSmJvSWZGbkpYUU1zWmNzWW94WDM0MjZ2QjNTZw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-27",
+        "title": "Sự kiện chứng khoán ngày 23/11/2026 - Tạp chí Kinh tế",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-11-23.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-23",
+        "source": "Tạp chí Kinh tế - Tài chính Online",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRjNhSXdFUGlOdVl5VHZrdGFfdGluVzVRaUV3cmlZZlc0TFhmRzMyRC1JbVBLc0d0cEJNeGFlZTdZQnlUbHhMRWFzejI0bUhDVVdralVUNGdYMDJ0aTVONDhqb0JEdVdpcnBUSFdIa1pHVFp5OHc2Y3hXeGVKWnBaREwyZGlMUQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
         "id": "news-VND-28",
-        "title": "Tỷ giá USD/VND tăng, nhóm cổ phiếu nào hưởng lợi?",
-        "summary": "Bản tin phân tích về VND từ nguồn MoneyF. Cập nhật ngày 2026-11-21.",
-        "category": "macro",
-        "categoryLabel": "Vĩ Mô & Chính Sách",
+        "title": "BIDV dự kiến phát hành gần 1,4 tỷ cổ phiếu để trả cổ tức, tăng vốn thêm gần 14.000 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-11-23.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-11-23",
+        "source": "thitruongtaichinhtiente.vn",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSzhKc19FNkhvUGJhODRUcmRrUE1RdUZjdVhKNTZQZWpoR2NReXFlbU1ldnBGSWxTWDNTNVhjRjU4Z3lIYmdJbTROajlIdHZoVE9tcDNhQVVIYWxKVE53MzhtcWpmZW84LWVpTXNpWUI5cmtpN3VWNUhhczFMb1pjM29HREpUbmFuN1VQN1AzWmZSVUZlVHVvWlZPdUNmNEtDOHFCN0hnSmF2MTBzQVdyVk01Sk4xcHZ6Q2lIcWVwVV9PSXFScDBhcTB6S0FvaUZJ?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-29",
+        "title": "Chứng khoán năm 2027: Lợi nhuận tăng nhưng dòng tiền vẫn là ẩn số",
+        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-11-21.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
         "date": "2026-11-21",
-        "source": "MoneyF",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE80YVpzT3VwVkUwUTUyZFFxTnhuRW5DUVB5NHdkNkhVQXphSkpPZk1Wb2s3VVdhN1ZCTGtiQy0zR2o2bjRxQ29MZUtMRlVpZUpxVW84dlY5bUM5Nmd6OElfUlRwRnRyeERJMGQwNjR2cl9PcmFYWHdrRjUyTmxhUQ?oc=5",
+        "source": "Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbGxOa29aWTlQSU8tenMxdVVxUXpudnpXOHdvOHlZNUJhN2JLcE4xSThPMmJLVmhNUkpQb1llQkVoUlZVbWVRS0NPMXRtYnpTZUpJdlkxTjNwNXkzRlhFN1I2LXBZRWY2dFd2cEtnbkR4TUJkdVF0S19KbDBvTFhrdWVwUjExNC10aWtiWmNRUWZPdDU0V3FhRFpvLW4tWXZGZV91TnBjWWEtUEtKdVVPaQ?oc=5",
         "sentiment": "bullish",
         "sentimentValue": 1,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-29",
+        "id": "news-VND-30",
         "title": "FPT đối mặt áp lực biên lợi nhuận, cổ phiếu dò đáy mới",
         "summary": "Bản tin phân tích về VND từ nguồn Baodautu.vn. Cập nhật ngày 2026-11-19.",
         "category": "biz",
@@ -2149,7 +2199,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-30",
+        "id": "news-VND-31",
+        "title": "Cổ phiếu ngày 19/11: DPM giảm kỳ vọng lợi nhuận, SBT chưa hấp dẫn",
+        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-11-19.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-19",
+        "source": "Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONlpHb1g5bGhUUEtyX09LY2dBZlNIQmhYOTJOOU1zd0xUWTlCZm9aUDRFckJ5SVhrUG1CcG5qenVPbTFCQzNQUC1GdkhqLU8wTHJ6OTFLVHJvelBLRFQ1MnZFa1dQYk9EajhndHV3VnVaNHRoaHE5eWU3UEFvc2VSWTJzTXpjb3VMV1ZsOS0yN0xXRjRjS2M3MDNLQndZSUt6X2dUNTdOOHphQ2I4QVMw?oc=5",
+        "sentiment": "bearish",
+        "sentimentValue": -1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-32",
         "title": "Chi phí vốn gây sức ép lên lợi nhuận doanh nghiệp bất động sản",
         "summary": "Bản tin phân tích về VND từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-11-17.",
         "category": "biz",
@@ -2163,21 +2227,35 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-31",
-        "title": "FPT Telecom sắp chi gần 1.500 tỷ đồng trả cổ tức, Bộ Công an nhận hơn 741 tỷ đồng và hàng chục triệu cổ phiếu thưởng",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-11-13.",
+        "id": "news-VND-33",
+        "title": "ABBank (ABB) phát hành gần 200 triệu cổ phiếu thưởng, lợi nhuận 9 tháng vượt 4.300 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-11-16.",
         "category": "disclosure",
         "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-11-13",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNa205V2twaEtod0V2dEZwZXdQSjBITDZVLWJDNzdLd3VqS2NHTEtiRFVPdVVQSnJIUVlER3VueDFYSC01TFd2dmJTNXIyR3VvVFdRTTlnZDYtVzJSSFVxc0VBVTRtX2g5TEdrZW1BcWhSeUNhb2ZKUEQ0TjY5THBremVTMFNPODNXamVpc0lHajFWM05Ydnd2T0c4YVFmSEZXU183T2VLRWVyeDZkN1NEdE5SUW5mZzZiWTFtYkhvTGcxRE9PYWY1bmZTWVVhTDJUNmRFNG9jYjktdTFNMTBTc3dWMEhONXZLWUE?oc=5",
+        "date": "2026-11-16",
+        "source": "Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQLWo3S19fTUk4ZDJPa3BVNVhEUG1PYU82Wm1RWXkzbkpWN2FUMld4d3E0QUtRaHlsZW9lUldVaFBZNFlsanBlSVRwX2szeldTVGsxV0pJOG8zR1VYR0pQV1k2OFlFS0pydVRrUW1IYXJGaS1oWmpsU0xxZ0E1aDNINlJZRmtwTExQZzZTR2FPSEN6ZUhkRFNocWdJVS1ZdUVjRXI4Y0NHbzkteUtjU2l4V2ZkMnV4bm43ajBQRUxZZmtVQUE?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-34",
+        "title": "Tôn Đông Á (GDA) sắp phát hành thêm hơn 14,9 triệu cổ phiếu để trả cổ tức năm 2025",
+        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-11-15.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-11-15",
+        "source": "Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY0dGOWR1R3ZEOUI2ejlwZ3l2dHB0M3ZzNDY1X1lxNUctNlVYMVdpNzR4YzI2N1RDM00wSWcyOVFsdEd6c0dCVlI0OEhUdXhLSzJReFdRSEdSTGdkWVhGNGNfdEVxb0M2LWtTTEZjWlBzYno5aGQ4MzJadjVFdHZZVlU0QmYybmZRWEVGam1EamhISWY0ZEhheURveEdsc1NOQ0d0azRkV2dmdnZTZDVpVk9EQTRnVlItVlBMSXFrbzJSVU05OTRqbtIBxAFBVV95cUxNcXRSdDNLZHI4a0hYai1DYkdWNENHZ3l2QmJnZ1ExcVRvVkliNWtqRnJNbXpkWW44TmJOWVpLTmVtWHFQcWRud1VmVERlUHgyY1ItX1NER2s2eHBVRHBHOEo2Wjc1b0o0bHNweFRLYkl2bnRCN2ZsS1NPaUQtbmhaRzhvTURJd01CNUJTZ2huWUdjR1FUMnAzQ2ZTN1JUMzllQzcyaDZfZFlkcWxRNndBVFZPZHVqREQ4M1kxdEdGUW15aFRn?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Rất cao",
         "weight": 2.0
       },
       {
-        "id": "news-VND-32",
+        "id": "news-VND-35",
         "title": "ĐHĐCĐ bất thường của VNDIRECT và những chuyển động đáng chú ý phía sau cổ phiếu VND",
         "summary": "Bản tin phân tích về VND từ nguồn VIETTIMES. Cập nhật ngày 2026-11-11.",
         "category": "disclosure",
@@ -2191,21 +2269,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-33",
-        "title": "Nhiều doanh nghiệp lớn sắp đại hội cổ đông bất thường",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeBiz. Cập nhật ngày 2026-11-09.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-11-09",
-        "source": "CafeBiz",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzNsTGh4X3VhRDRVUVJLTHZhbmhvb1hJUGtlb2x0bl9nSnNYdFJrY2cyN00wZnlJVU1peFdlbGlXeEJFZWJfdmxlV2VwQTFOeVhPczFCM3NqaGdQSGc3ZGVZNHJTanhqOTg2RHJHUmNZbjc2VnA0U1lKa0FTOXJCVC16Q1JaLVh2dU9LRGNzQWNjY2gyVzg3b1ljZw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-34",
+        "id": "news-VND-36",
         "title": "Vinamilk đạt doanh thu hơn 53.000 tỷ đồng trong 9 tháng",
         "summary": "Bản tin phân tích về VND từ nguồn VnExpress. Cập nhật ngày 2026-11-09.",
         "category": "biz",
@@ -2219,21 +2283,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-35",
-        "title": "Lịch chốt quyền cổ tức tuần 9-13/11: Nhựa Bình Minh trả cao nhất 65%, VEAM chi gần 7.000 tỷ đồng",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí điện tử Thương Trường. Cập nhật ngày 2026-11-08.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-11-08",
-        "source": "Tạp chí điện tử Thương Trường",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOVVdsYmppa0JNVGlQbXVtMzRxa1A4NHQxMW12Mnhka0NvcnBYMEdyOGJqU2dEa1FoN3ZCbm0zVkE0ZTNPbTNWNTdSNm1naGF4OWVWRjhUbGhQMFRxWTg1aHFkN2lWSXg5YzNVcENxWFlFOEUySHcwYlhCdmNLSGtxV3hIYUVjZG9pWGN6VG1KU2F5a3ptc1dpb2Z4Z0xfOXdmdzBPN1Nmem5KX3I3NzQ2Z2tuNFY0S2dUNFpUS3YtSTFCNjcyV1hxcE14VXFISVkwM1E?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-36",
+        "id": "news-VND-37",
         "title": "Cổ phiếu VNDirect (VND) biến động lớn trước thềm đại hội, khối ngoại đổ xô mua ròng gần trăm tỷ",
         "summary": "Bản tin phân tích về VND từ nguồn Người Quan Sát. Cập nhật ngày 2026-11-06.",
         "category": "analyst",
@@ -2247,7 +2297,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-37",
+        "id": "news-VND-38",
         "title": "VNDirect sắp họp đại hội bất thường",
         "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-11-05.",
         "category": "disclosure",
@@ -2255,20 +2305,6 @@
         "date": "2026-11-05",
         "source": "CafeF",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbGE5bTNhNFU1bnYta0RNeE5pVmNHRmh0YlFOX0ttNzV3c1drMDRXYVJyU3dCTGV3ZklhU2x5RHhMSFNuNVJITkoxTm45Rjk5ZHAtMXhJVkpBLTlqSXUyakJKNldpdWlNSEJOUGcyaXRGdzZFNG4yU2pNRTJTay1NbQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-38",
-        "title": "Quý III: Nhiều doanh nghiệp hụt lợi nhuận",
-        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-11-05.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-05",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRVZYSWFxMjc3WG9NZzJ2RDM2MHk3YThGS2hpQXJfZ0hNVDZVZVJuUElONkJHbUstdHpUUXgxRG5xNFIwaVFhWnZ5LU0yQWpNYmxzOXFaN0FUSGlKV0FLV2IxSFdjdzZBQnZXeWdBS2VFQ1FWOFAwZnZrMjlpcVhDRjFaS2YxeUgwc1VTSE4xZXVqNzdS0gGQAUFVX3lxTE1hMU5yOGZPLTZBNnZGbGlKLVhZWE4tQ0VrenRmVk9LYzhsNDJiemI0SEN4VEdjVkJiSVNjVTVzRG9NMEs0YWx2dEdmLW5Idm1NNzlnbjVsU2JzbmU0N0RleXJMS3BmdjVPVF94NjVmMlQ0Rld6S0RzYllfRjF5eFBNOVhFcHMwUmxLbl9va1JlZA?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
@@ -2290,6 +2326,20 @@
       },
       {
         "id": "news-VND-40",
+        "title": "Chứng khoán Bảo Minh mua lại 200 tỷ đồng trái phiếu",
+        "summary": "Bản tin phân tích về VND từ nguồn thuonghieucongluan.com.vn. Cập nhật ngày 2026-10-28.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-10-28",
+        "source": "thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRUNNZ3JGSzdodUdnWUpJRldhY0dyVnFSd2FNaDlYeDdQNnRHbnE2VFFVVFFpZkMwaTZIZDlmeGpCcVFOQmdYUzF5UEVLUEZNc2piS3hCa1lBd0Y4U3NfbzJiMVJ1MlFnUHdURGN6ZzRMM2RkQkR4V2dCVmNYTGVoOUQtQ3FIb1lvOU00VGQwZ3h1TjdtYWlXVFZEXzQ5Rm8?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-41",
         "title": "Chứng khoán VNDirect (VND) báo lãi quý III giảm mạnh 65%, tạm lỗ gần 160 tỷ đồng một vào cổ phiếu thép",
         "summary": "Bản tin phân tích về VND từ nguồn Người Quan Sát. Cập nhật ngày 2026-10-21.",
         "category": "biz",
@@ -2303,7 +2353,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-41",
+        "id": "news-VND-42",
+        "title": "PNJ tăng trần lên 19.750 đồng, chờ quyết định lớn tại đại hội bất thường",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo VietNamNet. Cập nhật ngày 2026-10-21.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-10-21",
+        "source": "Báo VietNamNet",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenlpMGYwbFFaZm5MazhHaXZYbWVIdV9YMXhNRG1HVnYtVnBLN1VMeXMxenc1ZG5SdFlwNjE5TTZtMnFWUGVIM205dGRRMG5VaE9ha2xpVDNIWHVPcGV2eDcyNGdxS05nSHJtYkxyWTB3RTIxdEZCb0NjQmdyWTJtTVZ5Vk9ZWlVjdUJ5Y3k2ajRKNVlLMWtsWUt2RTJMVlVsLVV3MlVPOUFOZw?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-43",
         "title": "Cập nhật số liệu CTCK ngày 21/10: Chứng khoán SSI, VNDirect, SHS đồng loạt hé lộ số lợi nhuận quý 3, nhiều khoản thua lỗ lộ diện",
         "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-10-21.",
         "category": "analyst",
@@ -2317,7 +2381,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-42",
+        "id": "news-VND-44",
+        "title": "Lịch chốt quyền cổ tức tuần 5-9/10: Cổ tức tiền mặt cao nhất 6.500 đồng/cp",
+        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-10-04.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-10-04",
+        "source": "Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdXgzZnlMTWVISEN5eUZYazQwdE50d3Z0aF95bHNkOW1TUndpOWtWNHE3bjRFeEVjMzVfcTZYeERqME5wem1EcFZ0X1NmOVZBNk5LOERZTHJfQmJaWHhvRE9Dc1lNdWduVV9qeURSd2lJbWRsQVk4cFFRMTV2UFp3V1diVlNDU1JTVEY0MHRaTVBOSFJSUGhzNFV0N0ZqaUZtTVdrZEEtWG1wUEluQmdrR2E1TklmVVY2WFQ4Mw?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-45",
         "title": "Kênh đầu tư: VND đang 'sáng' hơn đất, vàng, chứng khoán",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-10-03.",
         "category": "biz",
@@ -2331,21 +2409,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-43",
-        "title": "Phép thử với cổ đông tại PNJ",
-        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-10-01.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-01",
-        "source": "Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xQ2tlOTh2UUZXV1JDTk1Da2tlYUxFVEYxbTdMVEFXQThqUkw1N1FCRE04VW1UOHpyb0tDX2lsd1lXYVQ3LTFGcWRXSGNKMjJrRDBucE1tWFBZQzYtdDlCcDViZXR1ZlY2dkhrZW1INTJaRGNOUlYzc2tJaFBiQQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-44",
+        "id": "news-VND-46",
         "title": "SHS dự kiến chi gần 450 tỷ đồng trả cổ tức tiền mặt",
         "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-09-30.",
         "category": "disclosure",
@@ -2359,21 +2423,35 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-45",
-        "title": "Cổ đông của Thế Giới Di Động sắp nhận thêm gần 1.500 tỷ đồng cổ tức",
-        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-09-21.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-09-21",
-        "source": "thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMEc3OEJjQml4STdpWHFCTDBFYjNaMmZmNS10U3VNVms1U1h5cklOMVhBdlpyRXFlU0xSOVRtWEltQjZyY3NhNUxqTV9BUEZJZHo0eWpMYlM4ekxYcWpUemNjZks3Y3Joc3VpV0hNQjhPYV84amItOXNaUDNsWU9JcWFXUXpPMFFJMlozM2twUjJ5T1F1a0FjUTJaRHNBZW1xb19sc1FTSWlXT01SZWV6MkdxUQ?oc=5",
+        "id": "news-VND-47",
+        "title": "MB hoàn tất chào bán hơn 805 triệu cổ phiếu, chạm đỉnh vốn điều lệ 100.000 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-09-25.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-09-25",
+        "source": "Thời báo Tài chính Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTjhCczBOQVJTVnRIb2RuTEw5UzhaUnhMdlUyT1hVWnlocVU2Zkc3bHNONEExRFlNaVNZLWVfYm5rb2RjdTNjeU9JZ2c5ZkpFQXB1Z2ozRTlmZzJfVVJ2emxQQi1lZzhYd1ZJSUtSRTAzYXhnZXVzX1VLd1REZl9CWlRQXzFicU5fV0ljVlZRTWJ6TEFtQnNuMXhXN0taVGIzOWFBOENOaG1sWHFxbmNTRktwS2ZnLVk1dnJmYUJONzJBLXk0eHc?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-48",
+        "title": "Chứng khoán Kỹ Thương (TCX) chia cổ tức tỷ lệ 5:1, vốn điều lệ sắp vượt mốc 33.000 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-09-08.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-09-08",
+        "source": "Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUlUwMzI5TTFwYU5xRThUUWZUYm1iOHFiX3lyamZLUEU2V0tMSTZaNkNIcllMUHIyd3BtM0tqZVlhMVJpQ1FndGhZdXFEVG5WZTdIa1lsWFVMXzlYX2JvakFnWFo1dUFjQWNTZWw4UF93QVNPMjhKZGd2RWZXQzNsOUpkWGFRbmExTG5jMGwyYTVkY291LWVjNW9GTWwzU01SdzY3WVc0UF8yZ2NqeXQ1R3UyVEExQnhCUmJBa0lORGdGV0k?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
         "impact": "Rất cao",
         "weight": 2.0
       },
       {
-        "id": "news-VND-46",
+        "id": "news-VND-49",
         "title": "Chứng khoán VNDIRECT (VND) bị phạt và truy thu thuế gần 6,97 tỷ đồng",
         "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-08-28.",
         "category": "macro",
@@ -2387,7 +2465,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-47",
+        "id": "news-VND-50",
         "title": "Cổ đông ngân hàng nhận cổ tức khủng",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Tiền Phong. Cập nhật ngày 2026-08-17.",
         "category": "disclosure",
@@ -2399,69 +2477,28 @@
         "sentimentValue": 0,
         "impact": "Rất cao",
         "weight": 2.0
-      },
-      {
-        "id": "news-VND-48",
-        "title": "Cổ đông VIX sắp nhận cổ tức bằng cổ phiếu tỷ lệ 5%",
-        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-08-13.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-08-13",
-        "source": "thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdm1qMFBpWm1TcXNrdEI3ZXViTkVMR3FJM2ZSUXFrYTFQSmNybmlhR3ZlREFQN2dVaVpUVExNcTFwTUtBaDhuNndZMlpyTVZTbEdsaG1sbG5SaGpDakllQ293S1o5ejVyeFc3N2JObEljay1nb1pGM0hBWWlNSHRmY2c2WHM4ZmVDY1FTdmN5U2FlOEJILXVPWjJfWQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-49",
-        "title": "VND: Thống kê giao dịch - Lịch sử giá cổ phiếu",
-        "summary": "Bản tin phân tích về VND từ nguồn 24HMoney. Cập nhật ngày 2026-08-04.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-08-04",
-        "source": "24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE93MFd2WEFPQ1RnLVJkN3BqZnExdW9QemVsb0dVQmtDM0gtOThxOXRvWEZYSGtqa0hKODZMU0IwM1pEX2dCb3FJWU00MHN6OFF1Z1lvVg?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-50",
-        "title": "Eximbank sắp bầu bổ sung dàn lãnh đạo mới tại Đại hội đồng cổ đông bất thường",
-        "summary": "Bản tin phân tích về VND từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-07-22.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-07-22",
-        "source": "Thời báo Tài chính Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaXdkMS1rNkdsX3Z4LW9mQUphTzM3TkxBdE45dHVZU3VkbWQ3TE4wcS1VVTdxQXpBczlfU1FvTkowSnZnb2llbWpBZldKVDZCNjhzN1dkaE12OEFfUDlSdjZaWXd4WG84clE4UHVIMWR4UzVvamZ0dlVrYUNocmFWRXh4dElrWExaQ1lfajVnTjB3T1ZUT3A1WUU5Wk8zaEZKOHVKY1BvTGJiVDIxRVUzRmpLOXl5QWxFN3JKSzRpTm8?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
       }
     ],
     "sentiment": {
-      "score": 11.2,
+      "score": 14.5,
       "verdict": "NEUTRAL",
       "verdictText": "Trung Lập (Thông tin đan xen hai chiều)",
       "verdictBadge": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-      "bullishCount": 8,
-      "neutralCount": 38,
-      "bearishCount": 4,
+      "bullishCount": 10,
+      "neutralCount": 35,
+      "bearishCount": 5,
       "totalCount": 50,
       "categoryScores": {
-        "biz": 8.1,
-        "macro": 55.6,
-        "analyst": -33.3,
-        "disclosure": 19.0
+        "disclosure": 52.2,
+        "biz": -3.4,
+        "sector": 0.0,
+        "analyst": -28.6,
+        "macro": 0.0
       }
     },
     "tldr": {
       "title": "VND 30 Ngày: Toàn Cảnh Bản Tin & Tâm Lý Thị Trường",
-      "summary": "Bản tin 30 ngày của VND ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'Geely EX2 vừa phá kỷ lục doanh số tồn tại hơn 10 năm tại Trung Quốc'. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
+      "summary": "Bản tin 30 ngày của VND ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'AFIEX (AFX) chốt quyền phát hành 45,5 triệu cổ phiếu, dự nâng vốn lên 805 tỷ đồng'. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
       "metricBoxes": [
         {
           "label": "Tổng Tin & Sự Kiện",
@@ -2470,12 +2507,12 @@
         },
         {
           "label": "Tỷ Lệ Tích Cực",
-          "value": "16.0%",
+          "value": "20.0%",
           "type": "neutral"
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "+11.2",
+          "value": "+14.5",
           "type": "neutral"
         },
         {
@@ -2484,21 +2521,6 @@
           "type": "neutral"
         }
       ]
-    },
-    "aiNewsAnalysis": {
-      "overallSentiment": "Trung Tính",
-      "sentimentScore": 10,
-      "executiveSummary": "Dòng chảy thông tin báo chí 30 ngày qua của VND duy trì sự ổn định, tập trung vào kết quả kinh doanh và hoạt động vận hành.",
-      "catalysts": [
-        "Tiến độ các dự án trọng điểm và kế hoạch chi trả cổ tức."
-      ],
-      "keyRisks": [
-        "Biến động giá nguyên vật liệu và sức mua thị trường."
-      ],
-      "catalystTimeline": "Trung hạn (3-6 tháng)",
-      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
   },
   "beneishMScore": {
@@ -2737,80 +2759,6 @@
       "latestCfo": 3756.0,
       "latestCapex": 11.0,
       "constructionInProgress": 6.0
-    },
-    "aiAuditComment": {
-      "auditVerdict": "Cần Lưu Ý Kế Toán",
-      "forensicDiagnosis": "Hệ thống kế toán pháp y ghi nhận Beneish M-Score đạt -0.93. Báo cáo tài chính phản ánh đúng chuẩn mực, không có dấu hiệu thao túng trọng yếu.",
-      "dupontEarningsQuality": "Chất lượng lợi nhuận ổn định, cơ cấu ROE được hỗ trợ bởi hiệu quả kinh doanh cốt lõi thay vì lạm dụng đòn bẩy tài chính quá mức.",
-      "auditorChecklist": [
-        "Theo dõi kỳ thu tiền bình quân và trích lập dự phòng phải thu.",
-        "Kiểm tra tiến độ tài sản dở dang dài hạn."
-      ],
-      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
-  },
-  "aiDeepDive": {
-    "thesisHeadline": "Luận Điểm Đầu Tư VND: Định Giá Hợp Lý, Biên An Toàn -36.3%",
-    "cfaSummary": "VND ghi nhận thị giá 13,500 đ so với giá trị nội tại hội tụ 9,907 đ (Biên an toàn MoS: -36.3%, Upside kỳ vọng: -26.6%). Doanh nghiệp duy trì nền tảng tài chính ổn định và vị thế ngành vững chắc.",
-    "valuationConvergenceAnalysis": "Mô hình hội tụ 10 phương pháp định lượng xác lập giá trị hợp lý 9,907 đ. Với thị giá hiện tại 13,500 đ, cổ phiếu mở ra biên an toàn -36.3% bảo vệ vốn trước các biến động thị trường.",
-    "financialHealthCheck": "Cấu trúc vốn lành mạnh, đòn bẩy tài chính trong ngưỡng an toàn và hệ số thanh toán bảo đảm tính thanh khoản kinh doanh.",
-    "growthAndMoatAnalysis": "Duy trì con hào kinh tế vững chắc với năng lực cạnh tranh cốt lõi, tỷ suất sinh lời trên vốn vượt trội chi phí vốn bình quân WACC.",
-    "catalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "coreCatalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "downsideRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "investmentRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "actionStrategy": "Khuyến nghị CÂN NHẮC CHỐT LỜI. Nhà đầu tư có thể giải ngân từng phần (DCA) khi thị giá tiệm cận hoặc nằm dưới vùng mua an toàn 7,900 đ và cân nhắc chốt lời từng phần quanh ngưỡng mục tiêu 10,400 đ.",
-    "recommendation": "CÂN NHẮC CHỐT LỜI",
-    "convictionScore": 60,
-    "targetHorizon": "12 - 24 Tháng",
-    "safeBuyZone": 7900.0,
-    "takeProfitZone": 10400.0,
-    "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
-  },
-  "dividendSustainability": {
-    "aiDividendAudit": {
-      "safetyRating": "Cần Theo Dõi (Borderline)",
-      "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-      "trapRiskLevel": "Trung Bình",
-      "capitalAllocationScore": 6.5,
-      "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-      "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-      "redFlags": [],
-      "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
-  },
-  "aiDividendAudit": {
-    "safetyRating": "Cần Theo Dõi (Borderline)",
-    "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-    "trapRiskLevel": "Trung Bình",
-    "capitalAllocationScore": 6.5,
-    "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-    "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-    "redFlags": [],
-    "updatedAt": "2026-12-05T11:45:35.374817+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
   }
 }
