@@ -728,9 +728,10 @@ export default function Dashboard({
             riskRatios={riskRatios}
           />
 
-          {/* Trung Tâm Phân Tích 7 Đồ Thị & Công Cụ Tương Tác */}
+          {/* Trung Tâm Phân Tích & Kịch Bản */}
           <DashboardAnalyticsHub
             portfolio={portfolio}
+            watchlist={watchlist}
             buyOrders={buyOrders}
             sellOrders={sellOrders}
             dividends={dividends}

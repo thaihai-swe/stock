@@ -7,10 +7,15 @@ import BenchmarkComparisonChart from '../charts/BenchmarkComparisonChart.jsx';
 import RealPurchasingPowerCard from './RealPurchasingPowerCard.jsx';
 import PortfolioCorrelationRebalancer from './PortfolioCorrelationRebalancer.jsx';
 import PortfolioWhatIfSimulator from './PortfolioWhatIfSimulator.jsx';
+import PortfolioFundamentalXRayCard from './PortfolioFundamentalXRayCard.jsx';
+import RelativeStrengthRankingCard from './RelativeStrengthRankingCard.jsx';
+import PortfolioMoneyFlowRadarCard from './PortfolioMoneyFlowRadarCard.jsx';
+import PortfolioPhilosophiesCard from './PortfolioPhilosophiesCard.jsx';
 import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
 
 export default function DashboardAnalyticsHub({
   portfolio = [],
+  watchlist = [],
   buyOrders = [],
   sellOrders = [],
   dividends = [],
@@ -66,10 +71,24 @@ export default function DashboardAnalyticsHub({
     },
     {
       id: 'risk',
-      label: 'Rủi Ro & Kịch Bản',
+      label: 'Rủi Ro & Sức Mạnh',
       icon: '🛡️',
-      desc: 'Mô phỏng sốc thị trường, giả lập đổi mã What-If và đo sức mua thực sau lạm phát',
+      desc: 'Sức mạnh tương đối vs VN-Index, mô phỏng sốc thị trường What-If và sức mua thực sau lạm phát',
       tabs: [
+        {
+          id: 'rs_ranking',
+          label: 'Sức Mạnh Tương Đối (RS)',
+          shortLabel: 'RS vs VNI',
+          icon: '⚡',
+          desc: 'Chấm điểm sức mạnh giá 1M/3M/6M/1Y của từng mã so với VN-Index để phân loại mã dẫn dắt & suy yếu',
+        },
+        {
+          id: 'money_flow',
+          label: 'Radar Dòng Tiền Lớn',
+          shortLabel: 'Dòng Tiền',
+          icon: '📡',
+          desc: 'Tổng hợp CMF, OBV, khoảng cách tới vùng thanh khoản POC, cảnh báo Wyckoff & VaR 95% toàn danh mục',
+        },
         {
           id: 'whatif',
           label: 'Kịch Bản "Nếu... Thì"',
@@ -88,10 +107,24 @@ export default function DashboardAnalyticsHub({
     },
     {
       id: 'allocation',
-      label: 'Phân Bổ & Tái Cân Bằng',
+      label: 'Phân Bổ & Chất Lượng',
       icon: '⚖️',
-      desc: 'Cấu trúc tỷ trọng mã/ngành, ma trận tương quan và kế hoạch tái cân bằng lô 100 cp',
+      desc: 'X-Ray chỉ số cơ bản danh mục vs VN-Index, cấu trúc tỷ trọng và kế hoạch tái cân bằng lô 100 cp',
       tabs: [
+        {
+          id: 'xray',
+          label: 'X-Ray Cơ Bản Danh Mục',
+          shortLabel: 'X-Ray Cơ Bản',
+          icon: '🔬',
+          desc: 'P/E, P/B, ROE, Biên an toàn (MoS) và Cổ tức gia quyền toàn danh mục đối chiếu trực tiếp với VN-Index',
+        },
+        {
+          id: 'philosophies',
+          label: '4 Triết Lý Đầu Tư',
+          shortLabel: '4 Triết Lý',
+          icon: '🏛️',
+          desc: 'Chấm điểm toàn danh mục theo Warren Buffett, Benjamin Graham, Peter Lynch và CANSLIM + phát hiện mã lệch chuẩn',
+        },
         {
           id: 'allocation',
           label: 'Cấu Trúc Phân Bổ',
@@ -163,6 +196,25 @@ export default function DashboardAnalyticsHub({
             marketPrices={marketPrices}
           />
         );
+      case 'rs_ranking':
+        return (
+          <RelativeStrengthRankingCard
+            portfolio={portfolio}
+            watchlist={watchlist}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
+      case 'money_flow':
+        return (
+          <PortfolioMoneyFlowRadarCard
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
       case 'whatif':
         return (
           <PortfolioWhatIfSimulator
@@ -181,6 +233,24 @@ export default function DashboardAnalyticsHub({
             sellOrders={sellOrders}
             dividends={dividends}
             marketPrices={marketPrices}
+          />
+        );
+      case 'xray':
+        return (
+          <PortfolioFundamentalXRayCard
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
+      case 'philosophies':
+        return (
+          <PortfolioPhilosophiesCard
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            onSelectSymbolModal={onSelectSymbolModal}
           />
         );
       case 'allocation':
@@ -360,6 +430,20 @@ export default function DashboardAnalyticsHub({
             <div className="space-y-4">
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>⚡</span> Sức Mạnh Tương Đối vs VN-Index (RS Ranking)
+                </h4>
+                {renderModule('rs_ranking')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>📡</span> Radar Dòng Tiền Lớn &amp; Cấu Trúc Khớp Lệnh
+                </h4>
+                {renderModule('money_flow')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
                   <span>🧪</span> Kịch Bản "Nếu... Thì" (What-If Simulator)
                 </h4>
                 {renderModule('whatif')}
@@ -378,6 +462,20 @@ export default function DashboardAnalyticsHub({
             <div className="space-y-4">
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>🔬</span> X-Ray Cơ Bản Toàn Danh Mục vs VN-Index
+                </h4>
+                {renderModule('xray')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>🏛️</span> Chấm Điểm Danh Mục Theo 4 Triết Lý Kinh Điển
+                </h4>
+                {renderModule('philosophies')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
                   <span>🥧</span> Cấu Trúc Phân Bổ Vốn
                 </h4>
                 {renderModule('allocation')}
@@ -385,7 +483,7 @@ export default function DashboardAnalyticsHub({
 
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
-                  <span>⚖️</span> Ma Trận Tương Quan & Tái Cân Bằng
+                  <span>⚖️</span> Ma Trận Tương Quan &amp; Tái Cân Bằng
                 </h4>
                 {renderModule('rebalance')}
               </div>

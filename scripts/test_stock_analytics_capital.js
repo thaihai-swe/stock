@@ -17,6 +17,15 @@ import {
   simulateMarketShock,
   simulatePortfolioWhatIf,
 } from '../src/utils/scenarioAnalytics.js';
+import {
+  computePortfolioFundamentalXRay,
+  computeVnindexHorizonReturns,
+  computeRelativeStrengthRanking,
+} from '../src/utils/portfolioXRay.js';
+import {
+  computePortfolioMoneyFlowRadar,
+  computePortfolioPhilosophies,
+} from '../src/utils/portfolioIntelligence.js';
 
 let passed = 0;
 function test(name, fn) {
@@ -325,6 +334,143 @@ test('11. computePositionSizing tính chuẩn lô 100 cp theo ngân sách rủi 
   assert.equal(s3.isValid, false);
 });
 
+// === PHẦN G: PORTFOLIO FUNDAMENTAL X-RAY & RELATIVE STRENGTH (RS RANKING) ===
+test('12. computePortfolioFundamentalXRay tính P/E điều hòa gia quyền, ROE & đối chiếu VN-Index', () => {
+  const portfolio = [
+    { symbol: 'ACB', totalQty: 2000, avgCost: 25_000 }, // 50tr (50%)
+    { symbol: 'FPT', totalQty: 500, avgCost: 100_000 }, // 50tr (50%)
+  ];
+  const marketPrices = { ACB: { price: 25_000 }, FPT: { price: 100_000 } };
+  const fundamentalsMap = {
+    ACB: { sector: 'Ngân hàng', valuation: { pe: 6, pb: 1.2, marginOfSafety: 25, threeLayerDecision: { compositeScore: 8.2 } }, profitability: { roe: 20 }, dividends: { yield: 4 } },
+    FPT: { sector: 'Công nghệ', valuation: { pe: 18, pb: 4.0, marginOfSafety: 10, threeLayerDecision: { compositeScore: 7.4 } }, profitability: { roe: 24 }, dividends: { yield: 2 } },
+  };
+
+  // Weighted Harmonic Mean P/E = 1 / (0.5/6 + 0.5/18) = 1 / (4/36) = 9.0x
+  const xray = computePortfolioFundamentalXRay({
+    portfolio,
+    marketPrices,
+    fundamentalsMap,
+    vnindexBenchmark: { pe: 12, pb: 1.8, roe: 15 },
+  });
+
+  assert.equal(xray.summary.portfolioPE, 9);
+  assert.equal(xray.summary.portfolioROE, 22);
+  assert.equal(xray.summary.portfolioDivYield, 3);
+  assert.equal(xray.summary.peVsVnindexPct, -25);
+  assert.equal(xray.summary.roeVsVnindexPts, 7);
+  assert.equal(xray.summary.zoneBreakdown.cheapPct, 50);
+  assert.equal(xray.summary.verdictTone, 'good');
+});
+
+test('13. computeRelativeStrengthRanking & computeVnindexHorizonReturns xếp hạng Leader vs Laggard chính xác', () => {
+  const nowSec = Math.floor(new Date('2026-06-01T00:00:00Z').getTime() / 1000);
+  const vnOhlc = {
+    t: [nowSec - 365 * 86400, nowSec - 180 * 86400, nowSec - 90 * 86400, nowSec - 30 * 86400, nowSec],
+    c: [1000, 1050, 1100, 1150, 1200], // 1Y +20%, 6M +14.29%, 3M +9.09%, 1M +4.35%
+  };
+  const vnRet = computeVnindexHorizonReturns(vnOhlc);
+  assert.equal(vnRet.hasRealData, true);
+  assert.equal(vnRet.y1, 20);
+
+  const rs = computeRelativeStrengthRanking({
+    portfolio: [
+      { symbol: 'FPT', totalQty: 1000, avgCost: 100_000 },
+      { symbol: 'HPG', totalQty: 1000, avgCost: 25_000 },
+    ],
+    watchlist: [{ symbol: 'MWG' }],
+    fundamentalsMap: {
+      FPT: { performance: { m1: 15, m3: 30, m6: 40, y1: 60, range52wPercent: 92 } }, // Leader
+      HPG: { performance: { m1: -8, m3: -15, m6: -10, y1: -5, range52wPercent: 18 } }, // Laggard
+      MWG: { performance: { m1: 8, m3: 18, m6: 20, y1: 30, range52wPercent: 70 } },
+    },
+    vnindexReturns: vnRet,
+    includeWatchlist: true,
+  });
+
+  assert.equal(rs.items.length, 3);
+  assert.equal(rs.items[0].symbol, 'FPT');
+  assert.equal(rs.items[0].tier, 'leader');
+  assert.equal(rs.items[2].symbol, 'HPG');
+  assert.equal(rs.items[2].tier, 'laggard');
+  assert.equal(rs.summary.leadersCount, 2);
+  assert.equal(rs.summary.laggardsCount, 1);
+});
+
+// === PHẦN H: RADAR DÒNG TIỀN LỚN & 4 TRIẾT LÝ ĐẦU TƯ KINH ĐIỂN ===
+test('14. computePortfolioMoneyFlowRadar tổng hợp đúng CMF, tỷ trọng tích lũy/phân phối, POC & cảnh báo Wyckoff', () => {
+  const portfolio = [
+    { symbol: 'ACB', totalQty: 3000, avgCost: 20_000 }, // 60tr (60%)
+    { symbol: 'HPG', totalQty: 1600, avgCost: 25_000 }, // 40tr (40%)
+  ];
+  const marketPrices = { ACB: { price: 22_000 }, HPG: { price: 24_000 } };
+  const financialsBySymbol = {
+    ACB: {
+      marketProfile: {
+        moneyFlow: { cmf: 0.14, cmfStatus: 'ACCUMULATION', obvTrend: 'BULLISH_FLOW', vpci: 1.1 },
+        volumeAtPrice: { poc: { priceMid: 20_000 } }, // Giá 22k > POC 20k (+10%)
+        wyckoffEffort: { effortWithoutResultDetected: false, state: 'BALANCED_MARKET' },
+        tailRisk: { var95: 2.1 },
+        archetype: { name: 'Tích Lũy Nền Chặt' },
+      },
+    },
+    HPG: {
+      marketProfile: {
+        moneyFlow: { cmf: -0.11, cmfStatus: 'DISTRIBUTION', obvTrend: 'BEARISH_FLOW', vpci: -0.5 },
+        volumeAtPrice: { poc: { priceMid: 26_000 } }, // Giá 24k < POC 26k (-7.69%)
+        wyckoffEffort: { effortWithoutResultDetected: true, state: 'EFFORT_NO_RESULT' },
+        tailRisk: { var95: 3.4 },
+        archetype: { name: 'Phân Phối Vùng Đỉnh' },
+      },
+    },
+  };
+
+  const radar = computePortfolioMoneyFlowRadar({ portfolio, marketPrices, financialsBySymbol });
+  assert.equal(radar.summary.coveragePct, 100);
+  assert.equal(radar.summary.abovePocCount, 1);
+  assert.equal(radar.summary.belowPocCount, 1);
+  assert.equal(radar.summary.wyckoffAlertsCount, 1);
+  assert.ok(radar.summary.accumulationWeightPct > 60);
+  assert.equal(radar.items[0].symbol, 'ACB');
+  assert.equal(radar.items[0].flowSignal, 'strong_accumulation');
+  assert.equal(radar.items[1].flowSignal, 'strong_distribution');
+});
+
+test('15. computePortfolioPhilosophies xác định đúng phong cách chủ đạo & mã lệch chuẩn', () => {
+  const portfolio = [
+    { symbol: 'FPT', totalQty: 700, avgCost: 100_000 }, // 70tr (70%) - chuẩn Buffett + Lynch
+    { symbol: 'SPEC', totalQty: 3000, avgCost: 10_000 }, // 30tr (30%) - mã đầu cơ yếu
+  ];
+  const marketPrices = { FPT: { price: 100_000 }, SPEC: { price: 10_000 } };
+  const fundamentalsMap = {
+    FPT: {
+      sector: 'Công nghệ',
+      valuation: { pe: 14, pb: 3.2, marginOfSafety: 15 },
+      profitability: { roe: 24, roa: 12, netMargin: 15, grossMargin: 38 },
+      health: { debtToEquity: 0.4, currentRatio: 1.8 },
+      performance: { avgVol30d: 1_500_000, range52wPercent: 80 },
+    },
+    SPEC: {
+      sector: 'Xây dựng',
+      valuation: { pe: 45, pb: 3.5, marginOfSafety: -30 },
+      profitability: { roe: 4, roa: 1.5, netMargin: 2, grossMargin: 8 },
+      health: { debtToEquity: 2.8, currentRatio: 0.9 },
+      performance: { avgVol30d: 50_000, range52wPercent: 20 },
+    },
+  };
+  const financialsBySymbol = {
+    FPT: { cagr: { epsCagr3Y: 20, revenueCagr3Y: 18 }, cashflowHealth: { latestFcf: 5000 } },
+    SPEC: { cagr: { epsCagr3Y: -5, revenueCagr3Y: 2 }, cashflowHealth: { latestFcf: -200 } },
+  };
+
+  const res = computePortfolioPhilosophies({ portfolio, marketPrices, fundamentalsMap, financialsBySymbol });
+  assert.equal(res.items[0].symbol, 'FPT');
+  assert.equal(res.items[0].scores.buffett, 100);
+  assert.equal(res.items[1].symbol, 'SPEC');
+  assert.equal(res.items[1].scores.buffett, 0);
+  assert.equal(res.summary.outlierStock.symbol, 'SPEC');
+});
+
 if (!process.exitCode) {
-  console.log(`\n🎉 All ${passed} portfolio analytics, tax, correlation, rebalancer, contribution, What-If & position sizing tests passed!`);
+  console.log(`\n🎉 All ${passed} portfolio analytics tests passed!`);
 }
