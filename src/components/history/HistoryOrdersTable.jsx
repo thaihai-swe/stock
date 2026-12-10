@@ -13,6 +13,7 @@ export default function HistoryOrdersTable({
   mobileViewMode = 'card',
   onSelectSymbol,
   onOpenLotInspector,
+  onEditOrder,
   handleDelete,
   deletingId,
   setTagFilter,
@@ -171,7 +172,7 @@ export default function HistoryOrdersTable({
                         {fmtMoney(total)}đ
                       </span>
                       <span className="text-[10px] text-gray-400 dark:text-slate-500 block truncate">
-                        Khớp: {fmtMoney(grossRevenue)}đ • -{fmtMoney(feeAmount)}đ phí
+                        Khớp: {fmtMoney(grossRevenue)}đ • -{fmtMoney(feeAmount)}đ phí{tx.tax > 0 ? ` • -${fmtMoney(tx.tax)}đ thuế` : ''}
                       </span>
                     </div>
                   </>
@@ -223,15 +224,28 @@ export default function HistoryOrdersTable({
                   })()}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleDelete && handleDelete(tx)}
-                  disabled={deletingId === tx.id}
-                  className="px-2.5 py-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 ml-auto active:scale-95 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/40"
-                >
-                  <span>🗑️</span>
-                  <span>{deletingId === tx.id ? 'Đang xóa...' : 'Xóa'}</span>
-                </button>
+                <div className="flex items-center gap-1.5 ml-auto">
+                  {onEditOrder && (
+                    <button
+                      type="button"
+                      onClick={() => onEditOrder(tx)}
+                      className="px-2.5 py-1 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer active:scale-95 border border-transparent hover:border-indigo-200 dark:hover:border-indigo-900/40"
+                    >
+                      <span>✏️</span>
+                      <span>Sửa</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete && handleDelete(tx)}
+                    disabled={deletingId === tx.id}
+                    className="px-2.5 py-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 active:scale-95 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/40"
+                  >
+                    <span>🗑️</span>
+                    <span>{deletingId === tx.id ? 'Đang xóa...' : 'Xóa'}</span>
+                  </button>
+                </div>
               </div>
             </div>
           );
@@ -523,6 +537,17 @@ export default function HistoryOrdersTable({
                           </button>
                         );
                       })()}
+
+                      {onEditOrder && (
+                        <button
+                          type="button"
+                          onClick={() => onEditOrder(tx)}
+                          className="p-1 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold transition-colors cursor-pointer active:scale-95"
+                          title="Chỉnh sửa lệnh giao dịch này"
+                        >
+                          ✏️
+                        </button>
+                      )}
 
                       <button
                         type="button"

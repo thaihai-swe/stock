@@ -4,6 +4,7 @@ import { DEFAULT_TAGS, fmtMoney, getTodayDate } from '../utils/format.js';
 import { PRESET_FEE_PCTS } from '../utils/constants.js';
 import TagSelector from './common/TagSelector.jsx';
 import StockSymbolInput from './common/StockSymbolInput.jsx';
+import PositionSizingCalculator from './trade/PositionSizingCalculator.jsx';
 
 export default function BuyForm({
   onSuccess,
@@ -325,6 +326,24 @@ export default function BuyForm({
             />
           </div>
         </div>
+
+        {/* 2b. MÁY TÍNH KHỐI LƯỢNG VÀO LỆNH (POSITION SIZING · LÔ 100 CP) */}
+        <PositionSizingCalculator
+          symbol={form.symbol}
+          entryPriceThousand={form.price}
+          feePct={Number(form.feePct) || 0.15}
+          defaultCapital={
+            portfolio.reduce((s, p) => s + ((p.totalQty || 0) * (marketPrices[p.symbol]?.price || p.avgCost || 0)), 0) || 100_000_000
+          }
+          onApplyToBuyForm={({ quantity, price, noteHint }) => {
+            setForm(f => ({
+              ...f,
+              quantity,
+              price: price || f.price,
+              note: f.note ? f.note : noteHint,
+            }));
+          }}
+        />
 
         {/* 3. GIÁ MUA (x1.000đ) */}
         <div>

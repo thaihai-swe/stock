@@ -9,7 +9,7 @@ import {
 
 const STORAGE_KEY = 'stock_portfolio_opportunity_cost_rate';
 
-export default function OpportunityCostCard({ buyOrders = [], totalCumulativePL = 0 }) {
+export default function OpportunityCostCard({ buyOrders = [], sellOrders = [], dividends = [], totalCumulativePL = 0 }) {
   // Đọc từ localStorage nếu người dùng đã lưu mức lãi suất trước đó, mặc định theo cấu hình hệ thống
   const [bankRate, setBankRate] = useState(() => {
     try {
@@ -65,8 +65,8 @@ export default function OpportunityCostCard({ buyOrders = [], totalCumulativePL 
   };
 
   const stats = useMemo(() => {
-    return computeOpportunityCost(buyOrders, totalCumulativePL, bankRate);
-  }, [buyOrders, totalCumulativePL, bankRate]);
+    return computeOpportunityCost(buyOrders, totalCumulativePL, bankRate, sellOrders, dividends);
+  }, [buyOrders, sellOrders, dividends, totalCumulativePL, bankRate]);
 
   const {
     totalSimulatedInterest,

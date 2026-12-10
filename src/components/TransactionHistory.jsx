@@ -4,6 +4,7 @@ import StockDetailModal from './StockDetailModal.jsx';
 import HistoryFilterToolbar from './history/HistoryFilterToolbar.jsx';
 import HistoryHeroHeader from './history/HistoryHeroHeader.jsx';
 import HistoryLotInspectorModal from './history/HistoryLotInspectorModal.jsx';
+import EditOrderModal from './history/EditOrderModal.jsx';
 import HistoryOrdersTable from './history/HistoryOrdersTable.jsx';
 import HistoryPerformanceTab from './history/HistoryPerformanceTab.jsx';
 import { calculateDateRange } from './common/TimeHorizonFilter.jsx';
@@ -26,6 +27,7 @@ export default function TransactionHistory({
   // Modals
   const [selectedSymbolModal, setSelectedSymbolModal] = useState(null);
   const [selectedSellOrderModal, setSelectedSellOrderModal] = useState(null);
+  const [editingOrderModal, setEditingOrderModal] = useState(null);
 
   // Thị giá cho danh mục
   const [marketPrices, setMarketPrices] = useState({});
@@ -300,6 +302,7 @@ export default function TransactionHistory({
           mobileViewMode={mobileViewMode}
           onSelectSymbol={setSelectedSymbolModal}
           onOpenLotInspector={setSelectedSellOrderModal}
+          onEditOrder={setEditingOrderModal}
           handleDelete={handleDelete}
           deletingId={deletingId}
           setTagFilter={setTagFilter}
@@ -325,6 +328,17 @@ export default function TransactionHistory({
         selectedSellOrder={selectedSellOrderModal}
         isOpen={!!selectedSellOrderModal}
         onClose={() => setSelectedSellOrderModal(null)}
+      />
+
+      {/* 🌟 6. MODAL CHỈNH SỬA LỆNH MUA / BÁN TRỰC TIẾP */}
+      <EditOrderModal
+        order={editingOrderModal}
+        isOpen={!!editingOrderModal}
+        onClose={() => setEditingOrderModal(null)}
+        onSaved={(ord) => {
+          showToast(`✅ Đã cập nhật lệnh ${ord.type === 'BUY' ? 'mua' : 'bán'} ${ord.symbol}`, 'success');
+          if (onSuccess) onSuccess();
+        }}
       />
     </div>
   );

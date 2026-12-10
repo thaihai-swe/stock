@@ -229,6 +229,14 @@ export default function StockDetailModal({
                   >
                     {isProfit ? '▲ +' : '▼ '}{stockSummary.roiPct}% ROI
                   </span>
+                  {stockSummary.xirrPct !== null && (
+                    <span
+                      className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50"
+                      title={`XIRR năm hóa theo dòng tiền thực (${stockSummary.xirrSpanDays} ngày)`}
+                    >
+                      ⚡ {stockSummary.xirrPct >= 0 ? '+' : ''}{stockSummary.xirrPct}%/năm
+                    </span>
+                  )}
                 </div>
               </div>
 

@@ -170,7 +170,9 @@ async function request(path, options = {}) {
 
 export const fetchData       = ()        => request('/data');
 export const addBuyOrder     = (body)    => request('/buy',      { method: 'POST', body: JSON.stringify(body) });
+export const updateBuyOrder  = (id, body) => request(`/buy/${id}`, { method: 'PUT', body: JSON.stringify(body) });
 export const addSellOrder    = (body)    => request('/sell',     { method: 'POST', body: JSON.stringify(body) });
+export const updateSellOrder = (id, body) => request(`/sell/${id}`, { method: 'PUT', body: JSON.stringify(body) });
 export const deleteBuy       = (id)      => request(`/buy/${id}`,  { method: 'DELETE' });
 export const deleteSell      = (id)      => request(`/sell/${id}`, { method: 'DELETE' });
 

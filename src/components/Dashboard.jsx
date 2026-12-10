@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchFundamentals, fetchPrices, updateCashBalance } from '../utils/api.js';
 import { fmtMoney } from '../utils/format.js';
-import { computeRiskAdjustedRatios } from '../utils/stockAnalytics.js';
+import { computePortfolioCapitalMetrics, computePortfolioXirr, computeRiskAdjustedRatios } from '../utils/stockAnalytics.js';
 import DashboardAnalyticsHub from './dashboard/DashboardAnalyticsHub.jsx';
 import DashboardHero from './dashboard/DashboardHero.jsx';
 import DashboardHoldingsTable from './dashboard/DashboardHoldingsTable.jsx';
@@ -67,9 +67,19 @@ export default function Dashboard({
     );
   }
 
-  // 1. Tổng quan cơ bản
-  const totalInvested = buyOrders.reduce((s, o) => s + (o.totalCost || (o.quantity * o.price)), 0);
-  const holdingCost = buyOrders.reduce((s, o) => s + (o.remainingQty * (o.costPerShare || o.price)), 0);
+  // 1. Tổng quan cơ bản & Vốn thực tối đa toàn danh mục (Peak Net Capital)
+  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const portfolioCapital = useMemo(() => {
+    return computePortfolioCapitalMetrics({
+      buyOrders,
+      sellOrders,
+      dividends,
+      holdingCost,
+    });
+  }, [buyOrders, sellOrders, dividends, holdingCost]);
+  const totalInvested = portfolioCapital.peakNetCapital;
+  const totalBuyVolume = portfolioCapital.totalBuyVolume;
+  const capitalTurnover = portfolioCapital.capitalTurnover;
   const realizedPL = sellOrders.reduce((s, o) => s + o.profitLoss, 0);
   const totalCashDividends = (dividends || []).filter(d => d.type === 'CASH').reduce((sum, d) => sum + (d.netAmount || 0), 0);
 
@@ -306,7 +316,7 @@ export default function Dashboard({
     return { portfolioBeta: beta, portfolioDividendYield: yieldPct };
   }, [portfolio, pricesData, totalMarketValue, fundamentalsMap]);
 
-  // Bộ Chỉ Số Sharpe & Sortino
+  // Bộ Chỉ Số Sharpe & Sortino + XIRR Toàn Danh Mục (%/năm)
   const riskRatios = useMemo(() => {
     return computeRiskAdjustedRatios(
       buyOrders,
@@ -317,6 +327,16 @@ export default function Dashboard({
       fundamentalsMap
     );
   }, [buyOrders, sellOrders, portfolio, dividends, pricesData, fundamentalsMap]);
+
+  const portfolioXirr = useMemo(() => {
+    return computePortfolioXirr({
+      buyOrders,
+      sellOrders,
+      dividends,
+      portfolio,
+      marketPrices: pricesData?.prices || {},
+    });
+  }, [buyOrders, sellOrders, dividends, portfolio, pricesData]);
 
   // 2. Thống kê hiệu suất (Performance metrics)
   const wins = sellOrders.filter(s => s.profitLoss > 0);
@@ -612,6 +632,8 @@ export default function Dashboard({
           {/* Ma Trận Tài Chính 3 Trụ Cột (3-Pillar KPI Matrix) */}
           <DashboardKpiMatrix
             totalInvested={totalInvested}
+            totalBuyVolume={totalBuyVolume}
+            capitalTurnover={capitalTurnover}
             holdingCost={holdingCost}
             totalMarketValue={totalMarketValue}
             totalUnrealizedPL={totalUnrealizedPL}
@@ -625,6 +647,7 @@ export default function Dashboard({
             sellOrdersInPeriodCount={sellOrdersInPeriod.length}
             totalCumulativePL={totalCumulativePL}
             totalCumulativePLPct={totalCumulativePLPct}
+            portfolioXirr={portfolioXirr}
             winRate={winRate}
             winCount={winCount}
             lossCount={lossCount}
@@ -690,6 +713,8 @@ export default function Dashboard({
           {/* Ma Trận Tài Chính 3 Trụ Cột Tóm Tắt */}
           <DashboardKpiMatrix
             totalInvested={totalInvested}
+            totalBuyVolume={totalBuyVolume}
+            capitalTurnover={capitalTurnover}
             holdingCost={holdingCost}
             totalMarketValue={totalMarketValue}
             totalUnrealizedPL={totalUnrealizedPL}
@@ -703,6 +728,7 @@ export default function Dashboard({
             sellOrdersInPeriodCount={sellOrdersInPeriod.length}
             totalCumulativePL={totalCumulativePL}
             totalCumulativePLPct={totalCumulativePLPct}
+            portfolioXirr={portfolioXirr}
             winRate={winRate}
             winCount={winCount}
             lossCount={lossCount}
@@ -714,7 +740,7 @@ export default function Dashboard({
             riskRatios={riskRatios}
           />
 
-          {/* Trung Tâm Phân Tích 6 Đồ Thị Tương Tác */}
+          {/* Trung Tâm Phân Tích 7 Đồ Thị & Công Cụ Tương Tác */}
           <DashboardAnalyticsHub
             portfolio={portfolio}
             buyOrders={buyOrders}
@@ -722,9 +748,12 @@ export default function Dashboard({
             dividends={dividends}
             marketPrices={pricesData?.prices || {}}
             fundamentalsMap={fundamentalsMap}
+            cashBalance={cashBalance}
             timeWindow={timePreset}
             periodLabel={periodLabel}
             onSelectSymbolModal={setSelectedSymbolModal}
+            onNavigateBuy={onNavigateBuy}
+            onNavigateSell={onNavigateSell}
           />
 
           {/* Đo Lường Sức Khỏe Danh Mục & Chịu Tải Vĩ Mô AI */}
@@ -737,6 +766,8 @@ export default function Dashboard({
           {/* Chi Phí Cơ Hội vs Gửi Tiết Kiệm Ngân Hàng */}
           <OpportunityCostCard
             buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
             totalCumulativePL={
               timePreset === TIMEFRAME_IDS.ALL
                 ? totalCumulativePL

@@ -213,7 +213,8 @@ export default function BenchmarkComparisonChart({
             </span>
           </div>
           <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-0.5">
-            Tổng vốn: {fmtMoney(summary.totalInvested || 0)}đ
+            Vốn thực tối đa: {fmtMoney(summary.totalInvested || 0)}đ
+            {summary.capitalTurnover > 1.05 ? ` (Xoay ${summary.capitalTurnover}x)` : ''}
           </p>
         </div>
 

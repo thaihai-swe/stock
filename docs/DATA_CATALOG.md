@@ -701,17 +701,19 @@ Nhằm đảm bảo tính minh bạch, tránh gây nhầm lẫn giữa việc đ
 
 1. **Sổ Lệnh Mua (`buy_orders`)**:
    * Quản lý giá mua, phí môi giới, tổng vốn đầu tư và số lượng cổ phiếu còn khả dụng (`remaining_qty`).
+   * Hỗ trợ chỉnh sửa trực tiếp qua `PUT /api/buy/:id` (tự động tính lại giá vốn & điều chỉnh chênh lệch `cash_balance`; tự khóa sửa Giá/Phí nếu lô đã khớp bán một phần để bảo toàn sổ FIFO).
 2. **Sổ Lệnh Bán (`sell_orders`)**:
-   * Khi phát sinh lệnh bán, thuật toán **Khớp Lô Đa Chiến Lược (FIFO / Giá Vốn Cao Nhất / Giá Vốn Thấp Nhất)** tự động quét tìm các lô mua để đối trừ giá vốn.
-   * Cơ chế phí đơn giản hóa: Phí bán được trừ trực tiếp vào đơn giá bán thực nhận (`net_price`), doanh thu thuần thực nhận (`net_revenue`), và tự động cộng vào số dư tiền mặt (`cash_balance`).
-   * Xác định chính xác số tiền **Lãi/Lỗ Đã Thực Hiện (Realized P/L)** = `Khối lượng × (Giá bán thực nhận - Giá vốn gốc)` — đối soát hoàn hảo 100% trên toàn bộ giao diện.
+   * Khi phát sinh lệnh bán, thuật toán **Khớp Lô Đa Chiến Lược (FIFO / Giá Vốn Cao Nhất / Giá Vốn Thấp Nhất / Bình Quân)** tự động quét tìm các lô mua để đối trừ giá vốn.
+   * Tách rạch ròi **Phí môi giới (`fee_pct`, `fee`)** và **Thuế TNCN bán CK (`tax_pct` mặc định 0.1%, `tax`)**: cả hai đều được khấu trừ trực tiếp vào doanh thu thuần thực nhận (`net_revenue = gross_revenue - fee - tax`), đơn giá thực nhận (`net_price`), và tự động cộng vào số dư tiền mặt (`cash_balance`).
+   * Hỗ trợ chỉnh sửa trực tiếp qua `PUT /api/sell/:id` (cập nhật giá bán, phí, thuế, ngày, ghi chú, thẻ; tự tính lại `net_revenue`, `profit_loss` và chênh lệch tiền mặt).
+   * Xác định chính xác **Lãi/Lỗ Đã Thực Hiện (Realized P/L)** = `net_revenue - total_cost`.
    * Ghi nhận lịch sử chi tiết từng lô khớp vào cột `matched_lots` dạng JSON.
 3. **Sổ Cổ Tức (`dividends`)**:
    * Ghi nhận cổ tức tiền mặt (tự động cộng tiền thực nhận vào số dư tiền mặt `cash_balance`).
-   * Ghi nhận cổ tức bằng cổ phiếu (làm tăng số lượng nắm giữ và tự động điều chỉnh giá vốn bình quân).
+   * Ghi nhận cổ tức bằng cổ phiếu (tạo lô mua `0đ` làm tăng số lượng nắm giữ và tự động điều chỉnh giá vốn bình quân).
 4. **Sổ Theo Dõi & Quản Lý Vốn (`watchlist` & `app_settings`)**:
    * Lưu trữ số dư tiền mặt danh mục (`cash_balance`), hỗ trợ cả số âm (dư nợ Margin / ký quỹ).
-   * Tự động điều chỉnh `cash_balance` khi phát sinh giao dịch Mua (-), Bán (+), Nhận Cổ Tức (+), hoặc Xóa/Undo lệnh.
+   * Tự động điều chỉnh `cash_balance` khi phát sinh giao dịch Mua (-), Bán (+), Nhận Cổ Tức (+), Chỉnh sửa lệnh, hoặc Xóa/Undo lệnh.
    * Mục tiêu tỷ trọng cổ phiếu và cảnh báo vùng giá mua/bán gom tích lũy.
 
 ---

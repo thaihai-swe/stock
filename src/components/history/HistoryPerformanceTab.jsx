@@ -145,6 +145,10 @@ export default function HistoryPerformanceTab({
           valA = a.roiPct;
           valB = b.roiPct;
           break;
+        case 'xirrPct':
+          valA = a.xirrPct ?? -999999;
+          valB = b.xirrPct ?? -999999;
+          break;
         case 'winRate':
           valA = a.winRate;
           valB = b.winRate;
@@ -611,9 +615,19 @@ export default function HistoryPerformanceTab({
                     <div className={`text-sm font-black ${plColor(s.cumulativePL)}`}>
                       {s.cumulativePL >= 0 ? '+' : ''}{fmtMoney(s.cumulativePL)}đ
                     </div>
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full inline-block ${plBg(s.cumulativePL)}`}>
-                      {s.roiPct >= 0 ? '▲ +' : '▼ '}{s.roiPct}% ROI
-                    </span>
+                    <div className="flex items-center justify-end gap-1 flex-wrap mt-0.5">
+                      <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full inline-block ${plBg(s.cumulativePL)}`}>
+                        {s.roiPct >= 0 ? '▲ +' : '▼ '}{s.roiPct}% ROI
+                      </span>
+                      {s.xirrPct !== null && (
+                        <span
+                          className="text-[10px] font-bold px-1.5 py-0.2 rounded-full inline-block bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50"
+                          title={`XIRR năm hóa theo dòng tiền thực (${s.xirrSpanDays} ngày)`}
+                        >
+                          {s.xirrPct >= 0 ? '+' : ''}{s.xirrPct}%/năm
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -736,6 +750,17 @@ export default function HistoryPerformanceTab({
                   </div>
                 </th>
 
+                {/* XIRR (%/năm) */}
+                <th
+                  onClick={() => handleSort('xirrPct')}
+                  title="Lãi suất hoàn vốn nội bộ năm hóa (%/năm) tính từ dòng tiền thực (yêu cầu tối thiểu 30 ngày)"
+                  className="text-right px-4 py-3.5 cursor-pointer hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors group"
+                >
+                  <div className="inline-flex items-center justify-end w-full">
+                    <span>XIRR/năm {renderSortIcon('xirrPct')}</span>
+                  </div>
+                </th>
+
                 {/* Win Rate */}
                 <th onClick={() => handleSort('winRate')} className="text-right px-4 py-3.5 cursor-pointer hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors group">
                   <div className="inline-flex items-center justify-end w-full">
@@ -845,6 +870,26 @@ export default function HistoryPerformanceTab({
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${plBg(s.cumulativePL)}`}>
                         {s.roiPct >= 0 ? '▲ +' : '▼ '}{s.roiPct}%
                       </span>
+                    </td>
+
+                    {/* XIRR (%/năm) */}
+                    <td
+                      className="px-4 py-3.5 text-right whitespace-nowrap"
+                      title={
+                        s.xirrPct !== null
+                          ? `XIRR năm hóa theo dòng tiền thực trên ${s.xirrSpanDays} ngày`
+                          : (s.xirrIsShortTerm
+                              ? `Cần tối thiểu 30 ngày nắm giữ để tính XIRR (hiện tại: ${s.xirrSpanDays} ngày)`
+                              : 'Chưa đủ dữ liệu dòng tiền để tính XIRR')
+                      }
+                    >
+                      {s.xirrPct !== null ? (
+                        <span className={`font-mono font-bold text-xs ${s.xirrPct >= 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                          {s.xirrPct >= 0 ? '+' : ''}{s.xirrPct}%
+                        </span>
+                      ) : (
+                        <span className="text-gray-300 dark:text-slate-600 text-xs">—</span>
+                      )}
                     </td>
 
                     {/* Win Rate */}

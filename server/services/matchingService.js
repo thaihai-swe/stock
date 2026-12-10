@@ -1,4 +1,12 @@
-export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePct = 0.15, matchMethod = 'lowest') {
+export function matchSellOrder(
+  symbol,
+  quantity,
+  sellPrice,
+  buyOrders,
+  sellFeePct = 0.15,
+  matchMethod = 'lowest',
+  sellTaxPct = 0.1
+) {
   // Sắp xếp các lô mua còn hàng theo phương thức khớp lệnh được chọn
   const available = buyOrders
     .filter(b => b.symbol === symbol.toUpperCase() && b.remainingQty > 0)
@@ -52,7 +60,8 @@ export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePc
 
   const grossRevenue = quantity * sellPrice;
   const sellFee = Math.round(grossRevenue * (sellFeePct / 100));
-  const totalRevenue = grossRevenue - sellFee; // Tiền thực nhận
+  const sellTax = Math.round(grossRevenue * (sellTaxPct / 100));
+  const totalRevenue = grossRevenue - sellFee - sellTax; // Tiền thực nhận sau phí môi giới & thuế TNCN bán
   const netPrice = quantity > 0 ? (totalRevenue / quantity) : sellPrice;
   const profitLoss = totalRevenue - totalCost;
   const profitLossPct = totalCost > 0 ? parseFloat(((profitLoss / totalCost) * 100).toFixed(2)) : 0;
@@ -64,6 +73,8 @@ export function matchSellOrder(symbol, quantity, sellPrice, buyOrders, sellFeePc
     netPrice: Math.round(netPrice * 100) / 100,
     fee: sellFee,
     feePct: sellFeePct,
+    tax: sellTax,
+    taxPct: sellTaxPct,
     totalRevenue: Math.round(totalRevenue),
     netRevenue: Math.round(totalRevenue),
     profitLoss: Math.round(profitLoss),
@@ -91,8 +102,8 @@ export function computePortfolio(buyOrders) {
 
   return Object.values(map).map(p => {
     const avgCost = p.totalQty > 0 ? p.totalCost / p.totalQty : 0;
-    // Giá hòa vốn tính theo phí bán mặc định 0.1% => breakeven = avgCost / (1 - 0.001)
-    const breakEvenPrice = avgCost > 0 ? Math.round(avgCost / 0.999) : 0;
+    // Giá hòa vốn tính theo phí bán mặc định 0.15% + thuế TNCN bán 0.10% = 0.25% => breakeven = avgCost / 0.9975
+    const breakEvenPrice = avgCost > 0 ? Math.round(avgCost / 0.9975) : 0;
     return {
       ...p,
       totalCost: Math.round(p.totalCost),

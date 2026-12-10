@@ -4,6 +4,8 @@ import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
 export default function DashboardKpiMatrix({
   // Trụ cột 1: Vốn & Thị giá
   totalInvested = 0,
+  totalBuyVolume = 0,
+  capitalTurnover = 1,
   holdingCost = 0,
   totalMarketValue = 0,
   totalUnrealizedPL = 0,
@@ -19,6 +21,7 @@ export default function DashboardKpiMatrix({
   sellOrdersInPeriodCount = 0,
   totalCumulativePL = 0,
   totalCumulativePLPct = 0,
+  portfolioXirr = null,
 
   // Trụ cột 3: Quản trị rủi ro & Kỷ luật
   winRate = 0,
@@ -74,9 +77,19 @@ export default function DashboardKpiMatrix({
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-1 text-[11px] text-slate-400 dark:text-slate-500 pt-0.5">
-            <span className="shrink-0">Tổng vốn mua:</span>
-            <span className="text-right truncate">{fmtMoney(totalInvested)}đ ({buyOrdersCount} lệnh)</span>
+          <div
+            className="flex items-center justify-between gap-1 text-[11px] text-slate-400 dark:text-slate-500 pt-0.5"
+            title={
+              capitalTurnover > 1.05
+                ? `Vốn thực tối đa từ túi: ${fmtMoney(totalInvested)}đ\nTổng giá trị mua cộng dồn: ${fmtMoney(totalBuyVolume)}đ (Xoay vòng ${capitalTurnover}x)`
+                : `Tổng vốn thực giải ngân: ${fmtMoney(totalInvested)}đ`
+            }
+          >
+            <span className="shrink-0">Vốn thực tối đa:</span>
+            <span className="text-right truncate">
+              <b className="text-slate-600 dark:text-slate-300">{fmtMoney(totalInvested)}đ</b>
+              {capitalTurnover > 1.05 ? ` (Xoay ${capitalTurnover}x)` : ` (${buyOrdersCount} lệnh)`}
+            </span>
           </div>
         </div>
       </div>
@@ -119,9 +132,19 @@ export default function DashboardKpiMatrix({
           </div>
 
           <div className="flex items-center justify-between gap-1 text-[11px] text-slate-400 dark:text-slate-500 pt-0.5">
-            <span className="shrink-0">ROI toàn danh mục:</span>
-            <span className={`font-bold text-right ${plColor(totalCumulativePL)}`}>
-              {totalCumulativePL >= 0 ? '▲ +' : '▼ '}{totalCumulativePLPct}% ROI
+            <span className="shrink-0">ROI / XIRR danh mục:</span>
+            <span className="font-bold text-right flex items-center justify-end gap-1.5 flex-wrap">
+              <span className={plColor(totalCumulativePL)}>
+                {totalCumulativePL >= 0 ? '▲ +' : '▼ '}{totalCumulativePLPct}%
+              </span>
+              {portfolioXirr?.xirrPct !== null && portfolioXirr?.xirrPct !== undefined && (
+                <span
+                  className="text-[10px] px-1.5 py-0.2 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 font-mono"
+                  title={`XIRR năm hóa theo dòng tiền thực (${portfolioXirr.spanDays} ngày)`}
+                >
+                  {portfolioXirr.xirrPct >= 0 ? '+' : ''}{portfolioXirr.xirrPct}%/năm
+                </span>
+              )}
             </span>
           </div>
         </div>

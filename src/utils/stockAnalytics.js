@@ -18,6 +18,189 @@ export const CAPITAL_MODES = {
   GROSS_BUY: 'gross_buy',
 };
 
+export const XIRR_MIN_HOLDING_DAYS = 30;
+
+/**
+ * Bộ giải XIRR (Extended Internal Rate of Return — %/năm) chuẩn Excel theo dòng tiền thực tế.
+ * Sử dụng thuật toán lai Newton-Raphson + Bisection fallback để đảm bảo hội tụ ổn định.
+ * @param {Array<{date: string, amount: number}>} cashflows - Dòng tiền (Mua: âm, Bán/Cổ tức/Giá trị hiện tại: dương)
+ * @param {Object} options - { minHoldingDays: 30 }
+ * @returns {{ xirrPct: number|null, spanDays: number, isShortTerm: boolean }}
+ */
+export function computeXirr(cashflows = [], options = {}) {
+  const minHoldingDays = options.minHoldingDays ?? XIRR_MIN_HOLDING_DAYS;
+  if (!Array.isArray(cashflows) || cashflows.length < 2) {
+    return { xirrPct: null, spanDays: 0, isShortTerm: false };
+  }
+
+  // Gom nhóm dòng tiền cùng ngày YYYY-MM-DD
+  const byDate = new Map();
+  for (const cf of cashflows) {
+    const dateKey = getOrderDateKey(cf?.date);
+    const amount = Number(cf?.amount);
+    if (!dateKey || !Number.isFinite(amount) || amount === 0) continue;
+    byDate.set(dateKey, (byDate.get(dateKey) || 0) + amount);
+  }
+
+  const entries = Array.from(byDate.entries())
+    .map(([date, amount]) => ({ date, ts: Date.parse(`${date}T00:00:00Z`), amount }))
+    .filter(e => Number.isFinite(e.ts) && Math.abs(e.amount) > 1e-6)
+    .sort((a, b) => a.ts - b.ts);
+
+  if (entries.length < 2) {
+    return { xirrPct: null, spanDays: 0, isShortTerm: false };
+  }
+
+  let hasNeg = false;
+  let hasPos = false;
+  let totalOutflow = 0;
+  for (const e of entries) {
+    if (e.amount < 0) {
+      hasNeg = true;
+      totalOutflow += Math.abs(e.amount);
+    } else if (e.amount > 0) {
+      hasPos = true;
+    }
+  }
+  if (!hasNeg || !hasPos || totalOutflow <= 0) {
+    return { xirrPct: null, spanDays: 0, isShortTerm: false };
+  }
+
+  const t0 = entries[0].ts;
+  const tLast = entries[entries.length - 1].ts;
+  const spanDays = Math.max(0, Math.round((tLast - t0) / 86400000));
+
+  if (spanDays < minHoldingDays) {
+    return { xirrPct: null, spanDays, isShortTerm: true };
+  }
+
+  const years = entries.map(e => (e.ts - t0) / (365 * 86400000));
+  const amounts = entries.map(e => e.amount);
+  const tol = Math.max(1e-4, totalOutflow * 1e-7);
+
+  const npv = (rate) => {
+    const base = 1 + rate;
+    if (base <= 0) return Number.NaN;
+    let sum = 0;
+    for (let i = 0; i < amounts.length; i++) {
+      sum += amounts[i] / Math.pow(base, years[i]);
+    }
+    return sum;
+  };
+
+  const dNpv = (rate) => {
+    const base = 1 + rate;
+    if (base <= 0) return Number.NaN;
+    let sum = 0;
+    for (let i = 0; i < amounts.length; i++) {
+      if (years[i] === 0) continue;
+      sum -= (years[i] * amounts[i]) / Math.pow(base, years[i] + 1);
+    }
+    return sum;
+  };
+
+  // 1. Thử Newton-Raphson với nhiều điểm khởi tạo
+  const guesses = [0.1, 0.0, 0.4, -0.3];
+  for (const startGuess of guesses) {
+    let r = startGuess;
+    for (let iter = 0; iter < 60; iter++) {
+      const f = npv(r);
+      if (!Number.isFinite(f)) break;
+      if (Math.abs(f) <= tol) {
+        const clamped = Math.max(-99.99, Math.min(999.99, r * 100));
+        return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
+      }
+      const df = dNpv(r);
+      if (!Number.isFinite(df) || Math.abs(df) < 1e-12) break;
+      let next = r - f / df;
+      if (next <= -0.9999) next = (r - 0.9999) / 2;
+      if (next > 50) next = 50;
+      if (Math.abs(next - r) < 1e-7 && Math.abs(npv(next)) <= tol * 10) {
+        const clamped = Math.max(-99.99, Math.min(999.99, next * 100));
+        return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
+      }
+      r = next;
+    }
+  }
+
+  // 2. Bisection fallback đảm bảo tìm nghiệm khi đổi dấu
+  const grid = [-0.99, -0.9, -0.7, -0.5, -0.25, 0, 0.15, 0.35, 0.7, 1.5, 3, 6, 10];
+  for (let i = 0; i < grid.length - 1; i++) {
+    let lo = grid[i];
+    let hi = grid[i + 1];
+    let fLo = npv(lo);
+    let fHi = npv(hi);
+    if (!Number.isFinite(fLo) || !Number.isFinite(fHi)) continue;
+    if (fLo * fHi <= 0) {
+      for (let iter = 0; iter < 70; iter++) {
+        const mid = (lo + hi) / 2;
+        const fMid = npv(mid);
+        if (!Number.isFinite(fMid)) break;
+        if (Math.abs(fMid) <= tol || (hi - lo) < 1e-7) {
+          const clamped = Math.max(-99.99, Math.min(999.99, mid * 100));
+          return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
+        }
+        if (fLo * fMid <= 0) {
+          hi = mid;
+          fHi = fMid;
+        } else {
+          lo = mid;
+          fLo = fMid;
+        }
+      }
+      const mid = (lo + hi) / 2;
+      const clamped = Math.max(-99.99, Math.min(999.99, mid * 100));
+      return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
+    }
+  }
+
+  return { xirrPct: null, spanDays, isShortTerm: false };
+}
+
+/**
+ * Tính XIRR (%/năm) cấp Toàn Danh Mục từ toàn bộ dòng tiền Mua, Bán, Cổ tức tiền mặt & Giá trị thị trường hiện tại
+ */
+export function computePortfolioXirr({
+  buyOrders = [],
+  sellOrders = [],
+  dividends = [],
+  portfolio = [],
+  marketPrices = {},
+  asOfDate = '',
+  minHoldingDays = XIRR_MIN_HOLDING_DAYS,
+} = {}) {
+  const cashflows = [];
+  for (const b of buyOrders) {
+    const cost = getBuyOrderCost(b);
+    if (cost > 0 && b.date) {
+      cashflows.push({ date: b.date, amount: -cost });
+    }
+  }
+  for (const s of sellOrders) {
+    const rev = getSellOrderNetRevenue(s);
+    if (rev > 0 && s.date) {
+      cashflows.push({ date: s.date, amount: rev });
+    }
+  }
+  for (const d of (dividends || [])) {
+    if (d.type === 'CASH' && Number(d.netAmount) > 0 && d.date) {
+      cashflows.push({ date: d.date, amount: Number(d.netAmount) });
+    }
+  }
+
+  const totalMarketVal = (portfolio || []).reduce((sum, p) => {
+    const curP = marketPrices[p.symbol]?.price || p.avgCost || 0;
+    return sum + ((Number(p.totalQty) || 0) * curP);
+  }, 0);
+
+  if (totalMarketVal > 0) {
+    const todayIso = asOfDate || new Date().toISOString().slice(0, 10);
+    cashflows.push({ date: todayIso, amount: totalMarketVal });
+  }
+
+  return computeXirr(cashflows, { minHoldingDays });
+}
+
 function getOrderDateKey(dateStr) {
   return dateStr ? String(dateStr).slice(0, 10) : '';
 }
@@ -43,12 +226,25 @@ function getSellOrderCostBasis(s) {
   return Math.max(0, netRev - (Number(s?.profitLoss) || 0));
 }
 
+function hasMatchingBonusBuyOrder(stockDiv, buys) {
+  const divDate = getOrderDateKey(stockDiv?.date);
+  const divQty = Number(stockDiv?.quantity) || 0;
+  const divSym = stockDiv?.symbol?.toUpperCase();
+  if (!divQty) return false;
+  return buys.some(b =>
+    (!divSym || b?.symbol?.toUpperCase() === divSym)
+    && getOrderDateKey(b?.date) === divDate
+    && (Number(b?.quantity) || 0) === divQty
+    && getBuyOrderCost(b) === 0
+  );
+}
+
 /**
  * Động cơ tính toán dòng vốn thực theo thời gian cho 1 mã cổ phiếu (Capital Flow Tracker).
  * Xử lý chính xác:
  * - Đảo hàng / xoay vòng vốn nhiều lần (Peak Net Cash Outflow & Peak Active Cost Basis)
  * - Giao dịch T0 cùng ngày (bán hàng có sẵn trước, mua lại sau dựa trên matchedLots & tồn kho đầu ngày)
- * - Cổ tức tiền mặt tái đầu tư & cổ tức cổ phiếu
+ * - Cổ tức tiền mặt tái đầu tư & cổ tức cổ phiếu (tránh đếm trùng với lô mua 0đ tự động tạo)
  * - Vị thế mở đầu kỳ (Opening Cost Basis) khi bật lọc chu kỳ thời gian
  */
 export function computeSymbolCapitalMetrics({
@@ -68,7 +264,9 @@ export function computeSymbolCapitalMetrics({
   if (startDate) {
     const buysBefore = allBuys.filter(b => getOrderDateKey(b.date) < startDate);
     const sellsBefore = allSells.filter(s => getOrderDateKey(s.date) < startDate);
-    const stockDivsBefore = allDivs.filter(d => d.type === 'STOCK' && getOrderDateKey(d.date) < startDate);
+    const stockDivsBefore = allDivs.filter(
+      d => d.type === 'STOCK' && getOrderDateKey(d.date) < startDate && !hasMatchingBonusBuyOrder(d, buysBefore)
+    );
 
     const qtyBefore = buysBefore.reduce((sum, b) => sum + (Number(b.quantity) || 0), 0)
       + stockDivsBefore.reduce((sum, d) => sum + (Number(d.quantity) || 0), 0)
@@ -145,11 +343,11 @@ export function computeSymbolCapitalMetrics({
       }
     }
 
-    // Bước 3a: Cổ tức trong ngày (tiền mặt giảm áp lực vốn túi; cổ phiếu tăng số lượng)
+    // Bước 3a: Cổ tức trong ngày (tiền mặt giảm áp lực vốn túi; cổ phiếu tăng số lượng nếu chưa có lô mua 0đ tương ứng)
     for (const d of divs) {
       if (d.type === 'CASH') {
         netOutflow -= (Number(d.netAmount) || 0);
-      } else if (d.type === 'STOCK') {
+      } else if (d.type === 'STOCK' && !hasMatchingBonusBuyOrder(d, allBuys)) {
         runningQty += (Number(d.quantity) || 0);
         if (runningQty > 0) hadPosition = true;
       }
@@ -234,6 +432,173 @@ export function computeSymbolCapitalMetrics({
     totalBuyVolume: safeTotalBuyVolume,
     capitalTurnover: Math.max(1, capitalTurnover),
     roundTrips,
+  };
+}
+
+/**
+ * Động cơ tính toán Vốn Thực Tối Đa cấp Toàn Danh Mục (Portfolio-Level Peak Net Capital).
+ * Phản ánh chính xác khi nhà đầu tư xoay vòng vốn giữa nhiều mã (VD: bán FPT 11tr -> mua MBB 10tr => vốn thực danh mục vẫn 10tr).
+ */
+export function computePortfolioCapitalMetrics({
+  buyOrders = [],
+  sellOrders = [],
+  dividends = [],
+  startDate = '',
+  endDate = '',
+  holdingCost = 0,
+} = {}) {
+  const isPeriodFilterActive = Boolean(startDate || endDate);
+
+  // 1. Vị thế mở đầu kỳ toàn danh mục (theo từng mã)
+  const qtyBySymbol = new Map();
+  let openingCostBasis = 0;
+
+  if (startDate) {
+    const buysBefore = buyOrders.filter(b => getOrderDateKey(b.date) < startDate);
+    const sellsBefore = sellOrders.filter(s => getOrderDateKey(s.date) < startDate);
+    const stockDivsBefore = (dividends || []).filter(
+      d => d.type === 'STOCK' && getOrderDateKey(d.date) < startDate && !hasMatchingBonusBuyOrder(d, buysBefore)
+    );
+
+    const symbolsBefore = new Set([
+      ...buysBefore.map(b => b.symbol?.toUpperCase()),
+      ...sellsBefore.map(s => s.symbol?.toUpperCase()),
+      ...stockDivsBefore.map(d => d.symbol?.toUpperCase()),
+    ].filter(Boolean));
+
+    for (const sym of symbolsBefore) {
+      const sBuys = buysBefore.filter(b => b.symbol?.toUpperCase() === sym);
+      const sSells = sellsBefore.filter(s => s.symbol?.toUpperCase() === sym);
+      const sDivs = stockDivsBefore.filter(d => d.symbol?.toUpperCase() === sym);
+      const qty = Math.max(
+        0,
+        sBuys.reduce((s, b) => s + (Number(b.quantity) || 0), 0)
+        + sDivs.reduce((s, d) => s + (Number(d.quantity) || 0), 0)
+        - sSells.reduce((s, o) => s + (Number(o.quantity) || 0), 0)
+      );
+      qtyBySymbol.set(sym, qty);
+      if (qty > 0) {
+        const symCost = sBuys.reduce((s, b) => s + getBuyOrderCost(b), 0)
+          - sSells.reduce((s, o) => s + getSellOrderCostBasis(o), 0);
+        openingCostBasis += Math.max(0, symCost);
+      }
+    }
+    openingCostBasis = Math.round(openingCostBasis);
+  }
+
+  const inPeriod = (dateStr) => {
+    if (!isPeriodFilterActive) return true;
+    const d = getOrderDateKey(dateStr);
+    if (startDate && d < startDate) return false;
+    if (endDate && d > endDate) return false;
+    return true;
+  };
+
+  const periodBuys = buyOrders.filter(b => inPeriod(b.date));
+  const periodSells = sellOrders.filter(s => inPeriod(s.date));
+  const periodDivs = (dividends || []).filter(d => inPeriod(d.date));
+
+  const dayMap = new Map();
+  const ensureDay = (d) => {
+    const key = d || '0000-00-00';
+    if (!dayMap.has(key)) dayMap.set(key, { buys: [], sells: [], divs: [] });
+    return dayMap.get(key);
+  };
+
+  periodBuys.forEach(b => ensureDay(getOrderDateKey(b.date)).buys.push(b));
+  periodSells.forEach(s => ensureDay(getOrderDateKey(s.date)).sells.push(s));
+  periodDivs.forEach(d => ensureDay(getOrderDateKey(d.date)).divs.push(d));
+
+  const sortedDates = Array.from(dayMap.keys()).sort();
+
+  let activeCost = openingCostBasis;
+  let netOutflow = openingCostBasis;
+  let peakActiveCost = openingCostBasis;
+  let peakNetCapital = openingCostBasis;
+
+  for (const dateKey of sortedDates) {
+    const { buys, sells, divs } = dayMap.get(dateKey);
+    const qtyStartMap = new Map(qtyBySymbol);
+
+    const sellsFromOldLots = [];
+    const sellsFromSameDayBuys = [];
+
+    for (const s of sells) {
+      const sym = s.symbol?.toUpperCase() || '';
+      const lots = Array.isArray(s.matchedLots) ? s.matchedLots : [];
+      const symQtyStart = qtyStartMap.get(sym) || 0;
+      if (lots.length > 0) {
+        const allFromEarlier = lots.every(l => {
+          const lotDate = getOrderDateKey(l.buyDate);
+          return lotDate && lotDate < dateKey;
+        });
+        if (allFromEarlier) sellsFromOldLots.push(s);
+        else sellsFromSameDayBuys.push(s);
+      } else if (symQtyStart > 0 && symQtyStart >= (Number(s.quantity) || 0)) {
+        sellsFromOldLots.push(s);
+      } else {
+        sellsFromSameDayBuys.push(s);
+      }
+    }
+
+    for (const d of divs) {
+      if (d.type === 'CASH') {
+        netOutflow -= (Number(d.netAmount) || 0);
+      } else if (d.type === 'STOCK' && !hasMatchingBonusBuyOrder(d, buyOrders)) {
+        const sym = d.symbol?.toUpperCase() || '';
+        qtyBySymbol.set(sym, (qtyBySymbol.get(sym) || 0) + (Number(d.quantity) || 0));
+      }
+    }
+
+    for (const s of sellsFromOldLots) {
+      const sym = s.symbol?.toUpperCase() || '';
+      netOutflow -= getSellOrderNetRevenue(s);
+      activeCost = Math.max(0, activeCost - getSellOrderCostBasis(s));
+      qtyBySymbol.set(sym, Math.max(0, (qtyBySymbol.get(sym) || 0) - (Number(s.quantity) || 0)));
+    }
+
+    for (const b of buys) {
+      const sym = b.symbol?.toUpperCase() || '';
+      const cost = getBuyOrderCost(b);
+      netOutflow += cost;
+      activeCost += cost;
+      qtyBySymbol.set(sym, (qtyBySymbol.get(sym) || 0) + (Number(b.quantity) || 0));
+      if (netOutflow > peakNetCapital) peakNetCapital = netOutflow;
+      if (activeCost > peakActiveCost) peakActiveCost = activeCost;
+    }
+
+    for (const s of sellsFromSameDayBuys) {
+      const sym = s.symbol?.toUpperCase() || '';
+      netOutflow -= getSellOrderNetRevenue(s);
+      activeCost = Math.max(0, activeCost - getSellOrderCostBasis(s));
+      qtyBySymbol.set(sym, Math.max(0, (qtyBySymbol.get(sym) || 0) - (Number(s.quantity) || 0)));
+    }
+  }
+
+  const periodBuyVolume = periodBuys.reduce((s, b) => s + getBuyOrderCost(b), 0);
+  const allTimeBuyVolume = buyOrders.reduce((s, b) => s + getBuyOrderCost(b), 0);
+  const sellsCostBasis = periodSells.reduce((s, o) => s + getSellOrderCostBasis(o), 0);
+
+  let totalBuyVolume = isPeriodFilterActive ? (openingCostBasis + periodBuyVolume) : allTimeBuyVolume;
+  if (totalBuyVolume <= 0) {
+    totalBuyVolume = holdingCost > 0 ? holdingCost : (sellsCostBasis > 0 ? sellsCostBasis : allTimeBuyVolume);
+  }
+
+  const safePeakActiveCost = Math.round(
+    peakActiveCost > 0 ? peakActiveCost : (holdingCost > 0 ? holdingCost : (sellsCostBasis > 0 ? sellsCostBasis : totalBuyVolume))
+  );
+  const safePeakNetCapital = Math.round(peakNetCapital > 0 ? peakNetCapital : safePeakActiveCost);
+  const safeTotalBuyVolume = Math.round(totalBuyVolume);
+  const capitalTurnover = safePeakNetCapital > 0
+    ? Math.max(1, parseFloat((safeTotalBuyVolume / safePeakNetCapital).toFixed(2)))
+    : 1;
+
+  return {
+    openingCostBasis,
+    peakNetCapital: safePeakNetCapital,
+    peakActiveCost: safePeakActiveCost,
+    totalBuyVolume: safeTotalBuyVolume,
+    capitalTurnover,
   };
 }
 
@@ -357,15 +722,39 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
     // = Lãi đã chốt trong kỳ + Lãi tạm tính hiện tại (nếu đang giữ) + Cổ tức tiền mặt trong kỳ
     const cumulativePL = realizedPL + (holdingQty > 0 ? unrealizedPL : 0) + cashDividends;
 
-    // h. Tỷ suất sinh lời chu kỳ (ROI %) theo 3 phương pháp
+    // h. Tỷ suất sinh lời chu kỳ (ROI %) theo 3 phương pháp & XIRR (%/năm) theo dòng tiền thực
     const calcRoi = (denom) => (denom > 0 ? parseFloat(((cumulativePL / denom) * 100).toFixed(2)) : 0);
     const roiByPeakNet = calcRoi(peakNetCapital);
     const roiByPeakActive = calcRoi(peakActiveCost);
     const roiByGrossBuy = calcRoi(totalBuyVolume);
     const roiPct = calcRoi(capitalBasis);
 
-    // i. Mốc thời gian giao dịch đầu tiên & gần nhất trong kỳ
     const activeBuys = isPeriodFilterActive ? symbolBuysInPeriod : allSymbolBuys;
+    const xirrFlows = [];
+    if (isPeriodFilterActive && openingCostBasis > 0 && startDate) {
+      xirrFlows.push({ date: startDate, amount: -openingCostBasis });
+    }
+    for (const b of activeBuys) {
+      const cost = getBuyOrderCost(b);
+      if (cost > 0 && b.date) xirrFlows.push({ date: b.date, amount: -cost });
+    }
+    for (const s of symbolSells) {
+      const rev = getSellOrderNetRevenue(s);
+      if (rev > 0 && s.date) xirrFlows.push({ date: s.date, amount: rev });
+    }
+    for (const d of symbolDivs) {
+      if (d.type === 'CASH' && Number(d.netAmount) > 0 && d.date) {
+        xirrFlows.push({ date: d.date, amount: Number(d.netAmount) });
+      }
+    }
+    if (holdingQty > 0 && marketVal > 0) {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const terminalDate = endDate && endDate < todayIso ? endDate : todayIso;
+      xirrFlows.push({ date: terminalDate, amount: marketVal });
+    }
+    const { xirrPct, spanDays: xirrSpanDays, isShortTerm: xirrIsShortTerm } = computeXirr(xirrFlows);
+
+    // i. Mốc thời gian giao dịch đầu tiên & gần nhất trong kỳ
     const allDates = [
       ...activeBuys.map(b => b.date),
       ...symbolSells.map(s => s.date),
@@ -405,6 +794,9 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
       roiByPeakNet,
       roiByPeakActive,
       roiByGrossBuy,
+      xirrPct,
+      xirrSpanDays,
+      xirrIsShortTerm,
       buyCount: activeBuys.length,
       divCount: symbolDivs.length,
       totalTrades: activeBuys.length + symbolSells.length + symbolDivs.length,
@@ -465,7 +857,14 @@ export function computeRiskAdjustedRatios(
   fundamentalsMap = {},
   riskFreeRate = DEFAULT_BANK_INTEREST_RATE
 ) {
-  const totalInvested = buyOrders.reduce((s, o) => s + (o.totalCost || (o.quantity * o.price)), 0);
+  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const portfolioCapital = computePortfolioCapitalMetrics({
+    buyOrders,
+    sellOrders,
+    dividends,
+    holdingCost,
+  });
+  const totalInvested = portfolioCapital.peakNetCapital;
   if (totalInvested <= 0) {
     return {
       sharpe: 0,
@@ -480,7 +879,6 @@ export function computeRiskAdjustedRatios(
   }
 
   const realizedPL = sellOrders.reduce((s, o) => s + (o.profitLoss || 0), 0);
-  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
   const totalMarketVal = portfolio.reduce((s, p) => {
     const curP = marketPrices[p.symbol]?.price || p.avgCost;
     return s + (p.totalQty * curP);
@@ -583,7 +981,13 @@ export function computeRiskAdjustedRatios(
  * @param {Number} totalCumulativePL
  * @param {Number} bankRate - Lãi suất gửi tiết kiệm %/năm (mặc định theo cấu hình)
  */
-export function computeOpportunityCost(buyOrders = [], totalCumulativePL = 0, bankRate = DEFAULT_BANK_INTEREST_RATE) {
+export function computeOpportunityCost(
+  buyOrders = [],
+  totalCumulativePL = 0,
+  bankRate = DEFAULT_BANK_INTEREST_RATE,
+  sellOrders = [],
+  dividends = []
+) {
   if (!buyOrders || buyOrders.length === 0) {
     return {
       totalSimulatedInterest: 0,
@@ -599,26 +1003,33 @@ export function computeOpportunityCost(buyOrders = [], totalCumulativePL = 0, ba
   }
 
   const now = new Date();
-  let totalInvested = 0;
-  let totalSimulatedInterest = 0;
-  let totalWeightedDays = 0;
+  let grossBuyVolume = 0;
+  let grossWeightedDays = 0;
 
   buyOrders.forEach(b => {
     const cost = b.totalCost || (b.quantity * b.price);
     if (!cost || cost <= 0) return;
-    totalInvested += cost;
+    grossBuyVolume += cost;
 
     let buyDate = b.date ? new Date(b.date) : now;
     if (isNaN(buyDate.getTime())) buyDate = now;
     const days = Math.max(1, Math.floor((now.getTime() - buyDate.getTime()) / (1000 * 86400)));
-    totalWeightedDays += days * cost;
-
-    // Lãi tiết kiệm giả định: Vốn * (Lãi suất / 100) * (Số ngày / 365)
-    const interest = cost * (bankRate / 100) * (days / 365);
-    totalSimulatedInterest += interest;
+    grossWeightedDays += days * cost;
   });
 
-  const holdingDaysAvg = totalInvested > 0 ? Math.round(totalWeightedDays / totalInvested) : 0;
+  // Dùng Vốn thực tối đa (Peak Net Capital) để không tính trùng lãi tiết kiệm khi đảo hàng xoay vòng vốn
+  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const portfolioCapital = computePortfolioCapitalMetrics({
+    buyOrders,
+    sellOrders,
+    dividends,
+    holdingCost,
+  });
+  const totalInvested = portfolioCapital.peakNetCapital > 0 ? portfolioCapital.peakNetCapital : grossBuyVolume;
+  const holdingDaysAvg = grossBuyVolume > 0 ? Math.round(grossWeightedDays / grossBuyVolume) : 0;
+
+  // Lãi tiết kiệm giả định trên vốn thực tối đa trong khoảng thời gian bình quân
+  const totalSimulatedInterest = totalInvested * (bankRate / 100) * (holdingDaysAvg / 365);
   const alphaCash = totalCumulativePL - totalSimulatedInterest;
   const stockRoiPct = totalInvested > 0 ? parseFloat(((totalCumulativePL / totalInvested) * 100).toFixed(2)) : 0;
   const bankRoiPct = totalInvested > 0 ? parseFloat(((totalSimulatedInterest / totalInvested) * 100).toFixed(2)) : 0;
@@ -701,9 +1112,15 @@ export function computeBenchmarkComparison({
     benchmarkPoints = rawPoints.slice(-30);
   }
 
-  // 3. Tính toán tổng vốn giải ngân và P&L danh mục thực tế hiện tại
-  const totalInvested = buyOrders.reduce((sum, b) => sum + (b.totalCost || (b.quantity * b.price) || 0), 0);
+  // 3. Tính toán vốn thực tối đa toàn danh mục (Peak Net Capital) & P&L thực tế
   const holdingCost = buyOrders.reduce((sum, b) => sum + ((b.remainingQty || 0) * (b.costPerShare || b.price)), 0);
+  const portfolioCapital = computePortfolioCapitalMetrics({
+    buyOrders,
+    sellOrders,
+    dividends,
+    startDate: timeframe === 'ALL' ? '' : startDate,
+    holdingCost,
+  });
 
   const totalMarketVal = portfolio.reduce((sum, p) => {
     const curP = marketPrices[p.symbol]?.price || p.avgCost || 0;
@@ -721,8 +1138,10 @@ export function computeBenchmarkComparison({
 
   // Tổng P&L lũy kế thực tế hiện tại của danh mục trong chu kỳ
   const totalCumulativePL = periodRealizedPL + periodCashDividends + unrealizedPL;
-  const effectiveCapital = totalInvested > 0 ? totalInvested : (holdingCost > 0 ? holdingCost : 1);
-  const finalPortfolioReturn = parseFloat(((totalCumulativePL / effectiveCapital) * 100).toFixed(2));
+  const effectiveCapital = portfolioCapital.peakNetCapital > 0
+    ? portfolioCapital.peakNetCapital
+    : (holdingCost > 0 ? holdingCost : 1);
+  let finalPortfolioReturn = parseFloat(((totalCumulativePL / effectiveCapital) * 100).toFixed(2));
 
   // 4. Tính toán hệ số Beta danh mục
   let weightedBeta = 0;
@@ -739,16 +1158,15 @@ export function computeBenchmarkComparison({
   const portfolioBeta = totalBetaWeight > 0 ? parseFloat((weightedBeta / totalBetaWeight).toFixed(2)) : 1.0;
 
   // 5. Nếu chưa có dữ liệu VN-Index từ mạng, tạo chuỗi fallback mô phỏng
-  const N = Math.max(benchmarkPoints.length, 2);
   const initialBenchmarkClose = benchmarkPoints.length > 0 ? benchmarkPoints[0].point : 1250.0;
   const latestBenchmarkClose = benchmarkPoints.length > 0 ? benchmarkPoints[benchmarkPoints.length - 1].point : initialBenchmarkClose;
   const finalBenchmarkReturn = parseFloat((((latestBenchmarkClose - initialBenchmarkClose) / initialBenchmarkClose) * 100).toFixed(2));
 
-  // 6. Xây dựng mảng chuỗi thời gian (Timeline) chuẩn hóa về mốc 0.00%
+  // 6. Xây dựng mảng chuỗi thời gian (Timeline) chuẩn hóa về mốc 0.00% + Underwater Drawdown (%)
   const timeline = [];
-  let runningMaxPortfolio = 0;
+  let runningPeakPortWealth = 100;
   let maxDrawdownPortfolio = 0;
-  let runningMaxBenchmark = 0;
+  let runningPeakBenchWealth = 100;
   let maxDrawdownBenchmark = 0;
   let outperformanceDays = 0;
 
@@ -760,7 +1178,7 @@ export function computeBenchmarkComparison({
       const vnindexReturn = parseFloat((((pt.point - firstPoint) / firstPoint) * 100).toFixed(2));
       const progress = idx / (benchmarkPoints.length - 1);
 
-      // Đường cong danh mục: tại idx=0 bằng 0.00%, tại điểm cuối bằng chính xác finalPortfolioReturn
+      // Đường cong danh mục mô phỏng Beta (khi chưa đủ >= 2 ngày snapshot NAV thực)
       const marketImpact = vnindexReturn * portfolioBeta;
       const finalMarketImpact = totalBenchmarkChangePct * portfolioBeta;
       const alphaComponent = progress * (finalPortfolioReturn - finalMarketImpact);
@@ -770,14 +1188,15 @@ export function computeBenchmarkComparison({
       const isOutperforming = alpha >= 0;
       if (isOutperforming) outperformanceDays++;
 
-      // Max Drawdown tracking
-      if (portReturn > runningMaxPortfolio) runningMaxPortfolio = portReturn;
-      const ddPort = runningMaxPortfolio - portReturn;
-      if (ddPort > maxDrawdownPortfolio) maxDrawdownPortfolio = ddPort;
+      const portWealth = Math.max(0.01, 100 + portReturn);
+      if (portWealth > runningPeakPortWealth) runningPeakPortWealth = portWealth;
+      const portfolioDrawdown = parseFloat((((portWealth - runningPeakPortWealth) / runningPeakPortWealth) * 100).toFixed(2));
+      if (Math.abs(portfolioDrawdown) > maxDrawdownPortfolio) maxDrawdownPortfolio = Math.abs(portfolioDrawdown);
 
-      if (vnindexReturn > runningMaxBenchmark) runningMaxBenchmark = vnindexReturn;
-      const ddBench = runningMaxBenchmark - vnindexReturn;
-      if (ddBench > maxDrawdownBenchmark) maxDrawdownBenchmark = ddBench;
+      const benchWealth = Math.max(0.01, 100 + vnindexReturn);
+      if (benchWealth > runningPeakBenchWealth) runningPeakBenchWealth = benchWealth;
+      const benchmarkDrawdown = parseFloat((((benchWealth - runningPeakBenchWealth) / runningPeakBenchWealth) * 100).toFixed(2));
+      if (Math.abs(benchmarkDrawdown) > maxDrawdownBenchmark) maxDrawdownBenchmark = Math.abs(benchmarkDrawdown);
 
       const dateParts = pt.date.split('-');
       const dateLabel = `${dateParts[2]}/${dateParts[1]}`;
@@ -788,18 +1207,21 @@ export function computeBenchmarkComparison({
         vnindexPoint: Math.round(pt.point * 100) / 100,
         vnindexReturn,
         portfolioReturn: portReturn,
+        portfolioDrawdown,
+        benchmarkDrawdown,
         alpha,
         outperformed: isOutperforming,
       });
     });
   } else {
-    // Fallback nếu không có nến: sinh 2 điểm mốc đầu & cuối
     timeline.push({
       date: startDate || nowIso,
       dateLabel: 'Bắt đầu',
       vnindexPoint: initialBenchmarkClose,
       vnindexReturn: 0.0,
       portfolioReturn: 0.0,
+      portfolioDrawdown: 0.0,
+      benchmarkDrawdown: 0.0,
       alpha: 0.0,
       outperformed: true,
     });
@@ -809,6 +1231,8 @@ export function computeBenchmarkComparison({
       vnindexPoint: latestBenchmarkClose,
       vnindexReturn: finalBenchmarkReturn,
       portfolioReturn: finalPortfolioReturn,
+      portfolioDrawdown: finalPortfolioReturn < 0 ? finalPortfolioReturn : 0.0,
+      benchmarkDrawdown: finalBenchmarkReturn < 0 ? finalBenchmarkReturn : 0.0,
       alpha: parseFloat((finalPortfolioReturn - finalBenchmarkReturn).toFixed(2)),
       outperformed: finalPortfolioReturn >= finalBenchmarkReturn,
     });
@@ -862,6 +1286,8 @@ export function computeBenchmarkComparison({
       startDate,
       endDate: nowIso,
       totalInvested: Math.round(effectiveCapital),
+      totalBuyVolume: portfolioCapital.totalBuyVolume,
+      capitalTurnover: portfolioCapital.capitalTurnover,
       totalCumulativePL: Math.round(totalCumulativePL),
     },
   };

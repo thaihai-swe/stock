@@ -240,6 +240,95 @@ export async function deleteBuyOrder(id, userId = 'demo') {
   return true;
 }
 
+export async function updateBuyOrder(id, updates = {}, userId = 'demo') {
+  await initDatabase();
+  const buyRes = await db.execute({
+    sql: 'SELECT * FROM buy_orders WHERE id = ? AND user_id = ?;',
+    args: [id, userId],
+  });
+  if (buyRes.rows.length === 0) {
+    const err = new Error('Không tìm thấy lệnh mua.');
+    err.status = 404;
+    throw err;
+  }
+
+  const existing = mapBuyOrder(buyRes.rows[0]);
+  const usedQty = Math.max(0, existing.quantity - existing.remainingQty);
+
+  const nextQty = updates.quantity !== undefined ? Number(updates.quantity) : existing.quantity;
+  const nextPrice = updates.price !== undefined ? Number(updates.price) : existing.price;
+  const nextFeePct = updates.feePct !== undefined ? Number(updates.feePct) : existing.feePct;
+  const nextDate = updates.date !== undefined ? updates.date : existing.date;
+  const nextNote = updates.note !== undefined ? updates.note : existing.note;
+  const nextTags = updates.tags !== undefined ? updates.tags : existing.tags;
+
+  const priceOrFeeChanged =
+    Math.abs(nextPrice - existing.price) > 1e-6 ||
+    Math.abs(nextFeePct - existing.feePct) > 1e-6;
+
+  if (usedQty > 0 && priceOrFeeChanged) {
+    const err = new Error(
+      `Lệnh mua này đã khớp bán ${usedQty.toLocaleString()} cp nên không thể sửa Giá hoặc Phí mua (chỉ có thể sửa Ngày, Ghi chú, Thẻ hoặc tăng Số lượng). Nếu cần sửa giá, hãy xóa lệnh bán liên quan trước.`
+    );
+    err.status = 400;
+    throw err;
+  }
+
+  if (nextQty < usedQty) {
+    const err = new Error(
+      `Số lượng mới (${nextQty.toLocaleString()} cp) không thể nhỏ hơn số lượng đã khớp bán (${usedQty.toLocaleString()} cp).`
+    );
+    err.status = 400;
+    throw err;
+  }
+
+  const gross = nextQty * nextPrice;
+  const nextFee = Math.round(gross * (nextFeePct / 100));
+  const nextTotalCost = Math.round(gross + nextFee);
+  const nextCostPerShare = nextQty > 0 ? Math.round((nextTotalCost / nextQty) * 100) / 100 : 0;
+  const nextRemainingQty = nextQty - usedQty;
+
+  await db.execute({
+    sql: `UPDATE buy_orders
+          SET quantity = ?, price = ?, fee_pct = ?, fee = ?, total_cost = ?, cost_per_share = ?, remaining_qty = ?, date = ?, note = ?, tags = ?
+          WHERE id = ? AND user_id = ?;`,
+    args: [
+      nextQty,
+      nextPrice,
+      nextFeePct,
+      nextFee,
+      nextTotalCost,
+      nextCostPerShare,
+      nextRemainingQty,
+      nextDate,
+      nextNote,
+      JSON.stringify(Array.isArray(nextTags) ? nextTags : []),
+      id,
+      userId,
+    ],
+  });
+
+  // Điều chỉnh tiền mặt theo phần chênh lệch tổng chi phí mua
+  const cashDelta = existing.totalCost - nextTotalCost;
+  if (cashDelta !== 0) {
+    await adjustCashBalance(cashDelta, userId);
+  }
+
+  return {
+    ...existing,
+    quantity: nextQty,
+    price: nextPrice,
+    feePct: nextFeePct,
+    fee: nextFee,
+    totalCost: nextTotalCost,
+    costPerShare: nextCostPerShare,
+    remainingQty: nextRemainingQty,
+    date: nextDate,
+    note: nextNote,
+    tags: Array.isArray(nextTags) ? nextTags : [],
+  };
+}
+
 // 3. Thao tác Lệnh Bán (Sell Orders & Khớp FIFO / Highest / Lowest)
 export async function executeSellOrder(sellOrder, matchedLots, userId = 'demo') {
   await initDatabase();
@@ -328,6 +417,83 @@ export async function deleteSellOrder(id, userId = 'demo') {
   }
 
   return true;
+}
+
+export async function updateSellOrder(id, updates = {}, userId = 'demo') {
+  await initDatabase();
+  const sellRes = await db.execute({
+    sql: 'SELECT * FROM sell_orders WHERE id = ? AND user_id = ?;',
+    args: [id, userId],
+  });
+  if (sellRes.rows.length === 0) {
+    const err = new Error('Không tìm thấy lệnh bán.');
+    err.status = 404;
+    throw err;
+  }
+
+  const existing = mapSellOrder(sellRes.rows[0]);
+  const oldNetRev = existing.netRevenue ?? existing.totalRevenue ?? (existing.grossRevenue - (existing.fee ?? 0) - (existing.tax ?? 0));
+
+  const nextPrice = updates.price !== undefined ? Number(updates.price) : existing.price;
+  const nextFeePct = updates.feePct !== undefined ? Number(updates.feePct) : existing.feePct;
+  const nextTaxPct = updates.taxPct !== undefined ? Number(updates.taxPct) : existing.taxPct;
+  const nextDate = updates.date !== undefined ? updates.date : existing.date;
+  const nextNote = updates.note !== undefined ? updates.note : existing.note;
+  const nextTags = updates.tags !== undefined ? updates.tags : existing.tags;
+
+  const nextGross = Math.round(existing.quantity * nextPrice);
+  const nextFee = Math.round(nextGross * (nextFeePct / 100));
+  const nextTax = Math.round(nextGross * (nextTaxPct / 100));
+  const nextNetRev = Math.round(nextGross - nextFee - nextTax);
+  const nextNetPrice = existing.quantity > 0 ? Math.round((nextNetRev / existing.quantity) * 100) / 100 : nextPrice;
+  const nextPL = Math.round(nextNetRev - existing.totalCost);
+  const nextPLPct = existing.totalCost > 0 ? parseFloat(((nextPL / existing.totalCost) * 100).toFixed(2)) : 0;
+
+  await db.execute({
+    sql: `UPDATE sell_orders
+          SET price = ?, fee_pct = ?, fee = ?, tax_pct = ?, tax = ?, gross_revenue = ?, net_revenue = ?, profit_loss = ?, profit_loss_pct = ?, date = ?, note = ?, tags = ?
+          WHERE id = ? AND user_id = ?;`,
+    args: [
+      nextPrice,
+      nextFeePct,
+      nextFee,
+      nextTaxPct,
+      nextTax,
+      nextGross,
+      nextNetRev,
+      nextPL,
+      nextPLPct,
+      nextDate,
+      nextNote,
+      JSON.stringify(Array.isArray(nextTags) ? nextTags : []),
+      id,
+      userId,
+    ],
+  });
+
+  // Điều chỉnh tiền mặt theo chênh lệch tiền thực nhận từ lệnh bán
+  const cashDelta = nextNetRev - oldNetRev;
+  if (cashDelta !== 0) {
+    await adjustCashBalance(cashDelta, userId);
+  }
+
+  return {
+    ...existing,
+    price: nextPrice,
+    feePct: nextFeePct,
+    fee: nextFee,
+    taxPct: nextTaxPct,
+    tax: nextTax,
+    grossRevenue: nextGross,
+    netRevenue: nextNetRev,
+    totalRevenue: nextNetRev,
+    netPrice: nextNetPrice,
+    profitLoss: nextPL,
+    profitLossPct: nextPLPct,
+    date: nextDate,
+    note: nextNote,
+    tags: Array.isArray(nextTags) ? nextTags : [],
+  };
 }
 
 // 4. Thao tác Cổ Tức (Dividends)
