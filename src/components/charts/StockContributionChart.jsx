@@ -55,6 +55,9 @@ export default function StockContributionChart({
           isHolding: s.isHolding,
           holdingQty: s.holdingQty,
           totalInvested: s.totalInvested,
+          peakNetCapital: s.peakNetCapital,
+          totalBuyVolume: s.totalBuyVolume,
+          capitalTurnover: s.capitalTurnover,
           totalTrades: s.totalTrades,
         };
       })
@@ -99,6 +102,16 @@ export default function StockContributionChart({
               <span className="text-gray-500 dark:text-slate-400">Tỷ suất sinh lời (ROI):</span>
               <span className={`font-bold ${d.roiPct >= 0 ? 'text-green-600 dark:text-emerald-400' : 'text-red-500 dark:text-rose-400'}`}>
                 {d.roiPct >= 0 ? '+' : ''}{d.roiPct}%
+              </span>
+            </div>
+
+            <div className="flex items-baseline justify-between text-[11px]">
+              <span className="text-gray-500 dark:text-slate-400">Vốn thực tối đa:</span>
+              <span className="font-bold text-gray-800 dark:text-slate-200">
+                {fmtMoney(d.peakNetCapital)}đ
+                {d.capitalTurnover > 1.05 && (
+                  <span className="text-indigo-600 dark:text-indigo-400 ml-1">(Xoay {d.capitalTurnover}x)</span>
+                )}
               </span>
             </div>
 

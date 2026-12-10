@@ -1,9 +1,45 @@
 import { useState, useMemo } from 'react';
 import { fmtMoney, plColor, plBg, getStockColor } from '../../utils/format.js';
-import { computeStockPerformance } from '../../utils/stockAnalytics.js';
+import { computeStockPerformance, CAPITAL_MODES } from '../../utils/stockAnalytics.js';
 import { getTimeframeLabel, TIMEFRAME_IDS } from '../../utils/constants.js';
 import TimeHorizonFilter from '../common/TimeHorizonFilter.jsx';
 import SubTabNav from '../common/SubTabNav.jsx';
+
+const CAPITAL_MODE_OPTIONS = [
+  {
+    id: CAPITAL_MODES.PEAK_NET,
+    shortLabel: 'Vốn thực tối đa',
+    columnLabel: 'Vốn Thực Tối Đa',
+    mobileLabel: 'Vốn thực tối đa',
+    desc: 'Số tiền ròng tối đa từ túi từng bỏ vào mã này (đã trừ tiền bán thu về & cổ tức tiền mặt). Phản ánh đúng hiệu suất khi đảo hàng, lướt sóng hoặc tái đầu tư lãi kép.',
+  },
+  {
+    id: CAPITAL_MODES.PEAK_ACTIVE,
+    shortLabel: 'Vốn đỉnh vị thế',
+    columnLabel: 'Vốn Đỉnh Vị Thế',
+    mobileLabel: 'Vốn đỉnh vị thế',
+    desc: 'Giá vốn lớn nhất từng nắm giữ tại cùng một thời điểm (chỉ tính theo giá vốn gốc FIFO, không trừ tiền lãi đã chốt hay cộng lỗ đã cắt).',
+  },
+  {
+    id: CAPITAL_MODES.GROSS_BUY,
+    shortLabel: 'Tổng mua',
+    columnLabel: 'Tổng Giá Trị Mua',
+    mobileLabel: 'Tổng giá trị mua',
+    desc: 'Cộng dồn toàn bộ giá trị các lệnh mua (Gross Buy Turnover), không trừ phần vốn xoay vòng khi đảo hàng.',
+  },
+];
+
+function buildCapitalTooltip(s) {
+  const lines = [
+    `• Vốn thực tối đa (Peak Net): ${fmtMoney(s.peakNetCapital)}đ → ROI ${s.roiByPeakNet >= 0 ? '+' : ''}${s.roiByPeakNet}%`,
+    `• Vốn đỉnh vị thế (Peak Cost): ${fmtMoney(s.peakActiveCost)}đ → ROI ${s.roiByPeakActive >= 0 ? '+' : ''}${s.roiByPeakActive}%`,
+    `• Tổng giá trị mua cộng dồn: ${fmtMoney(s.totalBuyVolume)}đ → ROI ${s.roiByGrossBuy >= 0 ? '+' : ''}${s.roiByGrossBuy}%`,
+  ];
+  if (s.capitalTurnover > 1.05) {
+    lines.push(`• Hệ số xoay vòng vốn: ${s.capitalTurnover}x${s.roundTrips > 0 ? ` (${s.roundTrips} vòng tất toán)` : ''}`);
+  }
+  return lines.join('\n');
+}
 
 export default function HistoryPerformanceTab({
   data = {},
@@ -24,16 +60,24 @@ export default function HistoryPerformanceTab({
   const [textSearch, setTextSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'holding' | 'closed'
   const [pnlFilter, setPnlFilter] = useState('all'); // 'all' | 'profit' | 'loss'
+  const [capitalMode, setCapitalMode] = useState(CAPITAL_MODES.PEAK_NET);
+  const [showCapitalGuide, setShowCapitalGuide] = useState(false);
   const [sortField, setSortField] = useState('cumulativePL');
   const [sortDirection, setSortDirection] = useState('desc'); // 'asc' | 'desc'
   const [internalViewMode, setInternalViewMode] = useState('card');
   const mobileViewMode = propMobileViewMode ?? internalViewMode;
   const setMobileViewMode = propSetMobileViewMode ?? setInternalViewMode;
 
-  // Tính toán toàn bộ chỉ số từ engine theo chu kỳ thời gian
+  const activeCapitalMeta = CAPITAL_MODE_OPTIONS.find(m => m.id === capitalMode) || CAPITAL_MODE_OPTIONS[0];
+
+  // Tính toán toàn bộ chỉ số từ engine theo chu kỳ thời gian & chế độ vốn
   const performanceData = useMemo(() => {
-    return computeStockPerformance(buyOrders, sellOrders, dividends, marketPrices, { startDate, endDate });
-  }, [buyOrders, sellOrders, dividends, marketPrices, startDate, endDate]);
+    return computeStockPerformance(buyOrders, sellOrders, dividends, marketPrices, {
+      startDate,
+      endDate,
+      capitalMode,
+    });
+  }, [buyOrders, sellOrders, dividends, marketPrices, startDate, endDate, capitalMode]);
 
   const {
     stockList,
@@ -436,6 +480,85 @@ export default function HistoryPerformanceTab({
             className="w-auto shrink-0"
           />
         </div>
+
+        {/* Bộ chọn Cơ chế tính Vốn & ROI (hỗ trợ đảo hàng / xoay vòng vốn) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-100 dark:border-slate-800 text-xs">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400">
+              Cách tính vốn &amp; ROI:
+            </span>
+            <div className="inline-flex items-center bg-gray-100 dark:bg-slate-800 p-0.5 rounded-xl flex-wrap">
+              {CAPITAL_MODE_OPTIONS.map(opt => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setCapitalMode(opt.id)}
+                  title={opt.desc}
+                  className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-colors cursor-pointer ${
+                    capitalMode === opt.id
+                      ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-2xs'
+                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {opt.shortLabel}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowCapitalGuide(prev => !prev)}
+              className={`text-[11px] font-bold px-2 py-1 rounded-lg border transition-colors cursor-pointer ${
+                showCapitalGuide
+                  ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                  : 'bg-gray-50 dark:bg-slate-800/70 text-gray-500 dark:text-slate-400 border-gray-200 dark:border-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400'
+              }`}
+              title="Xem giải thích cách tính vốn khi đảo hàng"
+            >
+              ⓘ Giải thích
+            </button>
+          </div>
+          <span className="text-[11px] text-gray-400 dark:text-slate-500 hidden md:inline">
+            Di chuột vào ô Vốn / ROI để đối chiếu cả 3 chỉ số
+          </span>
+        </div>
+
+        {showCapitalGuide && (
+          <div className="bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-3.5 text-[11px] text-gray-700 dark:text-slate-300 space-y-2">
+            <div className="font-bold text-indigo-800 dark:text-indigo-300 flex items-center justify-between gap-2">
+              <span>💡 Ví dụ khi đảo hàng / xoay vòng vốn:</span>
+              <button
+                type="button"
+                onClick={() => setShowCapitalGuide(false)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="leading-relaxed">
+              Mua <b>10tr</b> → Bán <b>11tr</b> (+1tr) → Dùng lại <b>10tr</b> mua tiếp → Bán <b>12tr</b> (+2tr). Tổng lãi <b>+3tr</b>:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-0.5">
+              <div className="bg-white/90 dark:bg-slate-900/80 rounded-xl p-2.5 border border-indigo-100/80 dark:border-slate-800">
+                <div className="font-extrabold text-indigo-700 dark:text-indigo-300">1. Vốn thực tối đa (Mặc định)</div>
+                <p className="text-gray-500 dark:text-slate-400 mt-0.5 leading-snug">
+                  Tiền túi ròng tối đa từng bỏ ra = <b>10tr</b> ⇒ ROI = <b>+30%</b> (Xoay <b>2.0x</b>). Phản ánh chuẩn lãi kép &amp; đảo hàng.
+                </p>
+              </div>
+              <div className="bg-white/90 dark:bg-slate-900/80 rounded-xl p-2.5 border border-gray-100 dark:border-slate-800">
+                <div className="font-extrabold text-gray-800 dark:text-slate-200">2. Vốn đỉnh vị thế</div>
+                <p className="text-gray-500 dark:text-slate-400 mt-0.5 leading-snug">
+                  Giá vốn lớn nhất từng nắm giữ tại 1 thời điểm (không trừ lãi đã chốt, không cộng lỗ khi nạp bù).
+                </p>
+              </div>
+              <div className="bg-white/90 dark:bg-slate-900/80 rounded-xl p-2.5 border border-gray-100 dark:border-slate-800">
+                <div className="font-extrabold text-gray-800 dark:text-slate-200">3. Tổng giá trị mua</div>
+                <p className="text-gray-500 dark:text-slate-400 mt-0.5 leading-snug">
+                  Cộng dồn mọi lệnh mua = <b>20tr</b> ⇒ ROI = <b>+15%</b> (chỉ dùng để tham khảo tổng doanh số mua).
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 3. NỘI DUNG HIỂN THỊ */}
@@ -496,11 +619,21 @@ export default function HistoryPerformanceTab({
 
                 {/* Lưới 2x2 Thông Số Chi Tiết */}
                 <div className="grid grid-cols-2 gap-2 text-xs bg-white dark:bg-slate-900/80 p-3 rounded-xl border border-gray-100 dark:border-slate-800">
-                  <div>
-                    <span className="text-gray-400 dark:text-slate-500 block text-[10px] uppercase font-semibold">Tổng vốn mua</span>
+                  <div title={buildCapitalTooltip(s)}>
+                    <span className="text-gray-400 dark:text-slate-500 block text-[10px] uppercase font-semibold">
+                      {activeCapitalMeta.mobileLabel}
+                    </span>
                     <span className="font-bold text-gray-800 dark:text-slate-200 text-sm mt-0.5 block">
                       {fmtMoney(s.totalInvested)}đ
                     </span>
+                    {s.capitalTurnover > 1.05 && (
+                      <span className="text-[10px] text-gray-400 dark:text-slate-500 block mt-0.5">
+                        {capitalMode === CAPITAL_MODES.GROSS_BUY
+                          ? `Vốn thực: ${fmtMoney(s.peakNetCapital)}đ`
+                          : `Tổng mua: ${fmtMoney(s.totalBuyVolume)}đ`}{' '}
+                        • <span className="text-indigo-600 dark:text-indigo-400 font-bold">Xoay {s.capitalTurnover}x</span>
+                      </span>
+                    )}
                   </div>
 
                   <div>
@@ -557,10 +690,14 @@ export default function HistoryPerformanceTab({
                   </div>
                 </th>
 
-                {/* Tổng Vốn Mua */}
-                <th onClick={() => handleSort('totalInvested')} className="text-right px-4 py-3.5 cursor-pointer hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors group">
+                {/* Vốn Đầu Tư (Theo chế độ đang chọn) */}
+                <th
+                  onClick={() => handleSort('totalInvested')}
+                  title={activeCapitalMeta.desc}
+                  className="text-right px-4 py-3.5 cursor-pointer hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors group"
+                >
                   <div className="inline-flex items-center justify-end w-full">
-                    <span>Tổng Vốn Mua {renderSortIcon('totalInvested')}</span>
+                    <span>{activeCapitalMeta.columnLabel} {renderSortIcon('totalInvested')}</span>
                   </div>
                 </th>
 
@@ -657,9 +794,22 @@ export default function HistoryPerformanceTab({
                       </span>
                     </td>
 
-                    {/* Tổng Vốn Mua */}
-                    <td className="px-4 py-3.5 text-right font-bold text-gray-800 dark:text-slate-200">
-                      {fmtMoney(s.totalInvested)}đ
+                    {/* Vốn Đầu Tư + Hệ Số Xoay Vòng */}
+                    <td
+                      className="px-4 py-3.5 text-right font-bold text-gray-800 dark:text-slate-200"
+                      title={buildCapitalTooltip(s)}
+                    >
+                      <div>{fmtMoney(s.totalInvested)}đ</div>
+                      {s.capitalTurnover > 1.05 && (
+                        <div className="text-[10px] font-medium text-gray-400 dark:text-slate-500 mt-0.5 whitespace-nowrap">
+                          {capitalMode === CAPITAL_MODES.GROSS_BUY
+                            ? `Vốn thực: ${fmtMoney(s.peakNetCapital)}đ`
+                            : `Tổng mua: ${fmtMoney(s.totalBuyVolume)}đ`}{' '}
+                          <span className="inline-block px-1.5 py-0.2 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-bold border border-indigo-100 dark:border-indigo-900/40 ml-0.5">
+                            Xoay {s.capitalTurnover}x
+                          </span>
+                        </div>
+                      )}
                     </td>
 
                     {/* Lãi Đã Chốt */}
@@ -691,7 +841,7 @@ export default function HistoryPerformanceTab({
                     </td>
 
                     {/* ROI % */}
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-right" title={buildCapitalTooltip(s)}>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${plBg(s.cumulativePL)}`}>
                         {s.roiPct >= 0 ? '▲ +' : '▼ '}{s.roiPct}%
                       </span>

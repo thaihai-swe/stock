@@ -223,17 +223,25 @@ export default function StockDetailModal({
                   <span className={`text-2xl sm:text-3xl font-extrabold ${plColor(stockSummary.cumulativePL)}`}>
                     {isProfit ? '+' : ''}{fmtMoney(stockSummary.cumulativePL)}đ
                   </span>
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${plBg(stockSummary.cumulativePL)}`}>
+                  <span
+                    className={`text-xs font-bold px-2 py-0.5 rounded-full ${plBg(stockSummary.cumulativePL)}`}
+                    title={`• Vốn thực tối đa: ${fmtMoney(stockSummary.peakNetCapital)}đ (ROI ${stockSummary.roiByPeakNet >= 0 ? '+' : ''}${stockSummary.roiByPeakNet}%)\n• Vốn đỉnh vị thế: ${fmtMoney(stockSummary.peakActiveCost)}đ (ROI ${stockSummary.roiByPeakActive >= 0 ? '+' : ''}${stockSummary.roiByPeakActive}%)\n• Tổng giá trị mua: ${fmtMoney(stockSummary.totalBuyVolume)}đ (ROI ${stockSummary.roiByGrossBuy >= 0 ? '+' : ''}${stockSummary.roiByGrossBuy}%)`}
+                  >
                     {isProfit ? '▲ +' : '▼ '}{stockSummary.roiPct}% ROI
                   </span>
                 </div>
               </div>
 
               <div className="text-right sm:border-l sm:border-gray-200/80 dark:sm:border-gray-700 sm:pl-4">
-                <span className="text-[10px] font-medium text-gray-400 block uppercase">Tổng vốn mua vào</span>
+                <span className="text-[10px] font-medium text-gray-400 block uppercase">Vốn thực tối đa</span>
                 <span className="text-sm font-bold text-gray-800 dark:text-gray-200 block mt-0.5">
-                  {fmtMoney(stockSummary.totalInvested)}đ
+                  {fmtMoney(stockSummary.peakNetCapital)}đ
                 </span>
+                {stockSummary.capitalTurnover > 1.05 && (
+                  <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold block mt-0.5">
+                    Tổng mua: {fmtMoney(stockSummary.totalBuyVolume)}đ • Xoay {stockSummary.capitalTurnover}x
+                  </span>
+                )}
                 <span className="text-[10px] text-gray-400 block mt-0.5">
                   {stockSummary.totalTrades} giao dịch ({fmtDate(stockSummary.firstTradeDate)} → {fmtDate(stockSummary.lastTradeDate)})
                 </span>
@@ -275,7 +283,7 @@ export default function StockDetailModal({
                 3. Cổ Tức Đã Nhận
               </span>
               <div className="text-lg font-bold mt-1 text-emerald-600 dark:text-emerald-400">
-                +{fmtMoney(stockSummary.totalDividends)}đ
+                +{fmtMoney(stockSummary.cashDividends)}đ
               </div>
               <span className="text-[10px] text-slate-400 block mt-0.5">
                 Cổ tức tiền mặt thực tế
@@ -302,7 +310,7 @@ export default function StockDetailModal({
                 <div>
                   <span className="text-gray-500 dark:text-gray-400 block text-[11px]">Giá Trị Thị Trường:</span>
                   <span className="font-extrabold text-indigo-600 dark:text-indigo-400 text-sm">
-                    {fmtMoney(stockSummary.marketValue)}đ
+                    {fmtMoney(stockSummary.marketVal)}đ
                   </span>
                 </div>
                 <div>

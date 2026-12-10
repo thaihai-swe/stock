@@ -7,17 +7,247 @@ import {
 } from './constants.js';
 
 /**
+ * Các chế độ tính mẫu số vốn đầu tư cho ROI theo từng mã cổ phiếu:
+ * - 'peak_net': Vốn thực tối đa từ túi (Peak Net Cash Outflow) — phản ánh chính xác khi đảo hàng / xoay vòng vốn
+ * - 'peak_active': Vốn đỉnh vị thế nắm giữ tại 1 thời điểm (Peak Active Cost Basis)
+ * - 'gross_buy': Tổng giá trị mua cộng dồn (Gross Buy Turnover — cách tính cũ)
+ */
+export const CAPITAL_MODES = {
+  PEAK_NET: 'peak_net',
+  PEAK_ACTIVE: 'peak_active',
+  GROSS_BUY: 'gross_buy',
+};
+
+function getOrderDateKey(dateStr) {
+  return dateStr ? String(dateStr).slice(0, 10) : '';
+}
+
+function getBuyOrderCost(b) {
+  const val = b?.totalCost ?? ((b?.quantity || 0) * (b?.price || 0));
+  return Number.isFinite(Number(val)) ? Math.max(0, Number(val)) : 0;
+}
+
+function getSellOrderNetRevenue(s) {
+  if (s?.netRevenue !== undefined && s?.netRevenue !== null) return Math.max(0, Number(s.netRevenue) || 0);
+  if (s?.totalRevenue !== undefined && s?.totalRevenue !== null) return Math.max(0, Number(s.totalRevenue) || 0);
+  const gross = s?.grossRevenue !== undefined && s?.grossRevenue !== null
+    ? Number(s.grossRevenue)
+    : ((s?.quantity || 0) * (s?.price || 0));
+  return Math.max(0, gross - (Number(s?.fee) || 0) - (Number(s?.tax) || 0));
+}
+
+function getSellOrderCostBasis(s) {
+  if (s?.totalCost !== undefined && s?.totalCost !== null) return Math.max(0, Number(s.totalCost) || 0);
+  if (s?.costBasis !== undefined && s?.costBasis !== null) return Math.max(0, Number(s.costBasis) || 0);
+  const netRev = getSellOrderNetRevenue(s);
+  return Math.max(0, netRev - (Number(s?.profitLoss) || 0));
+}
+
+/**
+ * Động cơ tính toán dòng vốn thực theo thời gian cho 1 mã cổ phiếu (Capital Flow Tracker).
+ * Xử lý chính xác:
+ * - Đảo hàng / xoay vòng vốn nhiều lần (Peak Net Cash Outflow & Peak Active Cost Basis)
+ * - Giao dịch T0 cùng ngày (bán hàng có sẵn trước, mua lại sau dựa trên matchedLots & tồn kho đầu ngày)
+ * - Cổ tức tiền mặt tái đầu tư & cổ tức cổ phiếu
+ * - Vị thế mở đầu kỳ (Opening Cost Basis) khi bật lọc chu kỳ thời gian
+ */
+export function computeSymbolCapitalMetrics({
+  allBuys = [],
+  allSells = [],
+  allDivs = [],
+  startDate = '',
+  endDate = '',
+  holdingCost = 0,
+} = {}) {
+  const isPeriodFilterActive = Boolean(startDate || endDate);
+
+  // 1. Tính vị thế mở đầu kỳ (trước startDate) nếu có lọc chu kỳ
+  let openingQty = 0;
+  let openingCostBasis = 0;
+
+  if (startDate) {
+    const buysBefore = allBuys.filter(b => getOrderDateKey(b.date) < startDate);
+    const sellsBefore = allSells.filter(s => getOrderDateKey(s.date) < startDate);
+    const stockDivsBefore = allDivs.filter(d => d.type === 'STOCK' && getOrderDateKey(d.date) < startDate);
+
+    const qtyBefore = buysBefore.reduce((sum, b) => sum + (Number(b.quantity) || 0), 0)
+      + stockDivsBefore.reduce((sum, d) => sum + (Number(d.quantity) || 0), 0)
+      - sellsBefore.reduce((sum, s) => sum + (Number(s.quantity) || 0), 0);
+
+    openingQty = Math.max(0, qtyBefore);
+    if (openingQty > 0) {
+      const costBefore = buysBefore.reduce((sum, b) => sum + getBuyOrderCost(b), 0)
+        - sellsBefore.reduce((sum, s) => sum + getSellOrderCostBasis(s), 0);
+      openingCostBasis = Math.max(0, Math.round(costBefore));
+    }
+  }
+
+  // 2. Lọc các sự kiện thuộc chu kỳ cần phân tích
+  const inPeriod = (dateStr) => {
+    if (!isPeriodFilterActive) return true;
+    const d = getOrderDateKey(dateStr);
+    if (startDate && d < startDate) return false;
+    if (endDate && d > endDate) return false;
+    return true;
+  };
+
+  const periodBuys = allBuys.filter(b => inPeriod(b.date));
+  const periodSells = allSells.filter(s => inPeriod(s.date));
+  const periodDivs = allDivs.filter(d => inPeriod(d.date));
+
+  // Gom sự kiện theo từng ngày YYYY-MM-DD
+  const dayMap = new Map();
+  const ensureDay = (d) => {
+    const key = d || '0000-00-00';
+    if (!dayMap.has(key)) dayMap.set(key, { buys: [], sells: [], divs: [] });
+    return dayMap.get(key);
+  };
+
+  periodBuys.forEach(b => ensureDay(getOrderDateKey(b.date)).buys.push(b));
+  periodSells.forEach(s => ensureDay(getOrderDateKey(s.date)).sells.push(s));
+  periodDivs.forEach(d => ensureDay(getOrderDateKey(d.date)).divs.push(d));
+
+  const sortedDates = Array.from(dayMap.keys()).sort();
+
+  // 3. Chạy mô phỏng dòng vốn theo trình tự thời gian
+  let runningQty = openingQty;
+  let activeCost = openingCostBasis;
+  let netOutflow = openingCostBasis;
+  let peakActiveCost = openingCostBasis;
+  let peakNetCapital = openingCostBasis;
+  let roundTrips = 0;
+  let hadPosition = openingQty > 0;
+
+  for (const dateKey of sortedDates) {
+    const { buys, sells, divs } = dayMap.get(dateKey);
+    const qtyStartOfDay = runningQty;
+
+    // Phân loại lệnh bán trong cùng ngày (xử lý T0 chuẩn TTCK VN)
+    const sellsFromOldLots = [];
+    const sellsFromSameDayBuys = [];
+
+    for (const s of sells) {
+      const lots = Array.isArray(s.matchedLots) ? s.matchedLots : [];
+      if (lots.length > 0) {
+        const allFromEarlierDays = lots.every(l => {
+          const lotDate = getOrderDateKey(l.buyDate);
+          return lotDate && lotDate < dateKey;
+        });
+        if (allFromEarlierDays) {
+          sellsFromOldLots.push(s);
+        } else {
+          sellsFromSameDayBuys.push(s);
+        }
+      } else if (qtyStartOfDay > 0 && qtyStartOfDay >= (Number(s.quantity) || 0)) {
+        sellsFromOldLots.push(s);
+      } else {
+        sellsFromSameDayBuys.push(s);
+      }
+    }
+
+    // Bước 3a: Cổ tức trong ngày (tiền mặt giảm áp lực vốn túi; cổ phiếu tăng số lượng)
+    for (const d of divs) {
+      if (d.type === 'CASH') {
+        netOutflow -= (Number(d.netAmount) || 0);
+      } else if (d.type === 'STOCK') {
+        runningQty += (Number(d.quantity) || 0);
+        if (runningQty > 0) hadPosition = true;
+      }
+    }
+
+    // Bước 3b: Bán lô có sẵn từ ngày trước (đảo hàng T0 không làm nhân đôi vốn)
+    for (const s of sellsFromOldLots) {
+      netOutflow -= getSellOrderNetRevenue(s);
+      activeCost = Math.max(0, activeCost - getSellOrderCostBasis(s));
+      runningQty = Math.max(0, runningQty - (Number(s.quantity) || 0));
+      if (runningQty === 0) {
+        activeCost = 0;
+        if (hadPosition) {
+          roundTrips += 1;
+          hadPosition = false;
+        }
+      }
+    }
+
+    // Bước 3c: Giải ngân mua trong ngày -> cập nhật đỉnh vốn thực & đỉnh vị thế
+    for (const b of buys) {
+      const buyCost = getBuyOrderCost(b);
+      netOutflow += buyCost;
+      activeCost += buyCost;
+      runningQty += (Number(b.quantity) || 0);
+      if (runningQty > 0) hadPosition = true;
+
+      if (netOutflow > peakNetCapital) peakNetCapital = netOutflow;
+      if (activeCost > peakActiveCost) peakActiveCost = activeCost;
+    }
+
+    // Bước 3d: Lệnh bán khớp với chính lô mua cùng ngày
+    for (const s of sellsFromSameDayBuys) {
+      netOutflow -= getSellOrderNetRevenue(s);
+      activeCost = Math.max(0, activeCost - getSellOrderCostBasis(s));
+      runningQty = Math.max(0, runningQty - (Number(s.quantity) || 0));
+      if (runningQty === 0) {
+        activeCost = 0;
+        if (hadPosition) {
+          roundTrips += 1;
+          hadPosition = false;
+        }
+      }
+    }
+  }
+
+  const periodBuyVolume = periodBuys.reduce((sum, b) => sum + getBuyOrderCost(b), 0);
+  const sellsCostBasis = periodSells.reduce((sum, s) => sum + getSellOrderCostBasis(s), 0);
+  const allTimeBuyVolume = allBuys.reduce((sum, b) => sum + getBuyOrderCost(b), 0);
+
+  // Tổng giá trị mua (gồm vị thế đầu kỳ nếu đang lọc chu kỳ để không bị hụt về 0)
+  let totalBuyVolume = isPeriodFilterActive
+    ? (openingCostBasis + periodBuyVolume)
+    : allTimeBuyVolume;
+
+  if (totalBuyVolume <= 0) {
+    totalBuyVolume = holdingCost > 0 ? holdingCost : (sellsCostBasis > 0 ? sellsCostBasis : allTimeBuyVolume);
+  }
+
+  // Fallback an toàn cho dữ liệu lịch sử bị thiếu lệnh mua gốc
+  const safePeakActiveCost = Math.round(
+    peakActiveCost > 0
+      ? peakActiveCost
+      : (holdingCost > 0 ? holdingCost : (sellsCostBasis > 0 ? sellsCostBasis : totalBuyVolume))
+  );
+
+  const safePeakNetCapital = Math.round(
+    peakNetCapital > 0
+      ? peakNetCapital
+      : safePeakActiveCost
+  );
+
+  const safeTotalBuyVolume = Math.round(totalBuyVolume);
+  const capitalTurnover = safePeakNetCapital > 0
+    ? parseFloat((safeTotalBuyVolume / safePeakNetCapital).toFixed(2))
+    : 1;
+
+  return {
+    openingCostBasis: Math.round(openingCostBasis),
+    peakNetCapital: safePeakNetCapital,
+    peakActiveCost: safePeakActiveCost,
+    totalBuyVolume: safeTotalBuyVolume,
+    capitalTurnover: Math.max(1, capitalTurnover),
+    roundTrips,
+  };
+}
+
+/**
  * Engine Phân Tích Lãi / Lỗ Tích Luỹ Theo Từng Mã Cổ Phiếu (Per-Stock Cumulative P&L Engine)
  */
-
 export function computeStockPerformance(buyOrders = [], sellOrders = [], dividends = [], marketPrices = {}, options = {}) {
-  const { startDate = '', endDate = '' } = options;
+  const { startDate = '', endDate = '', capitalMode = CAPITAL_MODES.PEAK_NET } = options;
   const isPeriodFilterActive = Boolean(startDate || endDate);
 
   // Bộ lọc ngày chuẩn YYYY-MM-DD
   const isDateInPeriod = (dateStr) => {
     if (!isPeriodFilterActive) return true;
-    const d = dateStr ? String(dateStr).slice(0, 10) : '';
+    const d = getOrderDateKey(dateStr);
     if (startDate && d < startDate) return false;
     if (endDate && d > endDate) return false;
     return true;
@@ -46,6 +276,9 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
   // 2. Tính toán chi tiết cho từng mã cổ phiếu
   const rawStockList = allSymbols.map(symbol => {
     const allSymbolBuys = buyOrders.filter(b => b.symbol?.toUpperCase() === symbol);
+    const allSymbolSells = sellOrders.filter(s => s.symbol?.toUpperCase() === symbol);
+    const allSymbolDivs = dividends.filter(d => d.symbol?.toUpperCase() === symbol);
+
     const symbolBuysInPeriod = periodBuyOrders.filter(b => b.symbol?.toUpperCase() === symbol);
     const symbolSells = periodSellOrders.filter(s => s.symbol?.toUpperCase() === symbol);
     const symbolDivs = periodDividends.filter(d => d.symbol?.toUpperCase() === symbol);
@@ -63,17 +296,32 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
       return null;
     }
 
-    // c. Tổng vốn đã giải ngân
-    let totalInvested = 0;
-    if (isPeriodFilterActive) {
-      const buysCost = symbolBuysInPeriod.reduce((sum, b) => sum + (b.totalCost || (b.quantity * b.price)), 0);
-      const sellsCostBasis = symbolSells.reduce((sum, s) => sum + (s.totalCost ?? ((s.netRevenue ?? s.totalRevenue ?? (s.quantity * s.price)) - (s.profitLoss || 0))), 0);
-      totalInvested = buysCost > 0
-        ? buysCost
-        : (holdingCost > 0 ? holdingCost : (sellsCostBasis > 0 ? sellsCostBasis : allSymbolBuys.reduce((sum, b) => sum + (b.totalCost || (b.quantity * b.price)), 0)));
-    } else {
-      totalInvested = allSymbolBuys.reduce((sum, b) => sum + (b.totalCost || (b.quantity * b.price)), 0);
+    // c. Tính toán dòng vốn thực theo thời gian (xử lý đảo hàng, T0, vị thế đầu kỳ)
+    const capitalMetrics = computeSymbolCapitalMetrics({
+      allBuys: allSymbolBuys,
+      allSells: allSymbolSells,
+      allDivs: allSymbolDivs,
+      startDate,
+      endDate,
+      holdingCost,
+    });
+
+    const {
+      openingCostBasis,
+      peakNetCapital,
+      peakActiveCost,
+      totalBuyVolume,
+      capitalTurnover,
+      roundTrips,
+    } = capitalMetrics;
+
+    let capitalBasis = peakNetCapital;
+    if (capitalMode === CAPITAL_MODES.PEAK_ACTIVE) {
+      capitalBasis = peakActiveCost;
+    } else if (capitalMode === CAPITAL_MODES.GROSS_BUY) {
+      capitalBasis = totalBuyVolume;
     }
+    const totalInvested = capitalBasis;
 
     // d. Lãi / Lỗ đã chốt từ các lệnh bán trong kỳ (Realized P&L)
     const realizedPL = symbolSells.reduce((sum, s) => sum + (s.profitLoss || 0), 0);
@@ -109,8 +357,12 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
     // = Lãi đã chốt trong kỳ + Lãi tạm tính hiện tại (nếu đang giữ) + Cổ tức tiền mặt trong kỳ
     const cumulativePL = realizedPL + (holdingQty > 0 ? unrealizedPL : 0) + cashDividends;
 
-    // h. Tỷ suất sinh lời chu kỳ (ROI %)
-    const roiPct = totalInvested > 0 ? parseFloat(((cumulativePL / totalInvested) * 100).toFixed(2)) : 0;
+    // h. Tỷ suất sinh lời chu kỳ (ROI %) theo 3 phương pháp
+    const calcRoi = (denom) => (denom > 0 ? parseFloat(((cumulativePL / denom) * 100).toFixed(2)) : 0);
+    const roiByPeakNet = calcRoi(peakNetCapital);
+    const roiByPeakActive = calcRoi(peakActiveCost);
+    const roiByGrossBuy = calcRoi(totalBuyVolume);
+    const roiPct = calcRoi(capitalBasis);
 
     // i. Mốc thời gian giao dịch đầu tiên & gần nhất trong kỳ
     const activeBuys = isPeriodFilterActive ? symbolBuysInPeriod : allSymbolBuys;
@@ -131,6 +383,13 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
       avgCost,
       livePrice,
       marketVal,
+      openingCostBasis,
+      peakNetCapital,
+      peakActiveCost,
+      totalBuyVolume,
+      capitalBasis,
+      capitalTurnover,
+      roundTrips,
       totalInvested,
       realizedPL,
       sellCount,
@@ -143,6 +402,9 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
       stockDividends,
       cumulativePL,
       roiPct,
+      roiByPeakNet,
+      roiByPeakActive,
+      roiByGrossBuy,
       buyCount: activeBuys.length,
       divCount: symbolDivs.length,
       totalTrades: activeBuys.length + symbolSells.length + symbolDivs.length,
