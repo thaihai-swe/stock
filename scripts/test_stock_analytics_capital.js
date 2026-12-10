@@ -3,8 +3,6 @@ import {
   computeStockPerformance,
   computeSymbolCapitalMetrics,
   computePortfolioCapitalMetrics,
-  computeXirr,
-  computePortfolioXirr,
   CAPITAL_MODES,
 } from '../src/utils/stockAnalytics.js';
 import { matchSellOrder, computePortfolio } from '../server/services/matchingService.js';
@@ -216,53 +214,8 @@ test('8. Chuyển đổi capitalMode & Lọc chu kỳ YTD hoạt động chính 
   assert.equal(rGross.roiPct, 15);
 });
 
-// === PHẦN E: XIRR (%/NĂM) THEO DÒNG TIỀN THỰC ===
-test('9. computeXirr tính chính xác +20%/năm (1 năm), -20%/năm (lỗ) và bỏ qua kỳ < 30 ngày', () => {
-  // 1 năm tròn: -10tr -> +12tr => +20.00%/năm
-  const r1 = computeXirr([
-    { date: '2025-01-01', amount: -10 * M },
-    { date: '2026-01-01', amount: 12 * M },
-  ]);
-  assert.equal(r1.xirrPct, 20);
-  assert.equal(r1.isShortTerm, false);
-
-  // Lỗ -20% trong 1 năm tròn
-  const rLoss = computeXirr([
-    { date: '2025-01-01', amount: -10 * M },
-    { date: '2026-01-01', amount: 8 * M },
-  ]);
-  assert.equal(rLoss.xirrPct, -20);
-
-  // Ngắn hạn 10 ngày (< 30 ngày) -> null + isShortTerm = true (tránh nhiễu cực đoan)
-  const rShort = computeXirr([
-    { date: '2026-01-01', amount: -10 * M },
-    { date: '2026-01-11', amount: 11 * M },
-  ]);
-  assert.equal(rShort.xirrPct, null);
-  assert.equal(rShort.isShortTerm, true);
-  assert.equal(rShort.spanDays, 10);
-});
-
-test('10. computePortfolioXirr & per-stock XIRR hoạt động chính xác với đảo hàng + cổ tức', () => {
-  const buys = [
-    { id: 'b1', symbol: 'FPT', quantity: 1000, price: 10_000, totalCost: 10 * M, costPerShare: 10_000, remainingQty: 0, date: '2025-01-01' },
-    { id: 'b2', symbol: 'FPT', quantity: 1000, price: 10_000, totalCost: 10 * M, costPerShare: 10_000, remainingQty: 0, date: '2025-07-02' },
-  ];
-  const sells = [
-    { id: 's1', symbol: 'FPT', quantity: 1000, price: 11_000, netRevenue: 11 * M, totalCost: 10 * M, profitLoss: 1 * M, date: '2025-07-02', matchedLots: [{ buyDate: '2025-01-01' }] },
-    { id: 's2', symbol: 'FPT', quantity: 1000, price: 12_000, netRevenue: 12 * M, totalCost: 10 * M, profitLoss: 2 * M, date: '2026-01-01', matchedLots: [{ buyDate: '2025-07-02' }] },
-  ];
-
-  // Đảo hàng 1 năm: -10tr (t=0), +1tr (t=0.5), +12tr (t=1.0) => XIRR > 30% (~31.4%/năm)
-  const fpt = computeStockPerformance(buys, sells, [], {}).stockList[0];
-  assert.ok(fpt.xirrPct > 30 && fpt.xirrPct < 33, `Expected XIRR ~31.4%, got ${fpt.xirrPct}`);
-
-  const portXirr = computePortfolioXirr({ buyOrders: buys, sellOrders: sells, dividends: [], portfolio: [], marketPrices: {} });
-  assert.equal(portXirr.xirrPct, fpt.xirrPct);
-});
-
-// === PHẦN F: ĐÓNG GÓP LỢI NHUẬN THEO THỜI GIAN & KỊCH BẢN WHAT-IF ===
-test('11. computePeriodicProfitContribution gom nhóm Tháng/Quý, gồm cả tháng chỉ có cổ tức & tính điểm % vốn', () => {
+// === PHẦN E: ĐÓNG GÓP LỢI NHUẬN THEO THỜI GIAN & KỊCH BẢN WHAT-IF ===
+test('9. computePeriodicProfitContribution gom nhóm Tháng/Quý, gồm cả tháng chỉ có cổ tức & tính điểm % vốn', () => {
   const buys = [
     { id: 'b1', symbol: 'FPT', quantity: 1000, price: 100_000, totalCost: 100 * M, costPerShare: 100_000, remainingQty: 0, date: '2026-01-05' },
   ];
@@ -293,7 +246,7 @@ test('11. computePeriodicProfitContribution gom nhóm Tháng/Quý, gồm cả th
   assert.equal(quarterly.periods[0].totalReturn, 9 * M);
 });
 
-test('12. simulateMarketShock & simulatePortfolioWhatIf tính chuẩn tác động Beta, NAV & chuyển dịch ngành', () => {
+test('10. simulateMarketShock & simulatePortfolioWhatIf tính chuẩn tác động Beta, NAV & chuyển dịch ngành', () => {
   const portfolio = [
     { symbol: 'SSI', totalQty: 1000, avgCost: 30_000 }, // 30tr, Beta 1.5, Tài chính
     { symbol: 'REE', totalQty: 1000, avgCost: 70_000 }, // 70tr, Beta 0.5, Tiện ích
@@ -332,8 +285,8 @@ test('12. simulateMarketShock & simulatePortfolioWhatIf tính chuẩn tác độ
   assert.equal(techSector.afterPct, 30);
 });
 
-// === PHẦN G: MÁY TÍNH KHỐI LƯỢNG VÀO LỆNH (POSITION SIZING LÔ 100 CP) ===
-test('13. computePositionSizing tính chuẩn lô 100 cp theo ngân sách rủi ro, trần tỷ trọng & R:R', () => {
+// === PHẦN F: MÁY TÍNH KHỐI LƯỢNG VÀO LỆNH (POSITION SIZING LÔ 100 CP) ===
+test('11. computePositionSizing tính chuẩn lô 100 cp theo ngân sách rủi ro, trần tỷ trọng & R:R', () => {
   // Vốn 100tr, rủi ro 2% (2tr), vào 20k, SL 18k (rủi ro 2k/cp), TP 26k (lãi 6k/cp), phí 0%, trần 50%
   // => 2tr / 2k = 1000 cp, R:R = 6k / 2k = 3.0:1
   const s1 = computePositionSizing({
@@ -373,5 +326,5 @@ test('13. computePositionSizing tính chuẩn lô 100 cp theo ngân sách rủi 
 });
 
 if (!process.exitCode) {
-  console.log(`\n🎉 All ${passed} portfolio analytics, XIRR, tax, correlation, rebalancer, contribution, What-If & position sizing tests passed!`);
+  console.log(`\n🎉 All ${passed} portfolio analytics, tax, correlation, rebalancer, contribution, What-If & position sizing tests passed!`);
 }

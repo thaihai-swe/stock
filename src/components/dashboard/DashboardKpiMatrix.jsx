@@ -21,7 +21,6 @@ export default function DashboardKpiMatrix({
   sellOrdersInPeriodCount = 0,
   totalCumulativePL = 0,
   totalCumulativePLPct = 0,
-  portfolioXirr = null,
 
   // Trụ cột 3: Quản trị rủi ro & Kỷ luật
   winRate = 0,
@@ -132,19 +131,9 @@ export default function DashboardKpiMatrix({
           </div>
 
           <div className="flex items-center justify-between gap-1 text-[11px] text-slate-400 dark:text-slate-500 pt-0.5">
-            <span className="shrink-0">ROI / XIRR danh mục:</span>
-            <span className="font-bold text-right flex items-center justify-end gap-1.5 flex-wrap">
-              <span className={plColor(totalCumulativePL)}>
-                {totalCumulativePL >= 0 ? '▲ +' : '▼ '}{totalCumulativePLPct}%
-              </span>
-              {portfolioXirr?.xirrPct !== null && portfolioXirr?.xirrPct !== undefined && (
-                <span
-                  className="text-[10px] px-1.5 py-0.2 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 font-mono"
-                  title={`XIRR năm hóa theo dòng tiền thực (${portfolioXirr.spanDays} ngày)`}
-                >
-                  {portfolioXirr.xirrPct >= 0 ? '+' : ''}{portfolioXirr.xirrPct}%/năm
-                </span>
-              )}
+            <span className="shrink-0">ROI toàn danh mục:</span>
+            <span className={`font-bold text-right ${plColor(totalCumulativePL)}`}>
+              {totalCumulativePL >= 0 ? '▲ +' : '▼ '}{totalCumulativePLPct}% ROI
             </span>
           </div>
         </div>

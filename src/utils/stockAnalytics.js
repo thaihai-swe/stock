@@ -18,189 +18,6 @@ export const CAPITAL_MODES = {
   GROSS_BUY: 'gross_buy',
 };
 
-export const XIRR_MIN_HOLDING_DAYS = 30;
-
-/**
- * Bộ giải XIRR (Extended Internal Rate of Return — %/năm) chuẩn Excel theo dòng tiền thực tế.
- * Sử dụng thuật toán lai Newton-Raphson + Bisection fallback để đảm bảo hội tụ ổn định.
- * @param {Array<{date: string, amount: number}>} cashflows - Dòng tiền (Mua: âm, Bán/Cổ tức/Giá trị hiện tại: dương)
- * @param {Object} options - { minHoldingDays: 30 }
- * @returns {{ xirrPct: number|null, spanDays: number, isShortTerm: boolean }}
- */
-export function computeXirr(cashflows = [], options = {}) {
-  const minHoldingDays = options.minHoldingDays ?? XIRR_MIN_HOLDING_DAYS;
-  if (!Array.isArray(cashflows) || cashflows.length < 2) {
-    return { xirrPct: null, spanDays: 0, isShortTerm: false };
-  }
-
-  // Gom nhóm dòng tiền cùng ngày YYYY-MM-DD
-  const byDate = new Map();
-  for (const cf of cashflows) {
-    const dateKey = getOrderDateKey(cf?.date);
-    const amount = Number(cf?.amount);
-    if (!dateKey || !Number.isFinite(amount) || amount === 0) continue;
-    byDate.set(dateKey, (byDate.get(dateKey) || 0) + amount);
-  }
-
-  const entries = Array.from(byDate.entries())
-    .map(([date, amount]) => ({ date, ts: Date.parse(`${date}T00:00:00Z`), amount }))
-    .filter(e => Number.isFinite(e.ts) && Math.abs(e.amount) > 1e-6)
-    .sort((a, b) => a.ts - b.ts);
-
-  if (entries.length < 2) {
-    return { xirrPct: null, spanDays: 0, isShortTerm: false };
-  }
-
-  let hasNeg = false;
-  let hasPos = false;
-  let totalOutflow = 0;
-  for (const e of entries) {
-    if (e.amount < 0) {
-      hasNeg = true;
-      totalOutflow += Math.abs(e.amount);
-    } else if (e.amount > 0) {
-      hasPos = true;
-    }
-  }
-  if (!hasNeg || !hasPos || totalOutflow <= 0) {
-    return { xirrPct: null, spanDays: 0, isShortTerm: false };
-  }
-
-  const t0 = entries[0].ts;
-  const tLast = entries[entries.length - 1].ts;
-  const spanDays = Math.max(0, Math.round((tLast - t0) / 86400000));
-
-  if (spanDays < minHoldingDays) {
-    return { xirrPct: null, spanDays, isShortTerm: true };
-  }
-
-  const years = entries.map(e => (e.ts - t0) / (365 * 86400000));
-  const amounts = entries.map(e => e.amount);
-  const tol = Math.max(1e-4, totalOutflow * 1e-7);
-
-  const npv = (rate) => {
-    const base = 1 + rate;
-    if (base <= 0) return Number.NaN;
-    let sum = 0;
-    for (let i = 0; i < amounts.length; i++) {
-      sum += amounts[i] / Math.pow(base, years[i]);
-    }
-    return sum;
-  };
-
-  const dNpv = (rate) => {
-    const base = 1 + rate;
-    if (base <= 0) return Number.NaN;
-    let sum = 0;
-    for (let i = 0; i < amounts.length; i++) {
-      if (years[i] === 0) continue;
-      sum -= (years[i] * amounts[i]) / Math.pow(base, years[i] + 1);
-    }
-    return sum;
-  };
-
-  // 1. Thử Newton-Raphson với nhiều điểm khởi tạo
-  const guesses = [0.1, 0.0, 0.4, -0.3];
-  for (const startGuess of guesses) {
-    let r = startGuess;
-    for (let iter = 0; iter < 60; iter++) {
-      const f = npv(r);
-      if (!Number.isFinite(f)) break;
-      if (Math.abs(f) <= tol) {
-        const clamped = Math.max(-99.99, Math.min(999.99, r * 100));
-        return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
-      }
-      const df = dNpv(r);
-      if (!Number.isFinite(df) || Math.abs(df) < 1e-12) break;
-      let next = r - f / df;
-      if (next <= -0.9999) next = (r - 0.9999) / 2;
-      if (next > 50) next = 50;
-      if (Math.abs(next - r) < 1e-7 && Math.abs(npv(next)) <= tol * 10) {
-        const clamped = Math.max(-99.99, Math.min(999.99, next * 100));
-        return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
-      }
-      r = next;
-    }
-  }
-
-  // 2. Bisection fallback đảm bảo tìm nghiệm khi đổi dấu
-  const grid = [-0.99, -0.9, -0.7, -0.5, -0.25, 0, 0.15, 0.35, 0.7, 1.5, 3, 6, 10];
-  for (let i = 0; i < grid.length - 1; i++) {
-    let lo = grid[i];
-    let hi = grid[i + 1];
-    let fLo = npv(lo);
-    let fHi = npv(hi);
-    if (!Number.isFinite(fLo) || !Number.isFinite(fHi)) continue;
-    if (fLo * fHi <= 0) {
-      for (let iter = 0; iter < 70; iter++) {
-        const mid = (lo + hi) / 2;
-        const fMid = npv(mid);
-        if (!Number.isFinite(fMid)) break;
-        if (Math.abs(fMid) <= tol || (hi - lo) < 1e-7) {
-          const clamped = Math.max(-99.99, Math.min(999.99, mid * 100));
-          return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
-        }
-        if (fLo * fMid <= 0) {
-          hi = mid;
-          fHi = fMid;
-        } else {
-          lo = mid;
-          fLo = fMid;
-        }
-      }
-      const mid = (lo + hi) / 2;
-      const clamped = Math.max(-99.99, Math.min(999.99, mid * 100));
-      return { xirrPct: parseFloat(clamped.toFixed(2)), spanDays, isShortTerm: false };
-    }
-  }
-
-  return { xirrPct: null, spanDays, isShortTerm: false };
-}
-
-/**
- * Tính XIRR (%/năm) cấp Toàn Danh Mục từ toàn bộ dòng tiền Mua, Bán, Cổ tức tiền mặt & Giá trị thị trường hiện tại
- */
-export function computePortfolioXirr({
-  buyOrders = [],
-  sellOrders = [],
-  dividends = [],
-  portfolio = [],
-  marketPrices = {},
-  asOfDate = '',
-  minHoldingDays = XIRR_MIN_HOLDING_DAYS,
-} = {}) {
-  const cashflows = [];
-  for (const b of buyOrders) {
-    const cost = getBuyOrderCost(b);
-    if (cost > 0 && b.date) {
-      cashflows.push({ date: b.date, amount: -cost });
-    }
-  }
-  for (const s of sellOrders) {
-    const rev = getSellOrderNetRevenue(s);
-    if (rev > 0 && s.date) {
-      cashflows.push({ date: s.date, amount: rev });
-    }
-  }
-  for (const d of (dividends || [])) {
-    if (d.type === 'CASH' && Number(d.netAmount) > 0 && d.date) {
-      cashflows.push({ date: d.date, amount: Number(d.netAmount) });
-    }
-  }
-
-  const totalMarketVal = (portfolio || []).reduce((sum, p) => {
-    const curP = marketPrices[p.symbol]?.price || p.avgCost || 0;
-    return sum + ((Number(p.totalQty) || 0) * curP);
-  }, 0);
-
-  if (totalMarketVal > 0) {
-    const todayIso = asOfDate || new Date().toISOString().slice(0, 10);
-    cashflows.push({ date: todayIso, amount: totalMarketVal });
-  }
-
-  return computeXirr(cashflows, { minHoldingDays });
-}
-
 function getOrderDateKey(dateStr) {
   return dateStr ? String(dateStr).slice(0, 10) : '';
 }
@@ -722,39 +539,15 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
     // = Lãi đã chốt trong kỳ + Lãi tạm tính hiện tại (nếu đang giữ) + Cổ tức tiền mặt trong kỳ
     const cumulativePL = realizedPL + (holdingQty > 0 ? unrealizedPL : 0) + cashDividends;
 
-    // h. Tỷ suất sinh lời chu kỳ (ROI %) theo 3 phương pháp & XIRR (%/năm) theo dòng tiền thực
+    // h. Tỷ suất sinh lời chu kỳ (ROI %) theo 3 phương pháp
     const calcRoi = (denom) => (denom > 0 ? parseFloat(((cumulativePL / denom) * 100).toFixed(2)) : 0);
     const roiByPeakNet = calcRoi(peakNetCapital);
     const roiByPeakActive = calcRoi(peakActiveCost);
     const roiByGrossBuy = calcRoi(totalBuyVolume);
     const roiPct = calcRoi(capitalBasis);
 
-    const activeBuys = isPeriodFilterActive ? symbolBuysInPeriod : allSymbolBuys;
-    const xirrFlows = [];
-    if (isPeriodFilterActive && openingCostBasis > 0 && startDate) {
-      xirrFlows.push({ date: startDate, amount: -openingCostBasis });
-    }
-    for (const b of activeBuys) {
-      const cost = getBuyOrderCost(b);
-      if (cost > 0 && b.date) xirrFlows.push({ date: b.date, amount: -cost });
-    }
-    for (const s of symbolSells) {
-      const rev = getSellOrderNetRevenue(s);
-      if (rev > 0 && s.date) xirrFlows.push({ date: s.date, amount: rev });
-    }
-    for (const d of symbolDivs) {
-      if (d.type === 'CASH' && Number(d.netAmount) > 0 && d.date) {
-        xirrFlows.push({ date: d.date, amount: Number(d.netAmount) });
-      }
-    }
-    if (holdingQty > 0 && marketVal > 0) {
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const terminalDate = endDate && endDate < todayIso ? endDate : todayIso;
-      xirrFlows.push({ date: terminalDate, amount: marketVal });
-    }
-    const { xirrPct, spanDays: xirrSpanDays, isShortTerm: xirrIsShortTerm } = computeXirr(xirrFlows);
-
     // i. Mốc thời gian giao dịch đầu tiên & gần nhất trong kỳ
+    const activeBuys = isPeriodFilterActive ? symbolBuysInPeriod : allSymbolBuys;
     const allDates = [
       ...activeBuys.map(b => b.date),
       ...symbolSells.map(s => s.date),
@@ -794,9 +587,6 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
       roiByPeakNet,
       roiByPeakActive,
       roiByGrossBuy,
-      xirrPct,
-      xirrSpanDays,
-      xirrIsShortTerm,
       buyCount: activeBuys.length,
       divCount: symbolDivs.length,
       totalTrades: activeBuys.length + symbolSells.length + symbolDivs.length,

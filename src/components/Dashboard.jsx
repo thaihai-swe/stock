@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchFundamentals, fetchPrices, updateCashBalance } from '../utils/api.js';
 import { fmtMoney } from '../utils/format.js';
-import { computePortfolioCapitalMetrics, computePortfolioXirr, computeRiskAdjustedRatios } from '../utils/stockAnalytics.js';
+import { computePortfolioCapitalMetrics, computeRiskAdjustedRatios } from '../utils/stockAnalytics.js';
 import DashboardAnalyticsHub from './dashboard/DashboardAnalyticsHub.jsx';
 import DashboardHero from './dashboard/DashboardHero.jsx';
 import DashboardHoldingsTable from './dashboard/DashboardHoldingsTable.jsx';
@@ -316,7 +316,7 @@ export default function Dashboard({
     return { portfolioBeta: beta, portfolioDividendYield: yieldPct };
   }, [portfolio, pricesData, totalMarketValue, fundamentalsMap]);
 
-  // Bộ Chỉ Số Sharpe & Sortino + XIRR Toàn Danh Mục (%/năm)
+  // Bộ Chỉ Số Sharpe & Sortino
   const riskRatios = useMemo(() => {
     return computeRiskAdjustedRatios(
       buyOrders,
@@ -327,16 +327,6 @@ export default function Dashboard({
       fundamentalsMap
     );
   }, [buyOrders, sellOrders, portfolio, dividends, pricesData, fundamentalsMap]);
-
-  const portfolioXirr = useMemo(() => {
-    return computePortfolioXirr({
-      buyOrders,
-      sellOrders,
-      dividends,
-      portfolio,
-      marketPrices: pricesData?.prices || {},
-    });
-  }, [buyOrders, sellOrders, dividends, portfolio, pricesData]);
 
   // 2. Thống kê hiệu suất (Performance metrics)
   const wins = sellOrders.filter(s => s.profitLoss > 0);
@@ -647,7 +637,6 @@ export default function Dashboard({
             sellOrdersInPeriodCount={sellOrdersInPeriod.length}
             totalCumulativePL={totalCumulativePL}
             totalCumulativePLPct={totalCumulativePLPct}
-            portfolioXirr={portfolioXirr}
             winRate={winRate}
             winCount={winCount}
             lossCount={lossCount}
@@ -728,7 +717,6 @@ export default function Dashboard({
             sellOrdersInPeriodCount={sellOrdersInPeriod.length}
             totalCumulativePL={totalCumulativePL}
             totalCumulativePLPct={totalCumulativePLPct}
-            portfolioXirr={portfolioXirr}
             winRate={winRate}
             winCount={winCount}
             lossCount={lossCount}
