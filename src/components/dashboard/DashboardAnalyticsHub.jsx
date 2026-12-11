@@ -11,6 +11,7 @@ import PortfolioFundamentalXRayCard from './PortfolioFundamentalXRayCard.jsx';
 import RelativeStrengthRankingCard from './RelativeStrengthRankingCard.jsx';
 import PortfolioMoneyFlowRadarCard from './PortfolioMoneyFlowRadarCard.jsx';
 import PortfolioPhilosophiesCard from './PortfolioPhilosophiesCard.jsx';
+import TradeExpectancyCard from './TradeExpectancyCard.jsx';
 import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
 
 export default function DashboardAnalyticsHub({
@@ -41,10 +42,17 @@ export default function DashboardAnalyticsHub({
       tabs: [
         {
           id: 'benchmark',
-          label: 'Tương Quan vs VN-Index',
-          shortLabel: 'vs VN-Index',
+          label: 'Benchmark vs VN-Index & VN30',
+          shortLabel: 'vs VNI/VN30',
           icon: '⚔️',
-          desc: 'So sánh tỷ suất sinh lời danh mục (%) trực tiếp với chỉ số thị trường VN-Index theo thời gian',
+          desc: 'So sánh đường lợi nhuận danh mục với VN-Index & VN30 kèm Alpha, Beta, Tracking Error và tỷ lệ thắng thị trường',
+        },
+        {
+          id: 'expectancy',
+          label: 'Win Rate & Expectancy',
+          shortLabel: 'Expectancy',
+          icon: '🎲',
+          desc: 'Phân tích Win Rate, Profit Factor, Lãi/Lỗ TB và Kỳ vọng mỗi lệnh chia theo Chiến lược (Tag), Ngành và Tháng',
         },
         {
           id: 'monthly',
@@ -164,6 +172,14 @@ export default function DashboardAnalyticsHub({
             dividends={dividends}
             portfolio={portfolio}
             marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+          />
+        );
+      case 'expectancy':
+        return (
+          <TradeExpectancyCard
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
             fundamentalsMap={fundamentalsMap}
           />
         );
@@ -396,9 +412,16 @@ export default function DashboardAnalyticsHub({
             <>
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-2">
-                  <span>⚔️</span> Tương Quan vs VN-Index
+                  <span>⚔️</span> Benchmark vs VN-Index & VN30
                 </h4>
                 {renderModule('benchmark')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-2">
+                  <span>🎲</span> Win Rate, Profit Factor & Expectancy
+                </h4>
+                {renderModule('expectancy')}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

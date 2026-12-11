@@ -3,8 +3,10 @@ import {
   computeStockPerformance,
   computeSymbolCapitalMetrics,
   computePortfolioCapitalMetrics,
+  computeBenchmarkComparison,
   CAPITAL_MODES,
 } from '../src/utils/stockAnalytics.js';
+import { computeTradeExpectancyAnalytics } from '../src/utils/strategyAnalytics.js';
 import { matchSellOrder, computePortfolio } from '../server/services/matchingService.js';
 import {
   computeCorrelationMatrix,
@@ -526,6 +528,125 @@ test('16. Bán theo Giá trung bình (average) giữ nguyên chính xác giá v�
   const totalBuyCost = buys.reduce((s, b) => s + b.totalCost, 0);
   const totalSellCost = s1.totalCost + s2.totalCost + s3.totalCost;
   assert.equal(totalSellCost, totalBuyCost);
+});
+
+// === PHẦN I: BENCHMARK VN-INDEX & VN30 + WIN RATE / PROFIT FACTOR / EXPECTANCY ===
+test('17. computeBenchmarkComparison hỗ trợ VN-Index & VN30, tính Alpha, Beta, Tracking Error & tỷ lệ thắng TT', () => {
+  const baseTs = Math.floor(new Date('2026-01-02T00:00:00Z').getTime() / 1000);
+  const t = [];
+  const vni = [1200];
+  const vn30 = [1250];
+  const fpt = [100_000];
+  const vniMoves = [0.005, -0.003, 0.008, 0.004, -0.006, 0.007, 0.002, -0.004, 0.006, 0.005, 0.003, -0.002];
+  const vn30Moves = [0.006, -0.002, 0.009, 0.003, -0.005, 0.008, 0.003, -0.003, 0.007, 0.006, 0.004, -0.001];
+  const fptMoves = [0.012, -0.001, 0.015, 0.008, -0.004, 0.014, 0.005, -0.002, 0.011, 0.010, 0.008, 0.004];
+
+  t.push(baseTs);
+  for (let i = 0; i < vniMoves.length; i++) {
+    t.push(baseTs + (i + 1) * 5 * 86400); // trải rộng qua nhiều tháng
+    vni.push(+(vni[i] * (1 + vniMoves[i])).toFixed(2));
+    vn30.push(+(vn30[i] * (1 + vn30Moves[i])).toFixed(2));
+    fpt.push(Math.round(fpt[i] * (1 + fptMoves[i])));
+  }
+
+  const buys = [
+    { id: 'b1', symbol: 'FPT', quantity: 1000, price: 100_000, totalCost: 100 * M, costPerShare: 100_000, remainingQty: 1000, date: '2026-01-02' },
+  ];
+  const portfolio = [{ symbol: 'FPT', totalQty: 1000, avgCost: 100_000, totalCost: 100 * M }];
+  const marketPrices = { FPT: { price: fpt[fpt.length - 1] } };
+
+  const resVni = computeBenchmarkComparison({
+    buyOrders: buys,
+    sellOrders: [],
+    dividends: [],
+    portfolio,
+    marketPrices,
+    vnindexData: { t, c: vni },
+    vn30Data: { t, c: vn30 },
+    symbolCandlesMap: { FPT: { t, c: fpt } },
+    activeBenchmark: 'VNINDEX',
+    timeframe: 'ALL',
+  });
+
+  assert.equal(resVni.summary.hasVn30, true);
+  assert.equal(resVni.summary.hasRealSymbolPath, true);
+  assert.equal(resVni.summary.activeBenchmark, 'VNINDEX');
+  assert.ok(resVni.summary.alpha > 0);
+  assert.ok(resVni.summary.trackingError > 0);
+  assert.ok(resVni.summary.dailyWinRatePct > 50);
+  assert.ok(resVni.summary.monthlyWinRatePct > 50);
+  assert.ok(resVni.summary.vsVnindex && resVni.summary.vsVn30);
+  assert.equal(resVni.timeline[0].vn30Return, 0);
+
+  const resVn30 = computeBenchmarkComparison({
+    buyOrders: buys,
+    sellOrders: [],
+    dividends: [],
+    portfolio,
+    marketPrices,
+    vnindexData: { t, c: vni },
+    vn30Data: { t, c: vn30 },
+    symbolCandlesMap: { FPT: { t, c: fpt } },
+    activeBenchmark: 'VN30',
+    timeframe: 'ALL',
+  });
+  assert.equal(resVn30.summary.activeBenchmark, 'VN30');
+  assert.equal(resVn30.summary.benchmarkReturn, resVni.summary.vn30Return);
+  assert.equal(resVn30.summary.alpha, resVni.summary.vsVn30.excessReturn);
+});
+
+test('18. computeTradeExpectancyAnalytics tính đúng Win Rate, Profit Factor, Expectancy theo Chiến lược, Ngành và Tháng', () => {
+  const buys = [
+    { id: 'b1', symbol: 'FPT', tags: ['Breakout'] },
+    { id: 'b2', symbol: 'MBB', tags: ['Tích sản'] },
+    { id: 'b3', symbol: 'HPG', tags: ['Breakout'] },
+  ];
+  const sells = [
+    { id: 's1', symbol: 'FPT', totalCost: 100 * M, profitLoss: 20 * M, profitLossPct: 20, date: '2026-01-15', matchedLots: [{ buyOrderId: 'b1' }] },
+    { id: 's2', symbol: 'HPG', totalCost: 50 * M, profitLoss: -5 * M, profitLossPct: -10, date: '2026-01-25', matchedLots: [{ buyOrderId: 'b3' }] },
+    { id: 's3', symbol: 'MBB', totalCost: 100 * M, profitLoss: 10 * M, profitLossPct: 10, date: '2026-02-10', matchedLots: [{ buyOrderId: 'b2' }] },
+    { id: 's4', symbol: 'FPT', totalCost: 100 * M, profitLoss: 15 * M, profitLossPct: 15, date: '2026-02-20', matchedLots: [{ buyOrderId: 'b1' }] },
+  ];
+  const fundamentalsMap = {
+    FPT: { sector: 'Công nghệ' },
+    HPG: { sector: 'Nguyên vật liệu' },
+    MBB: { sector: 'Ngân hàng' },
+  };
+
+  const res = computeTradeExpectancyAnalytics({ buyOrders: buys, sellOrders: sells, fundamentalsMap });
+
+  // Overall: 3 wins (+20, +10, +15 = +45tr), 1 loss (-5tr) => WinRate 75%, PF = 45/5 = 9.0, AvgWin = 15tr, AvgLoss = 5tr, Payoff = 3.0
+  // Expectancy = 0.75 * 15tr - 0.25 * 5tr = 11.25 - 1.25 = 10tr/lệnh
+  assert.equal(res.overall.totalTrades, 4);
+  assert.equal(res.overall.winRate, 75);
+  assert.equal(res.overall.profitFactor, 9);
+  assert.equal(res.overall.payoffRatio, 3);
+  assert.equal(res.overall.expectancyVnd, 10 * M);
+  assert.equal(res.overall.maxWinStreak, 2);
+  assert.equal(res.overall.maxLossStreak, 1);
+
+  // Theo chiến lược: Breakout (3 lệnh: +20, -5, +15 => net +30tr, PF = 35/5 = 7.0, E = +10tr) & Tích sản (1 lệnh +10tr, PF = null ∞)
+  const breakout = res.byStrategy.find(s => s.key === 'Breakout');
+  const tichSan = res.byStrategy.find(s => s.key === 'Tích sản');
+  assert.equal(breakout.totalTrades, 3);
+  assert.equal(breakout.profitFactor, 7);
+  assert.equal(breakout.expectancyVnd, 10 * M);
+  assert.equal(tichSan.profitFactor, null);
+  assert.equal(tichSan.expectancyVnd, 10 * M);
+
+  // Theo ngành: 3 ngành khác nhau
+  assert.equal(res.bySector.length, 3);
+  const tech = res.bySector.find(s => s.key === 'Công nghệ');
+  assert.equal(tech.winRate, 100);
+  assert.equal(tech.netProfit, 35 * M);
+
+  // Theo tháng: 2026-01 (+15tr, 2 lệnh, WR 50%) & 2026-02 (+25tr, 2 lệnh, WR 100%)
+  assert.equal(res.byMonth.length, 2);
+  assert.equal(res.byMonth[0].key, '2026-01');
+  assert.equal(res.byMonth[0].winRate, 50);
+  assert.equal(res.byMonth[0].profitFactor, 4);
+  assert.equal(res.byMonth[1].key, '2026-02');
+  assert.equal(res.byMonth[1].winRate, 100);
 });
 
 if (!process.exitCode) {

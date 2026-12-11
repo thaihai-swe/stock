@@ -83,6 +83,12 @@ export function analyzeStrategies(buyOrders = [], sellOrders = [], marketPrices 
     const avgWin = winCount > 0 ? Math.round(totalWinAmount / winCount) : 0;
     const avgLoss = lossCount > 0 ? Math.round(totalLossAmount / lossCount) : 0;
     const winLossRatio = avgLoss > 0 ? parseFloat((avgWin / avgLoss).toFixed(2)) : (avgWin > 0 ? 99.9 : 0);
+    const profitFactor = totalLossAmount > 0
+      ? parseFloat((totalWinAmount / totalLossAmount).toFixed(2))
+      : (totalWinAmount > 0 ? null : 0);
+    const expectancyVnd = totalClosed > 0
+      ? Math.round(((winCount / totalClosed) * avgWin) - ((lossCount / totalClosed) * avgLoss))
+      : 0;
 
     const bestTrade = closedTrades.reduce((best, s) => {
       if (!best || (s.profitLoss || 0) > (best.profitLoss || 0)) return s;
@@ -127,6 +133,8 @@ export function analyzeStrategies(buyOrders = [], sellOrders = [], marketPrices 
       avgWin,
       avgLoss,
       winLossRatio,
+      profitFactor,
+      expectancyVnd,
       bestTrade,
       worstTrade,
       closedTrades,
@@ -229,5 +237,286 @@ export function analyzeStrategies(buyOrders = [], sellOrders = [], marketPrices 
     topHoldingStrategy,
     riskAlertStrategy,
     insights,
+  };
+}
+
+function resolveTradeReturnPct(trade) {
+  if (trade == null) return 0;
+  if (trade.profitLossPct != null && Number.isFinite(Number(trade.profitLossPct))) {
+    return Number(trade.profitLossPct);
+  }
+  const cost = Number(trade.totalCost || 0);
+  const pl = Number(trade.profitLoss || 0);
+  return cost > 0 ? (pl / cost) * 100 : 0;
+}
+
+/**
+ * Tính trọn bộ chỉ số chất lượng giao dịch cho 1 nhóm lệnh đã chốt:
+ * Win Rate, Avg Win/Loss (VNĐ & %), Payoff Ratio, Profit Factor, Expectancy (VNĐ & %), Chuỗi thắng/thua.
+ */
+export function computeTradeBucketStats(trades = []) {
+  const list = Array.isArray(trades) ? trades : [];
+  const totalTrades = list.length;
+
+  if (totalTrades === 0) {
+    return {
+      totalTrades: 0,
+      winCount: 0,
+      lossCount: 0,
+      evenCount: 0,
+      winRate: 0,
+      lossRate: 0,
+      grossProfit: 0,
+      grossLoss: 0,
+      netProfit: 0,
+      avgWin: 0,
+      avgLoss: 0,
+      avgWinPct: 0,
+      avgLossPct: 0,
+      payoffRatio: 0,
+      profitFactor: 0,
+      expectancyVnd: 0,
+      expectancyPct: 0,
+      maxWinStreak: 0,
+      maxLossStreak: 0,
+      bestTrade: null,
+      worstTrade: null,
+      edgeTier: 'neutral',
+      edgeLabel: 'Chưa có dữ liệu',
+    };
+  }
+
+  const winTrades = [];
+  const lossTrades = [];
+  const evenTrades = [];
+  let grossProfit = 0;
+  let grossLoss = 0;
+  let netProfit = 0;
+  let winPctSum = 0;
+  let lossPctSum = 0;
+  let bestTrade = null;
+  let worstTrade = null;
+
+  for (const t of list) {
+    const pl = Number(t.profitLoss || 0);
+    const pct = resolveTradeReturnPct(t);
+    netProfit += pl;
+
+    if (pl > 0) {
+      winTrades.push(t);
+      grossProfit += pl;
+      winPctSum += pct;
+    } else if (pl < 0) {
+      lossTrades.push(t);
+      grossLoss += Math.abs(pl);
+      lossPctSum += Math.abs(pct);
+    } else {
+      evenTrades.push(t);
+    }
+
+    if (!bestTrade || pl > Number(bestTrade.profitLoss || 0)) bestTrade = t;
+    if (!worstTrade || pl < Number(worstTrade.profitLoss || 0)) worstTrade = t;
+  }
+
+  const winCount = winTrades.length;
+  const lossCount = lossTrades.length;
+  const evenCount = evenTrades.length;
+  const winProb = winCount / totalTrades;
+  const lossProb = lossCount / totalTrades;
+
+  const winRate = parseFloat((winProb * 100).toFixed(1));
+  const lossRate = parseFloat((lossProb * 100).toFixed(1));
+
+  const avgWin = winCount > 0 ? Math.round(grossProfit / winCount) : 0;
+  const avgLoss = lossCount > 0 ? Math.round(grossLoss / lossCount) : 0;
+  const avgWinPct = winCount > 0 ? parseFloat((winPctSum / winCount).toFixed(2)) : 0;
+  const avgLossPct = lossCount > 0 ? parseFloat((lossPctSum / lossCount).toFixed(2)) : 0;
+
+  // Payoff Ratio (Reward/Risk thực tế) & Profit Factor: null biểu thị ∞ (khi không có lệnh thua nhưng có lãi)
+  const payoffRatio = avgLoss > 0
+    ? parseFloat((avgWin / avgLoss).toFixed(2))
+    : (avgWin > 0 ? null : 0);
+
+  const profitFactor = grossLoss > 0
+    ? parseFloat((grossProfit / grossLoss).toFixed(2))
+    : (grossProfit > 0 ? null : 0);
+
+  // Expectancy = Win% * AvgWin - Loss% * AvgLoss
+  const expectancyVnd = Math.round((winProb * avgWin) - (lossProb * avgLoss));
+  const expectancyPct = parseFloat(((winProb * avgWinPct) - (lossProb * avgLossPct)).toFixed(2));
+
+  // Chuỗi thắng/thua liên tiếp theo thứ tự thời gian
+  const chrono = [...list].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+  let curWin = 0;
+  let curLoss = 0;
+  let maxWinStreak = 0;
+  let maxLossStreak = 0;
+  for (const t of chrono) {
+    const pl = Number(t.profitLoss || 0);
+    if (pl > 0) {
+      curWin += 1;
+      curLoss = 0;
+      if (curWin > maxWinStreak) maxWinStreak = curWin;
+    } else if (pl < 0) {
+      curLoss += 1;
+      curWin = 0;
+      if (curLoss > maxLossStreak) maxLossStreak = curLoss;
+    } else {
+      curWin = 0;
+      curLoss = 0;
+    }
+  }
+
+  let edgeTier = 'weak';
+  let edgeLabel = 'Âm kỳ vọng';
+  if ((profitFactor === null && grossProfit > 0) || (profitFactor != null && profitFactor >= 2.0 && expectancyVnd > 0)) {
+    edgeTier = 'excellent';
+    edgeLabel = 'Lợi thế xuất sắc';
+  } else if (profitFactor != null && profitFactor >= 1.25 && expectancyVnd > 0) {
+    edgeTier = 'good';
+    edgeLabel = 'Lợi thế dương';
+  } else if (profitFactor != null && profitFactor >= 0.95) {
+    edgeTier = 'neutral';
+    edgeLabel = 'Gần hòa vốn';
+  }
+
+  return {
+    totalTrades,
+    winCount,
+    lossCount,
+    evenCount,
+    winRate,
+    lossRate,
+    grossProfit: Math.round(grossProfit),
+    grossLoss: Math.round(grossLoss),
+    netProfit: Math.round(netProfit),
+    avgWin,
+    avgLoss,
+    avgWinPct,
+    avgLossPct,
+    payoffRatio,
+    profitFactor,
+    expectancyVnd,
+    expectancyPct,
+    maxWinStreak,
+    maxLossStreak,
+    bestTrade,
+    worstTrade,
+    edgeTier,
+    edgeLabel,
+  };
+}
+
+/**
+ * Động cơ Phân Tích Win Rate, Profit Factor & Expectancy
+ * Chia theo 3 chiều: Chiến lược (Tag), Nhóm ngành (Sector) và Tháng (YYYY-MM).
+ */
+export function computeTradeExpectancyAnalytics({
+  buyOrders = [],
+  sellOrders = [],
+  fundamentalsMap = {},
+} = {}) {
+  const buyMap = new Map();
+  (buyOrders || []).forEach(b => buyMap.set(b.id, b));
+
+  const rawTags = Array.isArray(DISCIPLINE_TAGS)
+    ? DISCIPLINE_TAGS
+    : (DISCIPLINE_TAGS && typeof DISCIPLINE_TAGS === 'object'
+        ? Object.values(DISCIPLINE_TAGS)
+        : []);
+  const disciplineTagNames = new Set(rawTags.map(t => t?.label || t?.id));
+
+  function resolveStrategyTag(sellOrder) {
+    if (sellOrder.tags && sellOrder.tags.length > 0) {
+      const strat = sellOrder.tags.find(t => !disciplineTagNames.has(t));
+      if (strat) return strat;
+    }
+    if (sellOrder.matchedLots && sellOrder.matchedLots.length > 0) {
+      for (const m of sellOrder.matchedLots) {
+        const parent = buyMap.get(m.buyOrderId);
+        if (parent?.tags && parent.tags.length > 0) {
+          const strat = parent.tags.find(t => !disciplineTagNames.has(t));
+          if (strat) return strat;
+        }
+      }
+    }
+    if (sellOrder.tags && sellOrder.tags.length > 0 && sellOrder.tags[0]) {
+      return sellOrder.tags[0];
+    }
+    return 'Chưa gắn thẻ';
+  }
+
+  function resolveSector(sellOrder) {
+    const sym = sellOrder.symbol?.toUpperCase();
+    const f = sym ? fundamentalsMap?.[sym] : null;
+    const raw = f?.sector || f?.industry || f?.profile?.sector || f?.overview?.sector;
+    return raw && String(raw).trim() ? String(raw).trim() : 'Khác / Chưa phân ngành';
+  }
+
+  function resolveMonth(sellOrder) {
+    const d = sellOrder.date ? String(sellOrder.date).slice(0, 7) : '';
+    return /^\d{4}-\d{2}$/.test(d) ? d : 'Không rõ';
+  }
+
+  function formatMonthLabel(key) {
+    if (!/^\d{4}-\d{2}$/.test(key)) return key;
+    const [y, m] = key.split('-');
+    return `T${m}/${y}`;
+  }
+
+  const trades = Array.isArray(sellOrders) ? sellOrders : [];
+  const overall = computeTradeBucketStats(trades);
+
+  const strategyBuckets = new Map();
+  const sectorBuckets = new Map();
+  const monthBuckets = new Map();
+
+  for (const s of trades) {
+    const tag = resolveStrategyTag(s);
+    const sector = resolveSector(s);
+    const month = resolveMonth(s);
+
+    if (!strategyBuckets.has(tag)) strategyBuckets.set(tag, []);
+    strategyBuckets.get(tag).push(s);
+
+    if (!sectorBuckets.has(sector)) sectorBuckets.set(sector, []);
+    sectorBuckets.get(sector).push(s);
+
+    if (!monthBuckets.has(month)) monthBuckets.set(month, []);
+    monthBuckets.get(month).push(s);
+  }
+
+  const byStrategy = Array.from(strategyBuckets.entries())
+    .map(([key, bucket]) => ({
+      key,
+      label: key,
+      symbols: Array.from(new Set(bucket.map(t => t.symbol).filter(Boolean))),
+      ...computeTradeBucketStats(bucket),
+    }))
+    .sort((a, b) => b.netProfit - a.netProfit);
+
+  const bySector = Array.from(sectorBuckets.entries())
+    .map(([key, bucket]) => ({
+      key,
+      label: key,
+      symbols: Array.from(new Set(bucket.map(t => t.symbol).filter(Boolean))),
+      ...computeTradeBucketStats(bucket),
+    }))
+    .sort((a, b) => b.netProfit - a.netProfit);
+
+  const byMonth = Array.from(monthBuckets.entries())
+    .map(([key, bucket]) => ({
+      key,
+      label: formatMonthLabel(key),
+      symbols: Array.from(new Set(bucket.map(t => t.symbol).filter(Boolean))),
+      ...computeTradeBucketStats(bucket),
+    }))
+    .sort((a, b) => a.key.localeCompare(b.key));
+
+  return {
+    overall,
+    byStrategy,
+    bySector,
+    byMonth,
   };
 }

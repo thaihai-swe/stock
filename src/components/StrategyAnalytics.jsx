@@ -14,6 +14,7 @@ import {
 import { analyzeStrategies } from '../utils/strategyAnalytics.js';
 import { fmtMoney, fmtDate, plColor, plBg, DISCIPLINE_TAGS } from '../utils/format.js';
 import { fetchPrices } from '../utils/api.js';
+import TradeExpectancyCard from './dashboard/TradeExpectancyCard.jsx';
 
 const PIE_COLORS = [
   '#4f46e5', // indigo
@@ -275,6 +276,19 @@ export default function StrategyAnalytics({ data, initialMarketPrices = {} }) {
             Qua {strategyList.length} phong cách đầu tư
           </div>
         </div>
+      </div>
+
+      {/* Phân tích Win Rate, Profit Factor & Expectancy theo Chiến lược / Ngành / Tháng */}
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-gray-100 dark:border-slate-800 shadow-sm">
+        <div className="mb-4 pb-3 border-b border-gray-100 dark:border-slate-800">
+          <h3 className="font-extrabold text-gray-800 dark:text-slate-100 text-base flex items-center gap-2">
+            <span>🎲</span> Phân Tích Win Rate, Profit Factor & Expectancy
+          </h3>
+          <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">
+            Đo lường tỷ lệ thắng, lãi/lỗ trung bình và kỳ vọng mỗi lệnh chia theo Chiến lược (Tag), Ngành và Tháng
+          </p>
+        </div>
+        <TradeExpectancyCard buyOrders={buyOrders} sellOrders={sellOrders} />
       </div>
 
       {/* Actionable Insights / Nhận xét kỷ luật */}
