@@ -14,6 +14,8 @@ const RelativeStrengthRankingCard = lazy(() => import('./RelativeStrengthRanking
 const PortfolioMoneyFlowRadarCard = lazy(() => import('./PortfolioMoneyFlowRadarCard.jsx'));
 const PortfolioPhilosophiesCard = lazy(() => import('./PortfolioPhilosophiesCard.jsx'));
 const TradeExpectancyCard = lazy(() => import('./TradeExpectancyCard.jsx'));
+const MacroPortfolioAlignmentCard = lazy(() => import('./MacroPortfolioAlignmentCard.jsx'));
+const EarningsSeasonRadarCard = lazy(() => import('./EarningsSeasonRadarCard.jsx'));
 
 function ModuleLoadingFallback() {
   return (
@@ -115,6 +117,13 @@ export default function DashboardAnalyticsHub({
           desc: 'Mô phỏng sốc VN-Index theo Beta và giả lập đổi mã / cơ cấu danh mục trước khi ra lệnh',
         },
         {
+          id: 'macro_alignment',
+          label: 'Thuận Pha Chu Kỳ Vĩ Mô',
+          shortLabel: 'Pha Vĩ Mô',
+          icon: '🌐',
+          desc: 'Đối chiếu tỷ trọng danh mục với pha chu kỳ kinh tế hiện tại (5 pha Regime & 10 ngành GICS) để nhận diện mã thuận pha vs ngược pha',
+        },
+        {
           id: 'real_return',
           label: 'Sức Mua Thực vs Lạm Phát',
           shortLabel: 'Sức Mua Thực',
@@ -129,6 +138,13 @@ export default function DashboardAnalyticsHub({
       icon: '⚖️',
       desc: 'X-Ray chỉ số cơ bản danh mục vs VN-Index, cấu trúc tỷ trọng và kế hoạch tái cân bằng lô 100 cp',
       tabs: [
+        {
+          id: 'earnings_radar',
+          label: 'Radar Mùa Báo Cáo Tài Chính',
+          shortLabel: 'Mùa BCTC',
+          icon: '📑',
+          desc: 'Quét và xếp hạng KQKD quý mới nhất (Doanh thu & LNST CĐ mẹ YoY/QoQ, biên LN, CFO/LNST) của danh mục & Watchlist',
+        },
         {
           id: 'xray',
           label: 'X-Ray Cơ Bản Danh Mục',
@@ -248,6 +264,24 @@ export default function DashboardAnalyticsHub({
             marketPrices={marketPrices}
             fundamentalsMap={fundamentalsMap}
             cashBalance={cashBalance}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
+      case 'macro_alignment':
+        return (
+          <MacroPortfolioAlignmentCard
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
+      case 'earnings_radar':
+        return (
+          <EarningsSeasonRadarCard
+            portfolio={portfolio}
+            watchlist={watchlist}
+            fundamentalsMap={fundamentalsMap}
             onSelectSymbolModal={onSelectSymbolModal}
           />
         );
@@ -485,6 +519,13 @@ export default function DashboardAnalyticsHub({
 
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>🌐</span> Đối Chiếu Danh Mục Với Chu Kỳ Vĩ Mô
+                </h4>
+                {renderModule('macro_alignment')}
+              </div>
+
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
                   <span>🛡️</span> Sức Mua Thực Tế vs Lạm Phát
                 </h4>
                 {renderModule('real_return')}
@@ -494,6 +535,13 @@ export default function DashboardAnalyticsHub({
 
           {activeGroup === 'allocation' && (
             <div className="space-y-4">
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>📑</span> Radar Mùa Báo Cáo Tài Chính (Earnings Season)
+                </h4>
+                {renderModule('earnings_radar')}
+              </div>
+
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
                   <span>🔬</span> X-Ray Cơ Bản Toàn Danh Mục vs VN-Index

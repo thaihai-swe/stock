@@ -7,6 +7,10 @@ import {
   CAPITAL_MODES,
 } from '../src/utils/stockAnalytics.js';
 import { computeTradeExpectancyAnalytics } from '../src/utils/strategyAnalytics.js';
+import {
+  computeMacroPortfolioAlignment,
+  computeEarningsSeasonRadar,
+} from '../src/utils/portfolioMacroEarnings.js';
 import { matchSellOrder, computePortfolio } from '../server/services/matchingService.js';
 import {
   computeCorrelationMatrix,
@@ -647,6 +651,67 @@ test('18. computeTradeExpectancyAnalytics tính đúng Win Rate, Profit Factor, 
   assert.equal(res.byMonth[0].profitFactor, 4);
   assert.equal(res.byMonth[1].key, '2026-02');
   assert.equal(res.byMonth[1].winRate, 100);
+});
+
+// === PHẦN J: ĐỐI CHIẾU CHU KỲ VĨ MÔ & RADAR MÙA BÁO CÁO TÀI CHÍNH ===
+test('19. computeMacroPortfolioAlignment phân loại chuẩn tỷ trọng Thuận pha / Trung lập / Ngược pha theo 10 ngành GICS', () => {
+  const portfolio = [
+    { symbol: 'HPG', totalQty: 2000, avgCost: 25_000 }, // 50tr (50%) -> Materials (Overweight +3) => Thuận pha
+    { symbol: 'VNM', totalQty: 500, avgCost: 60_000 },  // 30tr (30%) -> Consumer Staples (Neutral 0) => Trung lập
+    { symbol: 'POW', totalQty: 1000, avgCost: 20_000 }, // 20tr (20%) -> Utilities (Underweight -1.5) => Ngược pha
+  ];
+  const marketPrices = { HPG: { price: 25_000 }, VNM: { price: 60_000 }, POW: { price: 20_000 } };
+  const macroData = {
+    regime: { phase: 'Expansion', titleVi: 'Mở Rộng Tăng Trưởng' },
+    sectorRotation: [
+      { gicsGroup: 'Materials', name: 'Nguyên Vật Liệu', netScore: 3, actionTag: 'Overweight', action: 'TẬP TRUNG MUA', rank: 1 },
+      { gicsGroup: 'Energy', name: 'Năng Lượng', netScore: 2.5, actionTag: 'Overweight', action: 'TẬP TRUNG MUA', rank: 2 },
+      { gicsGroup: 'Consumer Staples', name: 'Tiêu Dùng Thiết Yếu', netScore: 0, actionTag: 'Neutral', action: 'TRUNG LẬP', rank: 8 },
+      { gicsGroup: 'Utilities', name: 'Tiện Ích', netScore: -1.5, actionTag: 'Underweight', action: 'THẬN TRỌNG', rank: 10 },
+    ],
+  };
+
+  const res = computeMacroPortfolioAlignment({ portfolio, marketPrices, fundamentalsMap: {}, macroData });
+  assert.equal(res.hasData, true);
+  assert.equal(res.tailwindWeightPct, 50);
+  assert.equal(res.neutralWeightPct, 30);
+  assert.equal(res.headwindWeightPct, 20);
+  assert.ok(res.alignmentScore > 60);
+  assert.equal(res.missingTailwindSectors[0].gicsGroup, 'Energy');
+});
+
+test('20. computeEarningsSeasonRadar tính đúng YoY/QoQ Doanh thu, LNST CĐ mẹ, Biên LN & xếp hạng Bứt phá vs Suy giảm', () => {
+  const portfolio = [
+    { symbol: 'FPT', totalQty: 100, avgCost: 100_000 },
+    { symbol: 'BAD', totalQty: 100, avgCost: 20_000 },
+  ];
+  const financialsMap = {
+    FPT: {
+      quarterly: [
+        { period: '2025-Q2', revenue: 15000, grossProfit: 5500, netIncomeParent: 2000, netMargin: 13.3, cfo: 2400 },
+        { period: '2026-Q1', revenue: 17000, grossProfit: 6500, netIncomeParent: 2400, netMargin: 14.1, cfo: 2500 },
+        { period: '2026-Q2', revenue: 19500, grossProfit: 7800, netIncomeParent: 2800, netMargin: 14.4, cfo: 3080 },
+      ],
+    },
+    BAD: {
+      quarterly: [
+        { period: '2025-Q2', revenue: 1000, grossProfit: 200, netIncomeParent: 100, netMargin: 10.0, cfo: 90 },
+        { period: '2026-Q1', revenue: 900, grossProfit: 150, netIncomeParent: 80, netMargin: 8.9, cfo: 50 },
+        { period: '2026-Q2', revenue: 800, grossProfit: 100, netIncomeParent: 60, netMargin: 7.5, cfo: -20 },
+      ],
+    },
+  };
+
+  const radar = computeEarningsSeasonRadar({ portfolio, financialsMap });
+  assert.equal(radar.summary.coveredCount, 2);
+  assert.equal(radar.summary.latestPeriod, '2026-Q2');
+  assert.equal(radar.items[0].symbol, 'FPT');
+  assert.equal(radar.items[0].revenueYoY, 30);
+  assert.equal(radar.items[0].profitYoY, 40);
+  assert.equal(radar.items[0].tier, 'breakout');
+  assert.equal(radar.items[1].symbol, 'BAD');
+  assert.equal(radar.items[1].profitYoY, -40);
+  assert.equal(radar.items[1].tier, 'declining');
 });
 
 if (!process.exitCode) {

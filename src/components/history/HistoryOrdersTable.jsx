@@ -1,7 +1,23 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { fmtDate, fmtMoney, getDisciplineTagInfo, getStockColor, plBg, plColor, getMatchMethodInfo } from '../../utils/format.js';
 import DisciplineBadge from '../common/DisciplineBadge.jsx';
 import EmptyState from '../common/EmptyState.jsx';
+
+const PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
+
+function buildPageNumbers(currentPage, totalPages) {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, currentPage - 1);
+  const end = Math.min(totalPages - 1, currentPage + 1);
+  if (start > 2) pages.push('...');
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < totalPages - 1) pages.push('...');
+  pages.push(totalPages);
+  return pages;
+}
 
 export default function HistoryOrdersTable({
   sortedOrders = [],
@@ -20,6 +36,27 @@ export default function HistoryOrdersTable({
   handleResetFilters,
   hasFilterActive = false,
 }) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+
+  const totalItems = sortedOrders.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+
+  // Tự động quay về trang 1 khi thay đổi bộ lọc, sắp xếp hoặc số dòng/trang
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [totalItems, sortField, sortDirection, pageSize]);
+
+  const paginatedOrders = useMemo(() => {
+    const startIdx = (safePage - 1) * pageSize;
+    return sortedOrders.slice(startIdx, startIdx + pageSize);
+  }, [sortedOrders, safePage, pageSize]);
+
+  const pageNumbers = useMemo(() => buildPageNumbers(safePage, totalPages), [safePage, totalPages]);
+  const startItemIdx = totalItems > 0 ? ((safePage - 1) * pageSize) + 1 : 0;
+  const endItemIdx = Math.min(totalItems, safePage * pageSize);
+
   if (sortedOrders.length === 0) {
     return (
       <EmptyState
@@ -43,7 +80,7 @@ export default function HistoryOrdersTable({
     <div className="card-base rounded-3xl overflow-hidden">
       {/* 1. CHẾ ĐỘ XEM THẺ (MOBILE CARD VIEW) */}
       <div className={`p-4 space-y-3 ${mobileViewMode === 'card' ? 'block sm:hidden' : 'hidden'}`}>
-        {sortedOrders.map((tx) => {
+        {paginatedOrders.map((tx) => {
           const isBuy = tx.type === 'BUY';
           const grossRevenue = tx.grossRevenue || (tx.quantity * tx.price);
           const feeAmount = tx.fee !== undefined ? tx.fee : Math.round(grossRevenue * ((tx.feePct ?? 0.1) / 100));
@@ -348,7 +385,7 @@ export default function HistoryOrdersTable({
           </thead>
 
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-            {sortedOrders.map((tx) => {
+            {paginatedOrders.map((tx) => {
               const isBuy = tx.type === 'BUY';
               const grossRevenue = tx.grossRevenue || (tx.quantity * tx.price);
               const feeAmount = tx.fee !== undefined ? tx.fee : Math.round(grossRevenue * ((tx.feePct ?? 0.1) / 100));
@@ -567,26 +604,94 @@ export default function HistoryOrdersTable({
         </table>
       </div>
 
-      {/* 3. FOOTER TỔNG KẾT BẢNG */}
-      <div className="px-5 sm:px-6 py-3.5 bg-gray-50/90 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2 flex-wrap text-gray-500 dark:text-slate-400">
-          <span>
-            Đang hiển thị <b>{sortedOrders.length}</b> / {allTxCount} giao dịch
-          </span>
-          <span>•</span>
-          <span>Vốn mua: <b className="text-gray-800 dark:text-slate-200">{fmtMoney(totalDisplayedBuyCost)}đ</b></span>
-          <span>•</span>
-          <span>Thu về: <b className="text-emerald-600 dark:text-emerald-400">{fmtMoney(totalDisplayedSellRevenue)}đ</b></span>
+      {/* 3. THANH PHÂN TRANG & TỔNG KẾT BẢNG */}
+      <div className="px-5 sm:px-6 py-3.5 bg-gray-50/90 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 space-y-3 text-xs">
+        {/* Thanh điều khiển phân trang */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-gray-200/70 dark:border-slate-800">
+          <div className="flex items-center gap-2 flex-wrap text-gray-500 dark:text-slate-400">
+            <span>
+              Hiển thị <b className="text-gray-800 dark:text-slate-100">{startItemIdx}–{endItemIdx}</b> trong{' '}
+              <b className="text-gray-800 dark:text-slate-100">{totalItems}</b> giao dịch
+              {totalItems !== allTxCount ? ` (lọc từ ${allTxCount})` : ''}
+            </span>
+            <span className="text-gray-300 dark:text-slate-700">|</span>
+            <label className="inline-flex items-center gap-1.5">
+              <span>Mỗi trang:</span>
+              <select
+                value={pageSize}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-gray-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+              >
+                {PAGE_SIZE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt} lệnh
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {totalPages > 1 && (
+            <div className="flex items-center gap-1 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={safePage <= 1}
+                className="px-2.5 py-1 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 font-bold hover:bg-gray-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                ← Trước
+              </button>
+
+              {pageNumbers.map((p, idx) =>
+                p === '...' ? (
+                  <span key={`dots-${idx}`} className="px-1.5 text-gray-400 dark:text-slate-500 select-none">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setCurrentPage(p)}
+                    className={`min-w-[28px] h-7 px-2 rounded-lg font-bold transition-colors cursor-pointer ${
+                      safePage === p
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={safePage >= totalPages}
+                className="px-2.5 py-1 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 font-bold hover:bg-gray-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                Sau →
+              </button>
+            </div>
+          )}
         </div>
 
-        {displayedSells.length > 0 && (
-          <div className="flex items-center gap-2">
-            <span className="text-gray-500 dark:text-slate-400">Tổng Lãi/Lỗ đã chốt:</span>
-            <span className={`font-black text-sm ${plColor(totalDisplayedRealizedPL)}`}>
-              {totalDisplayedRealizedPL >= 0 ? '+' : ''}{fmtMoney(totalDisplayedRealizedPL)}đ
-            </span>
+        {/* Tổng kết giá trị toàn bộ giao dịch đang lọc */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap text-gray-500 dark:text-slate-400">
+            <span>Tổng vốn mua: <b className="text-gray-800 dark:text-slate-200">{fmtMoney(totalDisplayedBuyCost)}đ</b></span>
+            <span>•</span>
+            <span>Tổng thu về: <b className="text-emerald-600 dark:text-emerald-400">{fmtMoney(totalDisplayedSellRevenue)}đ</b></span>
           </div>
-        )}
+
+          {displayedSells.length > 0 && (
+            <div className="flex items-center gap-2">
+              <span className="text-gray-500 dark:text-slate-400">Tổng Lãi/Lỗ đã chốt:</span>
+              <span className={`font-black text-sm ${plColor(totalDisplayedRealizedPL)}`}>
+                {totalDisplayedRealizedPL >= 0 ? '+' : ''}{fmtMoney(totalDisplayedRealizedPL)}đ
+              </span>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
