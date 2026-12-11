@@ -1,18 +1,28 @@
-import { useMemo, useState } from 'react';
-import MonthlyPLChart from '../charts/MonthlyPLChart.jsx';
-import PortfolioChart from '../charts/PortfolioChart.jsx';
-import StockContributionChart from '../charts/StockContributionChart.jsx';
-import WaterfallReturnChart from '../charts/WaterfallReturnChart.jsx';
-import BenchmarkComparisonChart from '../charts/BenchmarkComparisonChart.jsx';
-import RealPurchasingPowerCard from './RealPurchasingPowerCard.jsx';
-import PortfolioCorrelationRebalancer from './PortfolioCorrelationRebalancer.jsx';
-import PortfolioWhatIfSimulator from './PortfolioWhatIfSimulator.jsx';
-import PortfolioFundamentalXRayCard from './PortfolioFundamentalXRayCard.jsx';
-import RelativeStrengthRankingCard from './RelativeStrengthRankingCard.jsx';
-import PortfolioMoneyFlowRadarCard from './PortfolioMoneyFlowRadarCard.jsx';
-import PortfolioPhilosophiesCard from './PortfolioPhilosophiesCard.jsx';
-import TradeExpectancyCard from './TradeExpectancyCard.jsx';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
+
+const MonthlyPLChart = lazy(() => import('../charts/MonthlyPLChart.jsx'));
+const PortfolioChart = lazy(() => import('../charts/PortfolioChart.jsx'));
+const StockContributionChart = lazy(() => import('../charts/StockContributionChart.jsx'));
+const WaterfallReturnChart = lazy(() => import('../charts/WaterfallReturnChart.jsx'));
+const BenchmarkComparisonChart = lazy(() => import('../charts/BenchmarkComparisonChart.jsx'));
+const RealPurchasingPowerCard = lazy(() => import('./RealPurchasingPowerCard.jsx'));
+const PortfolioCorrelationRebalancer = lazy(() => import('./PortfolioCorrelationRebalancer.jsx'));
+const PortfolioWhatIfSimulator = lazy(() => import('./PortfolioWhatIfSimulator.jsx'));
+const PortfolioFundamentalXRayCard = lazy(() => import('./PortfolioFundamentalXRayCard.jsx'));
+const RelativeStrengthRankingCard = lazy(() => import('./RelativeStrengthRankingCard.jsx'));
+const PortfolioMoneyFlowRadarCard = lazy(() => import('./PortfolioMoneyFlowRadarCard.jsx'));
+const PortfolioPhilosophiesCard = lazy(() => import('./PortfolioPhilosophiesCard.jsx'));
+const TradeExpectancyCard = lazy(() => import('./TradeExpectancyCard.jsx'));
+
+function ModuleLoadingFallback() {
+  return (
+    <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-gray-400 dark:text-slate-500 animate-pulse">
+      <div className="w-8 h-8 rounded-full border-2 border-indigo-200 dark:border-slate-700 border-t-indigo-600 animate-spin" />
+      <span>Đang tải mô-đun phân tích...</span>
+    </div>
+  );
+}
 
 export default function DashboardAnalyticsHub({
   portfolio = [],
@@ -401,6 +411,7 @@ export default function DashboardAnalyticsHub({
       </div>
 
       {/* 3. NỘI DUNG BIỂU ĐỒ */}
+      <Suspense fallback={<ModuleLoadingFallback />}>
       {viewMode === 'tabs' ? (
         <div className="pt-2 min-h-[380px]">
           {renderModule(currentTabObj.id)}
@@ -514,6 +525,7 @@ export default function DashboardAnalyticsHub({
           )}
         </div>
       )}
+      </Suspense>
     </div>
   );
 }

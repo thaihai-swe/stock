@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import BuyForm from './BuyForm.jsx';
 import DividendManager from './DividendManager.jsx';
 import SellForm from './SellForm.jsx';
 import TradeSidebarContext from './trade/TradeSidebarContext.jsx';
+import LoadingState from './common/LoadingState.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { fetchPrices } from '../utils/api.js';
+
+const DcaPlannerView = lazy(() => import('./DcaPlannerView.jsx'));
 
 export default function TradeOrderView({
   initialType = 'buy',
@@ -14,7 +17,8 @@ export default function TradeOrderView({
   watchlist = [],
   buyInitial = { symbol: '', quantity: '', price: '' },
   sellInitial = { symbol: '', quantity: '', price: '' },
-  sellInitialSymbol = '',
+  dcaInitialStock = null,
+  onNavigateBuy,
   onSuccess,
   onBuySuccess,
   onSellSuccess,
@@ -28,7 +32,7 @@ export default function TradeOrderView({
   const [currentBuyQuantity, setCurrentBuyQuantity] = useState(buyInitial?.quantity || '');
   const [currentBuyPrice, setCurrentBuyPrice] = useState(buyInitial?.price || '');
 
-  const [currentSellSymbol, setCurrentSellSymbol] = useState(sellInitial?.symbol || sellInitialSymbol || '');
+  const [currentSellSymbol, setCurrentSellSymbol] = useState(sellInitial?.symbol || '');
   const [currentSellQuantity, setCurrentSellQuantity] = useState(sellInitial?.quantity || null);
   const [currentSellPrice, setCurrentSellPrice] = useState(sellInitial?.price || '');
 
@@ -71,11 +75,9 @@ export default function TradeOrderView({
 
   useEffect(() => {
     if (sellInitial?.symbol) setCurrentSellSymbol(sellInitial.symbol);
-    else if (sellInitialSymbol) setCurrentSellSymbol(sellInitialSymbol);
-
     if (sellInitial?.quantity) setCurrentSellQuantity(sellInitial.quantity);
     if (sellInitial?.price) setCurrentSellPrice(sellInitial.price);
-  }, [sellInitial, sellInitialSymbol]);
+  }, [sellInitial]);
 
   const handleSwitch = (type) => {
     setActiveType(type);
@@ -207,8 +209,32 @@ export default function TradeOrderView({
             {dividends.length} đợt
           </span>
         </button>
+
+        {/* Nút Kế Hoạch DCA */}
+        <button
+          type="button"
+          onClick={() => handleSwitch('dca')}
+          className={`flex-1 py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${activeType === 'dca'
+              ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 ring-2 ring-indigo-500/20'
+              : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100 hover:bg-gray-50 dark:hover:bg-slate-800/60'
+            }`}
+        >
+          <span className="text-base sm:text-lg">🪜</span>
+          <span className="hidden sm:inline">Kế Hoạch DCA</span>
+          <span className="sm:hidden">DCA</span>
+        </button>
       </div>
 
+      {activeType === 'dca' ? (
+        <Suspense fallback={<LoadingState message="Đang tải công cụ lập kế hoạch DCA..." />}>
+          <DcaPlannerView
+            portfolio={portfolio}
+            initialStock={dcaInitialStock}
+            onNavigateBuy={onNavigateBuy}
+          />
+        </Suspense>
+      ) : (
+        <>
       {/* 2. THANH TOGGLE DANH MỤC TRÊN MOBILE (<1024px) */}
       <div className="block lg:hidden">
         <button
@@ -291,6 +317,8 @@ export default function TradeOrderView({
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

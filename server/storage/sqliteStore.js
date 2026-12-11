@@ -1,6 +1,20 @@
 import { db, initDatabase } from './db.js';
 import { computePortfolio } from '../services/matchingService.js';
+import { verifyOrdersIntegrity } from './repos/integrityVerifier.js';
+import { adjustCashBalance } from './repos/watchlistAndSettingsRepo.js';
 import { v4 as uuidv4 } from 'uuid';
+
+export { getPortfolioAiInsight, savePortfolioAiInsight } from './repos/aiInsightsRepo.js';
+export { verifyOrdersIntegrity } from './repos/integrityVerifier.js';
+export { addCashDividend, addStockDividend, deleteDividend } from './repos/dividendRepo.js';
+export {
+  addWatchlistItem,
+  deleteWatchlistItem,
+  updateSettings,
+  adjustCashBalance,
+  updateCashBalance,
+  getCashBalance,
+} from './repos/watchlistAndSettingsRepo.js';
 
 function safeJsonParse(str, fallback) {
   if (!str) return fallback;
@@ -506,230 +520,7 @@ export async function updateSellOrder(id, updates = {}, userId = 'demo') {
   };
 }
 
-// 4. Thao tác Cổ Tức (Dividends)
-export async function addCashDividend(record, userId = 'demo') {
-  await initDatabase();
-  await db.execute({
-    sql: `INSERT INTO dividends
-          (id, type, symbol, date, quantity, amount_per_share, tax_pct, gross_amount, tax_amount, net_amount, note, created_at, user_id)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-    args: [
-      record.id,
-      record.type,
-      record.symbol,
-      record.date,
-      record.quantity,
-      record.amountPerShare || 0,
-      record.taxPct || 5,
-      record.grossAmount || 0,
-      record.taxAmount || 0,
-      record.netAmount || 0,
-      record.note || '',
-      record.createdAt,
-      userId,
-    ],
-  });
-
-  // Tự động cộng tiền mặt đúng bằng số tiền cổ tức thực nhận
-  if (record.netAmount > 0) {
-    await adjustCashBalance(record.netAmount, userId);
-  }
-
-  return record;
-}
-
-export async function addStockDividend(record, bonusBuyOrder, userId = 'demo') {
-  await initDatabase();
-  const statements = [
-    {
-      sql: `INSERT INTO dividends
-            (id, type, symbol, date, quantity, amount_per_share, tax_pct, gross_amount, tax_amount, net_amount, note, created_at, user_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-      args: [
-        record.id,
-        record.type,
-        record.symbol,
-        record.date,
-        record.quantity,
-        0,
-        0,
-        0,
-        0,
-        0,
-        record.note || '',
-        record.createdAt,
-        userId,
-      ],
-    },
-    {
-      sql: `INSERT INTO buy_orders 
-            (id, symbol, quantity, price, fee_pct, fee, total_cost, cost_per_share, remaining_qty, date, note, tags, user_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-      args: [
-        bonusBuyOrder.id,
-        bonusBuyOrder.symbol,
-        bonusBuyOrder.quantity,
-        0,
-        0,
-        0,
-        0,
-        0,
-        bonusBuyOrder.quantity,
-        bonusBuyOrder.date,
-        bonusBuyOrder.note || '',
-        JSON.stringify(bonusBuyOrder.tags || []),
-        userId,
-      ],
-    },
-  ];
-
-  await db.batch(statements, 'write');
-  return record;
-}
-
-export async function deleteDividend(id, userId = 'demo') {
-  await initDatabase();
-  const divRes = await db.execute({
-    sql: 'SELECT * FROM dividends WHERE id = ? AND user_id = ?;',
-    args: [id, userId],
-  });
-  if (divRes.rows.length === 0) {
-    throw new Error('Không tìm thấy bản ghi cổ tức.');
-  }
-
-  const d = divRes.rows[0];
-  const statements = [
-    {
-      sql: 'DELETE FROM dividends WHERE id = ? AND user_id = ?;',
-      args: [id, userId],
-    },
-  ];
-
-  // Nếu là cổ tức cổ phiếu, xóa lô mua 0đ tương ứng nếu chưa dùng
-  if (d.type === 'STOCK') {
-    const buyRes = await db.execute({
-      sql: "SELECT * FROM buy_orders WHERE symbol = ? AND price = 0 AND note LIKE ? AND user_id = ?;",
-      args: [d.symbol, `%${d.date}%`, userId],
-    });
-    if (buyRes.rows.length > 0) {
-      const buyId = buyRes.rows[0].id;
-      // Kiểm tra có bị bán chưa
-      const sellRes = await db.execute({
-        sql: 'SELECT matched_lots FROM sell_orders WHERE user_id = ?;',
-        args: [userId],
-      });
-      const isUsed = sellRes.rows.some(r =>
-        safeJsonParse(r.matched_lots, []).some(m => m.buyOrderId === buyId)
-      );
-      if (!isUsed) {
-        statements.push({
-          sql: 'DELETE FROM buy_orders WHERE id = ? AND user_id = ?;',
-          args: [buyId, userId],
-        });
-      }
-    }
-  }
-
-  await db.batch(statements, 'write');
-
-  // Nếu là cổ tức tiền mặt, thu hồi lại số tiền mặt tương ứng
-  if (d.type === 'CASH' && Number(d.net_amount || 0) > 0) {
-    await adjustCashBalance(-Number(d.net_amount), userId);
-  }
-
-  return true;
-}
-
-// 5. Thao tác Watchlist
-export async function addWatchlistItem(item, userId = 'demo') {
-  await initDatabase();
-  await db.execute({
-    sql: `INSERT INTO watchlist
-          (id, symbol, target_buy_price, target_sell_price, target_price, note, created_at, user_id)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
-    args: [
-      item.id,
-      item.symbol,
-      item.targetBuyPrice || null,
-      item.targetSellPrice || null,
-      item.targetPrice || null,
-      item.note || '',
-      item.createdAt,
-      userId,
-    ],
-  });
-  return item;
-}
-
-export async function deleteWatchlistItem(id, userId = 'demo') {
-  await initDatabase();
-  await db.execute({
-    sql: 'DELETE FROM watchlist WHERE id = ? AND user_id = ?;',
-    args: [id, userId],
-  });
-  return true;
-}
-
-// 6. Cài đặt & Mục tiêu (Settings & Goal)
-export async function updateSettings(settings, userId = 'demo') {
-  await initDatabase();
-  await db.execute({
-    sql: `INSERT OR REPLACE INTO app_settings (key, value, user_id) VALUES ('settings', ?, ?);`,
-    args: [JSON.stringify(settings), userId],
-  });
-  return settings;
-}
-
-export async function adjustCashBalance(delta, userId = 'demo') {
-  await initDatabase();
-  const res = await db.execute({
-    sql: "SELECT value FROM app_settings WHERE key = 'settings' AND user_id = ?;",
-    args: [userId],
-  });
-  let currentSettings = {};
-  if (res.rows && res.rows.length > 0) {
-    currentSettings = safeJsonParse(res.rows[0].value, {});
-  }
-  const currentCash = Number(currentSettings.cashBalance) || 0;
-  const newCash = Math.round(currentCash + delta);
-  currentSettings.cashBalance = newCash;
-  await db.execute({
-    sql: "INSERT OR REPLACE INTO app_settings (key, value, user_id) VALUES ('settings', ?, ?);",
-    args: [JSON.stringify(currentSettings), userId],
-  });
-  return newCash;
-}
-
-export async function updateCashBalance(cashBalance, userId = 'demo') {
-  await initDatabase();
-  const res = await db.execute({
-    sql: "SELECT value FROM app_settings WHERE key = 'settings' AND user_id = ?;",
-    args: [userId],
-  });
-  let currentSettings = {};
-  if (res.rows && res.rows.length > 0) {
-    currentSettings = safeJsonParse(res.rows[0].value, {});
-  }
-  currentSettings.cashBalance = Number(cashBalance) || 0;
-  await db.execute({
-    sql: "INSERT OR REPLACE INTO app_settings (key, value, user_id) VALUES ('settings', ?, ?);",
-    args: [JSON.stringify(currentSettings), userId],
-  });
-  return currentSettings.cashBalance;
-}
-
-export async function getCashBalance(userId = 'demo') {
-  await initDatabase();
-  const res = await db.execute({
-    sql: "SELECT value FROM app_settings WHERE key = 'settings' AND user_id = ?;",
-    args: [userId],
-  });
-  if (res.rows && res.rows.length > 0) {
-    const currentSettings = safeJsonParse(res.rows[0].value, {});
-    return Number(currentSettings.cashBalance) || 0;
-  }
-  return 0;
-}
+// 4-6. Cổ tức, Watchlist, Cài đặt & Tiền mặt được tách sang server/storage/repos/ (re-export phía trên)
 
 // 7. Khôi phục toàn bộ dữ liệu từ Backup JSON
 export async function restoreAllData(fullJson, userId = 'demo') {
@@ -916,51 +707,13 @@ export async function clearUserData(userId) {
   return true;
 }
 
-// 10. Quản lý AI Portfolio Stress-Test theo người dùng
-export async function getPortfolioAiInsight(userId = 'demo') {
-  await initDatabase();
-  const res = await db.execute({
-    sql: 'SELECT * FROM portfolio_ai_insights WHERE user_id = ? LIMIT 1;',
-    args: [userId]
-  });
-  if (res.rows && res.rows.length > 0) {
-    const row = res.rows[0];
-    try {
-      const parsed = JSON.parse(row.report_json);
-      return {
-        ...parsed,
-        userId: row.user_id,
-        updatedAt: row.updated_at,
-        healthScore: row.health_score || parsed.healthScore,
-        healthVerdict: row.health_verdict || parsed.healthVerdict,
-        portfolioBeta: row.portfolio_beta != null ? row.portfolio_beta : parsed.portfolioBeta,
-        cashWeightPct: row.cash_weight_pct != null ? row.cash_weight_pct : parsed.cashWeightPct,
-        status: row.status || parsed.status || 'success'
-      };
-    } catch (e) {
-      return null;
-    }
-  }
-  return null;
-}
-
-export async function savePortfolioAiInsight(userId = 'demo', report = {}) {
-  await initDatabase();
-  const reportJson = typeof report === 'string' ? report : JSON.stringify(report);
-  const healthScore = report.healthScore || 'B+';
-  const healthVerdict = report.healthVerdict || '';
-  const portfolioBeta = report.portfolioBeta != null ? report.portfolioBeta : 1.0;
-  const cashWeightPct = report.cashWeightPct != null ? report.cashWeightPct : 0.0;
-  const status = report.status || 'success';
-  const updatedAt = report.updatedAt || new Date().toISOString();
-
-  await db.execute({
-    sql: `INSERT OR REPLACE INTO portfolio_ai_insights 
-          (user_id, health_score, health_verdict, portfolio_beta, cash_weight_pct, report_json, status, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
-    args: [userId, healthScore, healthVerdict, portfolioBeta, cashWeightPct, reportJson, status, updatedAt]
-  });
-  return true;
+// 10. Kiểm tra tính toàn vẹn dữ liệu sổ lệnh (remainingQty, matchedLots, giá vốn)
+export async function verifyUserDataIntegrity(userId = 'demo') {
+  const [buyOrders, sellOrders] = await Promise.all([
+    getBuyOrders(userId),
+    getSellOrders(userId),
+  ]);
+  return verifyOrdersIntegrity(buyOrders, sellOrders);
 }
 
 

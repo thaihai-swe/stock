@@ -5,6 +5,7 @@ import {
   getCashBalance,
   restoreAllData,
   clearUserData,
+  verifyUserDataIntegrity,
 } from '../storage/sqliteStore.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 
@@ -74,6 +75,13 @@ router.delete('/user-data', asyncHandler(async (req, res) => {
     success: true,
     message: 'Đã xoá toàn bộ dữ liệu giao dịch thành công.',
   });
+}));
+
+// Kiểm tra tính nhất quán dữ liệu sổ lệnh (remainingQty, matchedLots, giá vốn)
+router.get('/data-integrity', asyncHandler(async (req, res) => {
+  const userId = req.user?.id || 'demo';
+  const report = await verifyUserDataIntegrity(userId);
+  return res.json(report);
 }));
 
 export default router;

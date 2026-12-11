@@ -10,6 +10,7 @@ import {
   DEFAULT_TRADE_FEE_PCT,
 } from '../utils/constants.js';
 import { calcBreakEvenPrice, fmtMoney } from '../utils/format.js';
+import { computeMultiStepDcaGrid, computeSingleStepDca } from '../utils/dcaEngine.js';
 
 export default function DcaPlannerView({
   portfolio = [],
@@ -104,24 +105,28 @@ export default function DcaPlannerView({
   // ==========================================
   // 1. TÍNH TOÁN CHẾ ĐỘ 1 LẦN (SINGLE STEP)
   // ==========================================
-  const plannedQty = parseInt(addQty) || 0;
-  const plannedPrice = (parseFloat(addPriceK) || 0) * 1000;
-  const plannedFeePercent = parseFloat(feePct) || 0.1;
-
-  const additionalGross = plannedQty * plannedPrice;
-  const additionalFee = additionalGross * (plannedFeePercent / 100);
-  const additionalTotalCost = Math.round(additionalGross + additionalFee);
-
-  const simulatedQty = currentQty + plannedQty;
-  const simulatedTotalCost = currentTotalCost + additionalTotalCost;
-  const simulatedAvgCost = simulatedQty > 0 ? simulatedTotalCost / simulatedQty : 0;
-  const simulatedBreakEven = simulatedAvgCost > 0 ? Math.round(simulatedAvgCost / 0.999) : 0;
-
-  const costReduction = currentAvgCost - simulatedAvgCost;
-  const costReductionPct = currentAvgCost > 0 ? ((costReduction / currentAvgCost) * 100).toFixed(2) : 0;
-  const breakEvenReduction = currentBreakEven - simulatedBreakEven;
-
-  const reqGainFromPlanned = plannedPrice > 0 ? (((simulatedBreakEven - plannedPrice) / plannedPrice) * 100).toFixed(2) : 0;
+  const {
+    plannedQty,
+    plannedPrice,
+    additionalFee,
+    additionalTotalCost,
+    simulatedQty,
+    simulatedTotalCost,
+    simulatedAvgCost,
+    simulatedBreakEven,
+    costReduction,
+    costReductionPct,
+    breakEvenReduction,
+    reqGainFromPlanned,
+  } = useMemo(() => computeSingleStepDca({
+    currentQty,
+    currentTotalCost,
+    currentAvgCost,
+    currentBreakEven,
+    plannedQty: parseInt(addQty, 10) || 0,
+    plannedPrice: (parseFloat(addPriceK) || 0) * 1000,
+    feePct: feePct !== '' ? parseFloat(feePct) : 0,
+  }), [currentQty, currentTotalCost, currentAvgCost, currentBreakEven, addQty, addPriceK, feePct]);
 
   function handleQuickQty(type) {
     if (type === '20pct') setAddQty(String(Math.max(10, Math.round(currentQty * 0.2))));
@@ -140,9 +145,8 @@ export default function DcaPlannerView({
   // 2. TÍNH TOÁN CHẾ ĐỘ MUA GOM ĐA TẦNG (MULTI-STEP GRID DCA)
   // =======================================================
   const P0 = (parseFloat(gridBasePriceK) || 0) * 1000;
-  const stepDropRate = (parseFloat(gridDropPct) || 0) / 100;
-  const totalSteps = Math.min(30, Math.max(2, parseInt(gridSteps) || 20));
-  const baseLot = Math.max(1, parseInt(gridBaseLot) || 100);
+  const totalSteps = Math.min(30, Math.max(2, parseInt(gridSteps, 10) || 20));
+  const baseLot = Math.max(1, parseInt(gridBaseLot, 10) || 100);
 
   // Vị thế ban đầu đang nắm giữ
   const initialQty = (includeCurrentHoldings && currentQty > 0) ? currentQty : 0;
@@ -154,88 +158,26 @@ export default function DcaPlannerView({
   const initialBreakEven = initialAvgCost > 0 ? Math.round(initialAvgCost / 0.999) : 0;
   const initialReqGain = P0 > 0 ? (((initialBreakEven - P0) / P0) * 100).toFixed(1) : '0';
 
-  const gridRows = useMemo(() => {
-    if (P0 <= 0 || stepDropRate <= 0) return [];
-
-    let cumVol = initialQty;
-    let cumCost = initialTotalCost;
-    const rows = [];
-
-    for (let i = 1; i <= totalSteps; i++) {
-      const dropRatio = (i - 1) * stepDropRate;
-      const dropPercentText = (dropRatio * 100).toFixed(1).replace(/\.0$/, '');
-      const price = Math.max(100, Math.round(P0 * (1 - dropRatio)));
-
-      let vol = baseLot;
-      let clusterIndex = 0;
-      if (gridVolumeStrategy === 'cluster3') {
-        clusterIndex = Math.floor((i - 1) / 3);
-        vol = baseLot * Math.pow(2, clusterIndex);
-      } else if (gridVolumeStrategy === 'linear') {
-        clusterIndex = i - 1;
-        vol = baseLot * i;
-      } else if (gridVolumeStrategy === 'martingale') {
-        clusterIndex = i - 1;
-        vol = baseLot * Math.pow(2, i - 1);
-      } else {
-        // fixed
-        clusterIndex = 0;
-        vol = baseLot;
-      }
-
-      const stepCost = vol * price;
-      cumVol += vol;
-      cumCost += stepCost;
-      const avgCost = cumVol > 0 ? Math.round(cumCost / cumVol) : 0;
-
-      // Giá trị thị trường và Lãi/Lỗ tạm tính tại thời điểm đó
-      const marketVal = cumVol * price;
-      const pnl = marketVal - cumCost;
-      const pnlPct = cumCost > 0 ? ((pnl / cumCost) * 100).toFixed(1) : '0';
-
-      // Giá hòa vốn (sau 0.1% phí bán)
-      const breakEvenPrice = avgCost > 0 ? Math.round(avgCost / 0.999) : 0;
-      // % tăng cần thiết từ mức giá mua đợt này để đạt giá hòa vốn
-      const reqGainPct = price > 0 ? (((breakEvenPrice - price) / price) * 100).toFixed(1) : '0';
-
-      // % giảm giá vốn trung bình so với giá vốn ban đầu
-      const baselineCost = initialAvgCost > 0 ? initialAvgCost : P0;
-      const costDiscountPct = baselineCost > 0 ? (((baselineCost - avgCost) / baselineCost) * 100).toFixed(1) : '0';
-
-      rows.push({
-        step: i,
-        clusterIndex,
-        dropRatio,
-        dropPercentText: dropRatio === 0 ? '0%' : `-${dropPercentText}%`,
-        price,
-        vol,
-        cost: stepCost,
-        cumVol,
-        cumCost,
-        marketVal,
-        pnl,
-        pnlPct,
-        avgCost,
-        breakEvenPrice,
-        reqGainPct,
-        costDiscountPct,
-      });
-    }
-
-    return rows;
-  }, [P0, stepDropRate, totalSteps, baseLot, gridVolumeStrategy, initialQty, initialTotalCost, initialAvgCost]);
-
-  // Thống kê tổng quan kế hoạch gom
-  const newCampaignShares = gridRows.reduce((s, r) => s + r.vol, 0);
-  const newCampaignCapital = gridRows.reduce((s, r) => s + r.cost, 0);
-
-  const lastRow = gridRows.length > 0 ? gridRows[gridRows.length - 1] : null;
-  const finalTotalShares = lastRow ? lastRow.cumVol : initialQty;
-  const finalTotalCapital = lastRow ? lastRow.cumCost : initialTotalCost;
-  const finalAvgCost = lastRow ? lastRow.avgCost : initialAvgCost;
-  const finalDiscountPct = lastRow ? lastRow.costDiscountPct : '0';
-  const finalReqGain = lastRow ? lastRow.reqGainPct : '0';
-  const lastStepPrice = lastRow ? lastRow.price : P0;
+  const {
+    rows: gridRows,
+    newCampaignShares,
+    newCampaignCapital,
+    finalTotalShares,
+    finalTotalCapital,
+    finalAvgCost,
+    finalDiscountPct,
+    finalReqGain,
+    lastStepPrice,
+  } = useMemo(() => computeMultiStepDcaGrid({
+    basePriceVnd: P0,
+    stepDropPct: parseFloat(gridDropPct) || 0,
+    totalSteps,
+    baseLot,
+    volumeStrategy: gridVolumeStrategy,
+    initialQty,
+    initialTotalCost,
+    initialAvgCost,
+  }), [P0, gridDropPct, totalSteps, baseLot, gridVolumeStrategy, initialQty, initialTotalCost, initialAvgCost]);
 
   // So sánh nếu không gom DCA: từ mức giá đáy cần hồi bao nhiêu % về giá vốn ban đầu
   const naiveReqGain = lastStepPrice > 0 && initialAvgCost > 0

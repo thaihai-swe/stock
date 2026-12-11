@@ -19,6 +19,7 @@ const DIMENSIONS = [
   { id: 'strategy', label: 'Theo Chiến Lược (Tag)', icon: '🏷️' },
   { id: 'sector', label: 'Theo Ngành', icon: '🏭' },
   { id: 'month', label: 'Theo Tháng', icon: '📅' },
+  { id: 'discipline', label: 'Kỷ Luật & Tâm Lý', icon: '🧠' },
 ];
 
 const CHART_METRICS = [
@@ -97,13 +98,14 @@ export default function TradeExpectancyCard({
     });
   }, [buyOrders, sellOrders, mergedFundamentals]);
 
-  const { overall, byStrategy, bySector, byMonth } = analytics;
+  const { overall, byStrategy, bySector, byMonth, byDiscipline = [] } = analytics;
 
   const activeRows = useMemo(() => {
     if (dimension === 'sector') return bySector;
     if (dimension === 'month') return byMonth;
+    if (dimension === 'discipline') return byDiscipline;
     return byStrategy;
-  }, [dimension, byStrategy, bySector, byMonth]);
+  }, [dimension, byStrategy, bySector, byMonth, byDiscipline]);
 
   if (!sellOrders || sellOrders.length === 0) {
     return (
@@ -328,7 +330,13 @@ export default function TradeExpectancyCard({
           <thead>
             <tr className="bg-gray-50/80 dark:bg-slate-800/60 border-b border-gray-100 dark:border-slate-800 text-[10px] uppercase tracking-wider text-gray-500 dark:text-slate-400">
               <th className="py-2.5 px-3 font-bold">
-                {dimension === 'strategy' ? 'Chiến lược (Tag)' : dimension === 'sector' ? 'Nhóm ngành' : 'Tháng'}
+                {dimension === 'strategy'
+                  ? 'Chiến lược (Tag)'
+                  : dimension === 'sector'
+                  ? 'Nhóm ngành'
+                  : dimension === 'discipline'
+                  ? 'Kỷ luật & Tâm lý'
+                  : 'Tháng'}
               </th>
               <th className="py-2.5 px-3 font-bold text-center">Lệnh (W/L)</th>
               <th className="py-2.5 px-3 font-bold text-right">Win Rate</th>

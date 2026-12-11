@@ -10,8 +10,6 @@ export const VALID_TABS = [
   'valuation',
   'market',
   'macro',
-  'dca',
-  'strategy',
   'watchlist',
   'settings',
 ];
@@ -20,6 +18,8 @@ const ALIAS_TABS = {
   buy: { tab: 'trade', tradeType: 'buy' },
   sell: { tab: 'trade', tradeType: 'sell' },
   dividend: { tab: 'trade', tradeType: 'dividend' },
+  dca: { tab: 'trade', tradeType: 'dca' },
+  strategy: { tab: 'dashboard', tradeType: 'buy' },
   vnindex: { tab: 'market' },
 };
 
@@ -92,7 +92,7 @@ export function parseUrlRoute() {
   return {
     tab,
     symbol: symbol.toUpperCase(),
-    tradeType: ['buy', 'sell', 'dividend'].includes(tradeType) ? tradeType : 'buy',
+    tradeType: ['buy', 'sell', 'dividend', 'dca'].includes(tradeType) ? tradeType : 'buy',
   };
 }
 

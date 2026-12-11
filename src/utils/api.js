@@ -190,6 +190,7 @@ export const deleteDividend = (id)      => request(`/dividends/${id}`, { method:
 export const fetchBackup     = ()        => request('/backup');
 export const restoreData     = (body)    => request('/restore',  { method: 'POST', body: JSON.stringify(body) });
 export const clearUserData   = ()        => request('/user-data', { method: 'DELETE' });
+export const fetchDataIntegrity = ()     => request('/data-integrity');
 
 // Auth APIs
 export const fetchCurrentUser = ()       => request('/auth/me');
@@ -223,62 +224,103 @@ export const fetchStockOrderFlow = (symbol) => request(`/valuation/order-flow/${
 export const refreshStockOrderFlow = (symbol) => request(`/valuation/order-flow/${encodeURIComponent(symbol)}/refresh`, { method: 'POST' });
 
 
-// DNSE OHLC Realtime & Historical Market Index (với fallback trực tiếp tới DNSE API)
-export const fetchDnseOhlc = async ({ symbol = 'VNINDEX', resolution = '1D', from = '', to = '' } = {}) => {
-  const q = new URLSearchParams();
-  if (symbol) q.set('symbol', symbol);
-  if (resolution) q.set('resolution', resolution);
-  if (from) q.set('from', from);
-  if (to) q.set('to', to);
+// Cache RAM + gộp request song song cho DNSE OHLC (tránh nhiều component gọi trùng VNINDEX/VN30/cổ phiếu)
+const dnseOhlcCache = new Map();
+const dnseOhlcInFlight = new Map();
 
-  try {
-    const res = await request(`/valuation/dnse-ohlc?${q.toString()}`);
-    if (res && res.data && res.data.t && res.data.t.length > 0) {
-      return res;
+function buildDnseCacheKey(symbol, resolution, from, to) {
+  const sym = String(symbol || 'VNINDEX').toUpperCase();
+  const res = String(resolution || '1D');
+  // Làm tròn mốc thời gian theo khung 1 giờ cho nến ngày 1D để các component gọi lệch vài giây vẫn ăn chung cache
+  const bucketSec = res === '1D' ? 3600 : 60;
+  const fNum = from ? Math.floor(Number(from) / bucketSec) : '';
+  const tNum = to ? Math.floor(Number(to) / bucketSec) : '';
+  return `${sym}|${res}|${fNum}|${tNum}`;
+}
+
+// DNSE OHLC Realtime & Historical Market Index (với cache TTL, dedup & fallback trực tiếp tới DNSE API)
+export const fetchDnseOhlc = async ({ symbol = 'VNINDEX', resolution = '1D', from = '', to = '', force = false } = {}) => {
+  const cacheKey = buildDnseCacheKey(symbol, resolution, from, to);
+  const ttlMs = resolution === '1D' ? 15 * 60 * 1000 : 2 * 60 * 1000;
+
+  if (!force) {
+    const cached = dnseOhlcCache.get(cacheKey);
+    if (cached && (Date.now() - cached.ts) < ttlMs) {
+      return cached.data;
     }
-  } catch {
-    // Dự phòng gọi trực tiếp DNSE API
+    if (dnseOhlcInFlight.has(cacheKey)) {
+      return dnseOhlcInFlight.get(cacheKey);
+    }
   }
 
-  // Fallback: Gọi trực tiếp tới máy chủ DNSE (hỗ trợ CORS mở)
-  const INDEX_SYMBOLS = ['VNINDEX', 'VN30', 'VN100', 'VNXALLSHARE', 'VNDIVIDEND', 'VNMITECH', 'VN50GROWTH'];
-  let type = 'stock';
-  if (INDEX_SYMBOLS.includes(symbol)) {
-    type = 'index';
-  } else if (symbol.startsWith('VN30F')) {
-    type = 'derivative';
+  const promise = (async () => {
+    const q = new URLSearchParams();
+    if (symbol) q.set('symbol', symbol);
+    if (resolution) q.set('resolution', resolution);
+    if (from) q.set('from', from);
+    if (to) q.set('to', to);
+
+    try {
+      const res = await request(`/valuation/dnse-ohlc?${q.toString()}`);
+      if (res && res.data && res.data.t && res.data.t.length > 0) {
+        dnseOhlcCache.set(cacheKey, { ts: Date.now(), data: res });
+        return res;
+      }
+    } catch {
+      // Dự phòng gọi trực tiếp DNSE API
+    }
+
+    // Fallback: Gọi trực tiếp tới máy chủ DNSE (hỗ trợ CORS mở)
+    const INDEX_SYMBOLS = ['VNINDEX', 'VN30', 'VN100', 'VNXALLSHARE', 'VNDIVIDEND', 'VNMITECH', 'VN50GROWTH'];
+    let type = 'stock';
+    if (INDEX_SYMBOLS.includes(symbol)) {
+      type = 'index';
+    } else if (symbol.startsWith('VN30F')) {
+      type = 'derivative';
+    }
+
+    const directUrl = new URL(`https://api.dnse.com.vn/chart-api/v2/ohlcs/${type}`);
+    directUrl.searchParams.set('symbol', symbol);
+    directUrl.searchParams.set('resolution', resolution);
+    if (from) directUrl.searchParams.set('from', from);
+    if (to) directUrl.searchParams.set('to', to);
+
+    const directRes = await fetch(directUrl.toString(), {
+      headers: { 'Accept': 'application/json' }
+    });
+    const json = await directRes.json();
+    const c = json.c || [];
+    const n = c.length;
+    const currentPrice = n > 0 ? c[n - 1] : null;
+    const prevPrice = n > 1 ? c[n - 2] : currentPrice;
+    const change = (currentPrice != null && prevPrice != null) ? +(currentPrice - prevPrice).toFixed(2) : 0;
+    const changePercent = (prevPrice && prevPrice > 0) ? +((change / prevPrice) * 100).toFixed(2) : 0;
+
+    const payload = {
+      symbol,
+      type,
+      resolution,
+      count: n,
+      summary: {
+        current: currentPrice,
+        prevClose: prevPrice,
+        change,
+        changePercent,
+      },
+      data: json,
+    };
+    if (n > 0) {
+      dnseOhlcCache.set(cacheKey, { ts: Date.now(), data: payload });
+    }
+    return payload;
+  })();
+
+  dnseOhlcInFlight.set(cacheKey, promise);
+  try {
+    return await promise;
+  } finally {
+    dnseOhlcInFlight.delete(cacheKey);
   }
-
-  const directUrl = new URL(`https://api.dnse.com.vn/chart-api/v2/ohlcs/${type}`);
-  directUrl.searchParams.set('symbol', symbol);
-  directUrl.searchParams.set('resolution', resolution);
-  if (from) directUrl.searchParams.set('from', from);
-  if (to) directUrl.searchParams.set('to', to);
-
-  const directRes = await fetch(directUrl.toString(), {
-    headers: { 'Accept': 'application/json' }
-  });
-  const json = await directRes.json();
-  const c = json.c || [];
-  const n = c.length;
-  const currentPrice = n > 0 ? c[n - 1] : null;
-  const prevPrice = n > 1 ? c[n - 2] : currentPrice;
-  const change = (currentPrice != null && prevPrice != null) ? +(currentPrice - prevPrice).toFixed(2) : 0;
-  const changePercent = (prevPrice && prevPrice > 0) ? +((change / prevPrice) * 100).toFixed(2) : 0;
-
-  return {
-    symbol,
-    type,
-    resolution,
-    count: n,
-    summary: {
-      current: currentPrice,
-      prevClose: prevPrice,
-      change,
-      changePercent,
-    },
-    data: json,
-  };
 };
 
 // Chuỗi Lịch Sử Định Giá Thị Trường (Google Sheets Simply Wall St với fallback sang macro)

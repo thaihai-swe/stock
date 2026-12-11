@@ -470,11 +470,13 @@ export function computeTradeExpectancyAnalytics({
   const strategyBuckets = new Map();
   const sectorBuckets = new Map();
   const monthBuckets = new Map();
+  const disciplineBuckets = new Map();
 
   for (const s of trades) {
     const tag = resolveStrategyTag(s);
     const sector = resolveSector(s);
     const month = resolveMonth(s);
+    const discTag = (s.tags || []).find(t => disciplineTagNames.has(t)) || 'Không gắn kỷ luật';
 
     if (!strategyBuckets.has(tag)) strategyBuckets.set(tag, []);
     strategyBuckets.get(tag).push(s);
@@ -484,6 +486,9 @@ export function computeTradeExpectancyAnalytics({
 
     if (!monthBuckets.has(month)) monthBuckets.set(month, []);
     monthBuckets.get(month).push(s);
+
+    if (!disciplineBuckets.has(discTag)) disciplineBuckets.set(discTag, []);
+    disciplineBuckets.get(discTag).push(s);
   }
 
   const byStrategy = Array.from(strategyBuckets.entries())
@@ -513,10 +518,20 @@ export function computeTradeExpectancyAnalytics({
     }))
     .sort((a, b) => a.key.localeCompare(b.key));
 
+  const byDiscipline = Array.from(disciplineBuckets.entries())
+    .map(([key, bucket]) => ({
+      key,
+      label: key,
+      symbols: Array.from(new Set(bucket.map(t => t.symbol).filter(Boolean))),
+      ...computeTradeBucketStats(bucket),
+    }))
+    .sort((a, b) => b.netProfit - a.netProfit);
+
   return {
     overall,
     byStrategy,
     bySector,
     byMonth,
+    byDiscipline,
   };
 }

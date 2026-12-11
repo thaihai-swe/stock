@@ -3,6 +3,7 @@ import {
   fetchBackup,
   restoreData,
   clearUserData,
+  fetchDataIntegrity,
   fetchHealth,
   fetchSupportedStocks,
   updateSupportedStocks,
@@ -30,6 +31,25 @@ export default function Settings({ data, currentUser, onSuccess }) {
 
   // 4. System & Environment Health info
   const [sysInfo, setSysInfo] = useState(null);
+  const [integrityReport, setIntegrityReport] = useState(null);
+  const [checkingIntegrity, setCheckingIntegrity] = useState(false);
+
+  async function handleCheckIntegrity() {
+    setCheckingIntegrity(true);
+    try {
+      const report = await fetchDataIntegrity();
+      setIntegrityReport(report);
+      if (report?.ok && report.warningCount === 0) {
+        showToast(`✅ Sổ lệnh nhất quán 100% (${report.checkedSymbols} mã đã kiểm tra).`, 'success');
+      } else {
+        showToast(`⚠️ Phát hiện ${report?.errorCount || 0} lỗi và ${report?.warningCount || 0} cảnh báo dữ liệu.`, 'warning');
+      }
+    } catch (err) {
+      showToast('Không thể kiểm tra toàn vẹn dữ liệu: ' + err.message, 'error');
+    } finally {
+      setCheckingIntegrity(false);
+    }
+  }
 
   // 5. Background Fundamentals Sync state
   // 5. Background Fundamentals Sync state (Chỉ đọc từ source code data/supported_stocks.json)
@@ -612,6 +632,65 @@ export default function Settings({ data, currentUser, onSuccess }) {
           </div>
         </div>
       </Modal>
+
+      {/* 3b. Kiểm Tra Tính Nhất Quán Dữ Liệu Sổ Lệnh (Data Integrity Checker) */}
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+              <span>🛡️</span> Kiểm Tra Tính Nhất Quán Sổ Lệnh (Data Integrity)
+            </h3>
+            <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
+              Quét đối chiếu tồn kho (remainingQty), lô khớp bán (matchedLots) và tổng giá vốn theo từng mã
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCheckIntegrity}
+            disabled={checkingIntegrity}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50 self-start sm:self-auto"
+          >
+            {checkingIntegrity ? '⏳ Đang quét...' : '🔍 Quét Kiểm Tra Ngay'}
+          </button>
+        </div>
+
+        {integrityReport && (
+          <div className="p-6 space-y-3 text-xs">
+            <div className={`p-3.5 rounded-xl border flex items-center justify-between flex-wrap gap-2 ${
+              integrityReport.ok && integrityReport.warningCount === 0
+                ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-200'
+                : 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-200'
+            }`}>
+              <div className="font-bold">
+                {integrityReport.ok && integrityReport.warningCount === 0
+                  ? `✅ Toàn vẹn 100% — Không phát hiện sai lệch trên ${integrityReport.checkedSymbols} mã.`
+                  : `⚠️ Phát hiện ${integrityReport.errorCount} lỗi & ${integrityReport.warningCount} cảnh báo trên ${integrityReport.checkedSymbols} mã.`}
+              </div>
+              <div className="font-mono text-[11px] opacity-80">
+                {integrityReport.buyOrdersCount} lệnh mua · {integrityReport.sellOrdersCount} lệnh bán
+              </div>
+            </div>
+
+            {integrityReport.issues?.length > 0 && (
+              <div className="space-y-1.5">
+                {integrityReport.issues.map((issue, idx) => (
+                  <div
+                    key={`${issue.code}-${idx}`}
+                    className={`p-2.5 rounded-xl border text-[11px] flex items-start gap-2 ${
+                      issue.severity === 'error'
+                        ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/50 text-rose-800 dark:text-rose-200'
+                        : 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40 text-amber-800 dark:text-amber-200'
+                    }`}
+                  >
+                    <span className="font-bold shrink-0">{issue.severity === 'error' ? '❌' : '⚠️'} [{issue.symbol}]</span>
+                    <span>{issue.message}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* 4. Thông Tin Môi Trường & Hạ Tầng (Environment & Connection Status) */}
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">

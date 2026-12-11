@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   fetchRawJson,
   fetchStockFinancials,
@@ -19,33 +19,33 @@ import WorkspaceToCBar from './valuation/WorkspaceToCBar.jsx';
 import WorkspaceSummaryBanner from './valuation/WorkspaceSummaryBanner.jsx';
 import ValuationCardContainer from './valuation/ValuationCardContainer.jsx';
 
-import FinancialStatementsView from './valuation/FinancialStatementsView.jsx';
-import FinancialRatiosView from './valuation/FinancialRatiosView.jsx';
-import ShareholdersAndEventsView from './valuation/ShareholdersAndEventsView.jsx';
-import RawJsonInspectorPanel from './valuation/RawJsonInspectorPanel.jsx';
+const FinancialStatementsView = lazy(() => import('./valuation/FinancialStatementsView.jsx'));
+const FinancialRatiosView = lazy(() => import('./valuation/FinancialRatiosView.jsx'));
+const ShareholdersAndEventsView = lazy(() => import('./valuation/ShareholdersAndEventsView.jsx'));
+const RawJsonInspectorPanel = lazy(() => import('./valuation/RawJsonInspectorPanel.jsx'));
 
-// Thẻ nghiệp vụ định giá & phân tích
+// Thẻ nghiệp vụ định giá & phân tích (Nạp lười theo Workspace để giảm mạnh kích thước bundle)
 import ValuationSevenZonesCard from './valuation/ValuationSevenZonesCard.jsx';
-import ValuationTrapsCard from './valuation/ValuationTrapsCard.jsx';
-import HistoricalValuationBandCard from './valuation/HistoricalValuationBandCard.jsx';
-import ValuationFormulasDeconstructionCard from './valuation/ValuationFormulasDeconstructionCard.jsx';
-import DcfValuationCard from './valuation/DcfValuationCard.jsx';
-import FinValLabCard from './valuation/FinValLabCard.jsx';
-import ExtendedDupontCard from './valuation/ExtendedDupontCard.jsx';
-import IndustrySpecificCard from './valuation/IndustrySpecificCard.jsx';
-import ForensicAccountingCard from './valuation/ForensicAccountingCard.jsx';
-import FinancialHealthCard from './valuation/FinancialHealthCard.jsx';
-import DividendSustainabilityCard from './valuation/DividendSustainabilityCard.jsx';
-import MarketProfileCard from './valuation/MarketProfileCard.jsx';
-import StockRiskMetricsCard from './valuation/StockRiskMetricsCard.jsx';
-import NewsSentimentCard from './valuation/NewsSentimentCard.jsx';
-import FullResearchReportModal from './valuation/FullResearchReportModal.jsx';
-import InteractiveValuationSandboxCard from './valuation/InteractiveValuationSandboxCard.jsx';
-import ClassicInvestmentPhilosophiesCard from './valuation/ClassicInvestmentPhilosophiesCard.jsx';
-import QualityOfEarningsCard from './valuation/QualityOfEarningsCard.jsx';
-import SmartStatementNotesCard from './valuation/SmartStatementNotesCard.jsx';
-import AiExecutiveSummaryCard from './valuation/AiExecutiveSummaryCard.jsx';
-import OrderFlowDynamicsCard from './valuation/OrderFlowDynamicsCard.jsx';
+const ValuationTrapsCard = lazy(() => import('./valuation/ValuationTrapsCard.jsx'));
+const HistoricalValuationBandCard = lazy(() => import('./valuation/HistoricalValuationBandCard.jsx'));
+const ValuationFormulasDeconstructionCard = lazy(() => import('./valuation/ValuationFormulasDeconstructionCard.jsx'));
+const DcfValuationCard = lazy(() => import('./valuation/DcfValuationCard.jsx'));
+const FinValLabCard = lazy(() => import('./valuation/FinValLabCard.jsx'));
+const ExtendedDupontCard = lazy(() => import('./valuation/ExtendedDupontCard.jsx'));
+const IndustrySpecificCard = lazy(() => import('./valuation/IndustrySpecificCard.jsx'));
+const ForensicAccountingCard = lazy(() => import('./valuation/ForensicAccountingCard.jsx'));
+const FinancialHealthCard = lazy(() => import('./valuation/FinancialHealthCard.jsx'));
+const DividendSustainabilityCard = lazy(() => import('./valuation/DividendSustainabilityCard.jsx'));
+const MarketProfileCard = lazy(() => import('./valuation/MarketProfileCard.jsx'));
+const StockRiskMetricsCard = lazy(() => import('./valuation/StockRiskMetricsCard.jsx'));
+const NewsSentimentCard = lazy(() => import('./valuation/NewsSentimentCard.jsx'));
+const FullResearchReportModal = lazy(() => import('./valuation/FullResearchReportModal.jsx'));
+const InteractiveValuationSandboxCard = lazy(() => import('./valuation/InteractiveValuationSandboxCard.jsx'));
+const ClassicInvestmentPhilosophiesCard = lazy(() => import('./valuation/ClassicInvestmentPhilosophiesCard.jsx'));
+const QualityOfEarningsCard = lazy(() => import('./valuation/QualityOfEarningsCard.jsx'));
+const SmartStatementNotesCard = lazy(() => import('./valuation/SmartStatementNotesCard.jsx'));
+const AiExecutiveSummaryCard = lazy(() => import('./valuation/AiExecutiveSummaryCard.jsx'));
+const OrderFlowDynamicsCard = lazy(() => import('./valuation/OrderFlowDynamicsCard.jsx'));
 
 // Định nghĩa 4 Không Gian Phân Tích Chuyên Sâu
 const WORKSPACES = [
@@ -493,6 +493,7 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
       />
 
       {/* ── CÁC PHÂN KHU NỘI DUNG CHUYÊN SÂU THEO WORKSPACE ĐANG CHỌN ── */}
+      <Suspense fallback={<LoadingState message="Đang tải mô-đun phân tích chuyên sâu..." />}>
 
       {/* 🎯 KHÔNG GIAN 1: ĐỊNH GIÁ & CÁC MÔ HÌNH QUYẾT ĐỊNH */}
       {activeWorkspace === 'valuation-models' && currentStock && (
@@ -1083,13 +1084,16 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
       />
 
       {/* ── MODAL BÁO CÁO PHÂN TÍCH TOÀN DIỆN MASTER DOSSIER (10 CHƯƠNG) ── */}
-      <FullResearchReportModal
-        isOpen={isReportModalOpen}
-        onClose={() => setIsReportModalOpen(false)}
-        symbol={selectedSymbol}
-        stock={currentStock}
-        financials={financials}
-      />
+      {isReportModalOpen && (
+        <FullResearchReportModal
+          isOpen={isReportModalOpen}
+          onClose={() => setIsReportModalOpen(false)}
+          symbol={selectedSymbol}
+          stock={currentStock}
+          financials={financials}
+        />
+      )}
+      </Suspense>
     </div>
   );
 }
