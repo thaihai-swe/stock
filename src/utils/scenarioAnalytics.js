@@ -333,8 +333,8 @@ export function simulatePortfolioWhatIf({
   fundamentalsMap = {},
   cashBalance = 0,
   actions = [], // [{ type: 'BUY' | 'SELL', symbol, quantity, price }]
-  buyFeePct = 0.15,
-  sellFeePct = 0.15,
+  buyFeePct = 0,
+  sellFeePct = 0,
   sellTaxPct = 0.1,
 } = {}) {
   const beforeMap = new Map();

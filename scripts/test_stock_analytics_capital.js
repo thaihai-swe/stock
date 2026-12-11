@@ -124,8 +124,13 @@ test('5. matchSellOrder tách bạch & trừ đủ Phí môi giới (0.15%) + Th
   assert.equal(res.netRevenue, 30 * M - 45_000 - 30_000);
   assert.equal(res.profitLoss, res.netRevenue - 25 * M);
 
+  const resDefaultFee = matchSellOrder('HPG', 1000, 30_000, buys);
+  assert.equal(resDefaultFee.feePct, 0);
+  assert.equal(resDefaultFee.fee, 0);
+  assert.equal(resDefaultFee.tax, 30_000);
+
   const port = computePortfolio(buys)[0];
-  assert.equal(port.breakEvenPrice, Math.round(25_000 / 0.9975));
+  assert.equal(port.breakEvenPrice, Math.round(25_000 / 0.999));
 });
 
 // === PHẦN C: MA TRẬN TƯƠNG QUAN & TÁI CÂN BẰNG LÔ 100 CP ===

@@ -29,7 +29,7 @@ export default function EditOrderModal({ order, isOpen, onClose, onSaved }) {
     setForm({
       quantity: String(order.quantity ?? ''),
       price: order.price != null ? String(Number(order.price) / 1000) : '',
-      feePct: String(order.feePct ?? (isBuy ? 0 : 0.15)),
+      feePct: String(order.feePct ?? 0),
       taxPct: String(order.taxPct ?? 0.1),
       date: order.date ? String(order.date).slice(0, 10) : '',
       note: order.note || '',

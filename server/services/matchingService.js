@@ -41,7 +41,7 @@ export function matchSellOrder(
   quantity,
   sellPrice,
   buyOrders,
-  sellFeePct = 0.15,
+  sellFeePct = 0,
   matchMethod = 'lowest',
   sellTaxPct = 0.1,
   sellOrders = []
@@ -153,8 +153,8 @@ export function computePortfolio(buyOrders = [], sellOrders = []) {
       ? remainingState.totalCost
       : Math.round(p.totalCost);
     const avgCost = p.totalQty > 0 ? effectiveTotalCost / p.totalQty : 0;
-    // Giá hòa vốn tính theo phí bán mặc định 0.15% + thuế TNCN bán 0.10% = 0.25% => breakeven = avgCost / 0.9975
-    const breakEvenPrice = avgCost > 0 ? Math.round(avgCost / 0.9975) : 0;
+    // Giá hòa vốn tính theo phí bán mặc định 0% + thuế TNCN bán 0.10% = 0.10% => breakeven = avgCost / 0.999
+    const breakEvenPrice = avgCost > 0 ? Math.round(avgCost / 0.999) : 0;
     return {
       ...p,
       totalCost: effectiveTotalCost,

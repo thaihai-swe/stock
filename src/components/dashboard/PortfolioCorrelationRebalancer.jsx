@@ -142,7 +142,7 @@ export default function PortfolioCorrelationRebalancer({
       targetWeights,
       extraCash: Number(extraCashInput) || 0,
       lotSize: 100,
-      feePct: 0.15,
+      feePct: 0,
       taxPct: 0.1,
     });
   }, [activePortfolio, marketPrices, targetWeights, extraCashInput]);

@@ -286,7 +286,7 @@ export function computeRebalancePlan({
   targetWeights = {},
   extraCash = 0,
   lotSize = 100,
-  feePct = 0.15,
+  feePct = 0,
   taxPct = 0.1,
 } = {}) {
   const valid = portfolio.filter(p => p && p.symbol && p.totalQty > 0);
@@ -413,7 +413,7 @@ export function computePositionSizing({
   stopLossPrice = 0,
   targetPrice = 0,
   maxPositionWeightPct = 25,
-  feePct = 0.15,
+  feePct = 0,
   lotSize = 100,
 } = {}) {
   const capital = Math.max(0, Number(totalCapital) || 0);

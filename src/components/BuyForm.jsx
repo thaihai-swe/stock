@@ -331,7 +331,7 @@ export default function BuyForm({
         <PositionSizingCalculator
           symbol={form.symbol}
           entryPriceThousand={form.price}
-          feePct={Number(form.feePct) || 0.15}
+          feePct={Number(form.feePct) || 0}
           defaultCapital={
             portfolio.reduce((s, p) => s + ((p.totalQty || 0) * (marketPrices[p.symbol]?.price || p.avgCost || 0)), 0) || 100_000_000
           }

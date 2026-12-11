@@ -5,7 +5,7 @@ import { computePositionSizing } from '../../utils/portfolioOptimizer.js';
 export default function PositionSizingCalculator({
   symbol = '',
   entryPriceThousand = '',
-  feePct = 0.15,
+  feePct = 0,
   defaultCapital = 100_000_000,
   onApplyToBuyForm,
 }) {
@@ -43,7 +43,7 @@ export default function PositionSizingCalculator({
       stopLossPrice: stopLossVnd,
       targetPrice: targetVnd,
       maxPositionWeightPct: Number(maxWeightPct) || 25,
-      feePct: Number(feePct) || 0.15,
+      feePct: Number(feePct) || 0,
       lotSize: 100,
     });
   }, [capitalInput, riskPct, entryVnd, stopLossVnd, targetVnd, maxWeightPct, feePct]);

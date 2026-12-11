@@ -98,7 +98,7 @@ router.post('/sell', asyncHandler(async (req, res) => {
   const sym = sanitizeSymbol(symbol);
   const qty = validatePositiveNumber(quantity, 'số lượng', { min: 0, max: 10_000_000, integer: true });
   const prc = validatePositiveNumber(price, 'giá', { min: 0, max: 2_000_000 });
-  const feePercent = validatePercentage(feePct, 'tỷ lệ phí', { min: 0, max: 10, defaultVal: 0.15 });
+  const feePercent = validatePercentage(feePct, 'tỷ lệ phí', { min: 0, max: 10, defaultVal: 0 });
   const taxPercent = validatePercentage(taxPct, 'thuế bán CK', { min: 0, max: 10, defaultVal: 0.1 });
   const sellDate = sanitizeDate(date, getTodayString());
 
@@ -160,7 +160,7 @@ router.put('/sell/:id', asyncHandler(async (req, res) => {
     updates.price = validatePositiveNumber(price, 'giá bán', { min: 0, max: 2_000_000 });
   }
   if (feePct !== undefined) {
-    updates.feePct = validatePercentage(feePct, 'tỷ lệ phí', { min: 0, max: 10, defaultVal: 0.15 });
+    updates.feePct = validatePercentage(feePct, 'tỷ lệ phí', { min: 0, max: 10, defaultVal: 0 });
   }
   if (taxPct !== undefined) {
     updates.taxPct = validatePercentage(taxPct, 'thuế bán CK', { min: 0, max: 10, defaultVal: 0.1 });
