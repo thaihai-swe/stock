@@ -9,7 +9,7 @@ import {
   Cell,
 } from 'recharts';
 import { fmtMoney } from '../../utils/format.js';
-import { computeStockPerformance } from '../../utils/stockAnalytics.js';
+import { computeStockPerformance, computeTotalHoldingCost } from '../../utils/stockAnalytics.js';
 
 export default function WaterfallReturnChart({
   buyOrders = [],
@@ -22,8 +22,8 @@ export default function WaterfallReturnChart({
 
   // Tính toán số liệu tổng thể
   const holdingCost = useMemo(() => {
-    return buyOrders.reduce((sum, b) => sum + ((b.remainingQty || 0) * (b.costPerShare || b.price)), 0);
-  }, [buyOrders]);
+    return computeTotalHoldingCost(buyOrders, sellOrders);
+  }, [buyOrders, sellOrders]);
 
   const realizedPL = useMemo(() => {
     return sellOrders.reduce((sum, s) => sum + (s.profitLoss || 0), 0);

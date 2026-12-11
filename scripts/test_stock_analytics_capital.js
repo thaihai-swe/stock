@@ -471,6 +471,58 @@ test('15. computePortfolioPhilosophies xác định đúng phong cách chủ đ�
   assert.equal(res.summary.outlierStock.symbol, 'SPEC');
 });
 
+// === PHẦN I: CHUẨN BÌNH QUÂN GIA QUYỀN DI ĐỘNG (MOVING WEIGHTED AVERAGE CHUẨN CTCK) ===
+test('16. Bán theo Giá trung bình (average) giữ nguyên chính xác giá vốn TB sau bán & bảo toàn 100% tổng vốn', () => {
+  const buys = [
+    { id: 'b1', symbol: 'VPB', quantity: 100, price: 13_100, totalCost: 1_310_000, costPerShare: 13_100, remainingQty: 100, date: '2026-01-01', feePct: 0 },
+    { id: 'b2', symbol: 'VPB', quantity: 100, price: 12_750, totalCost: 1_275_000, costPerShare: 12_750, remainingQty: 100, date: '2026-01-05', feePct: 0 },
+  ];
+  const sells = [];
+
+  // 1. Bán 100 cp theo 'average' (giá TB = 12,925đ)
+  const s1 = matchSellOrder('VPB', 100, 14_000, buys, 0, 'average', 0, sells);
+  assert.equal(s1.totalCost, 1_292_500);
+  // Mô phỏng trừ remainingQty trong DB (FIFO trừ hết lô b1)
+  buys[0].remainingQty -= 100;
+  sells.push({ ...s1, id: 's1', symbol: 'VPB', quantity: 100, price: 14_000, date: '2026-01-10' });
+
+  // Kiểm tra Dashboard portfolio & StockPerformance: giá TB còn lại PHẢI giữ nguyên 12,925đ (KHÔNG nhảy về 12,750đ!)
+  const portAfter1 = computePortfolio(buys, sells)[0];
+  assert.equal(portAfter1.totalQty, 100);
+  assert.equal(portAfter1.totalCost, 1_292_500);
+  assert.equal(portAfter1.avgCost, 12_925);
+  assert.equal(portAfter1.costBasisMethod, 'average');
+
+  const perfAfter1 = computeStockPerformance(buys, sells, [], { VPB: { price: 14_000 } }).stockList[0];
+  assert.equal(perfAfter1.holdingCost, 1_292_500);
+  assert.equal(perfAfter1.avgCost, 12_925);
+
+  // 2. Mua thêm 100 cp giá 14,000đ -> Giá TB mới = (12,925 + 14,000) / 2 = 13,462.5đ
+  buys.push({ id: 'b3', symbol: 'VPB', quantity: 100, price: 14_000, totalCost: 1_400_000, costPerShare: 14_000, remainingQty: 100, date: '2026-01-15', feePct: 0 });
+  const portAfterBuy = computePortfolio(buys, sells)[0];
+  assert.equal(portAfterBuy.totalQty, 200);
+  assert.equal(portAfterBuy.totalCost, 2_692_500);
+  assert.equal(portAfterBuy.avgCost, 13_462.5);
+
+  // 3. Bán tiếp 100 cp theo 'average' -> dùng đúng giá TB 13,462.5đ & phần còn lại vẫn giữ nguyên 13,462.5đ
+  const s2 = matchSellOrder('VPB', 100, 15_000, buys, 0, 'average', 0, sells);
+  assert.equal(s2.totalCost, 1_346_250);
+  buys[1].remainingQty -= 100;
+  sells.push({ ...s2, id: 's2', symbol: 'VPB', quantity: 100, price: 15_000, date: '2026-01-20' });
+
+  const portAfter2 = computePortfolio(buys, sells)[0];
+  assert.equal(portAfter2.totalQty, 100);
+  assert.equal(portAfter2.totalCost, 1_346_250);
+  assert.equal(portAfter2.avgCost, 13_462.5);
+
+  // 4. Bán nốt 100 cp cuối -> Tổng vốn bán 3 lần === Tổng vốn mua 3 lần (0đ sai số!)
+  const s3 = matchSellOrder('VPB', 100, 15_000, buys, 0, 'average', 0, sells);
+  assert.equal(s3.totalCost, 1_346_250);
+  const totalBuyCost = buys.reduce((s, b) => s + b.totalCost, 0);
+  const totalSellCost = s1.totalCost + s2.totalCost + s3.totalCost;
+  assert.equal(totalSellCost, totalBuyCost);
+});
+
 if (!process.exitCode) {
   console.log(`\n🎉 All ${passed} portfolio analytics tests passed!`);
 }

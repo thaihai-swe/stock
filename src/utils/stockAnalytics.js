@@ -43,6 +43,44 @@ function getSellOrderCostBasis(s) {
   return Math.max(0, netRev - (Number(s?.profitLoss) || 0));
 }
 
+/**
+ * Tính giá vốn còn lại thực tế của 1 mã cổ phiếu (đồng bộ chuẩn CTCK khi có lệnh bán 'average').
+ * Khi có bán theo 'average', bảo toàn giá vốn: RemainingCost = Sum(Buy.totalCost) - Sum(Sell.totalCost).
+ */
+export function computeSymbolHoldingCost(symbolBuys = [], symbolSells = []) {
+  const holdingQty = symbolBuys.reduce(
+    (sum, b) => sum + (b.remainingQty !== undefined ? Number(b.remainingQty) : Number(b.quantity) || 0),
+    0
+  );
+  if (holdingQty <= 0) return 0;
+
+  const isAverageActive = (symbolSells || []).some(s => (s.matchMethod || s.match_method) === 'average');
+  if (isAverageActive) {
+    const grossBuyCost = symbolBuys.reduce((sum, b) => sum + getBuyOrderCost(b), 0);
+    const closedSellCost = symbolSells.reduce((sum, s) => sum + getSellOrderCostBasis(s), 0);
+    return Math.max(0, Math.round(grossBuyCost - closedSellCost));
+  }
+
+  return Math.round(
+    symbolBuys.reduce((sum, b) => sum + ((Number(b.remainingQty) || 0) * (b.costPerShare ?? b.price ?? 0)), 0)
+  );
+}
+
+/**
+ * Tính tổng giá vốn đang nắm giữ của toàn danh mục (hỗ trợ cả mã chọn lô và mã Moving Weighted Average).
+ */
+export function computeTotalHoldingCost(buyOrders = [], sellOrders = []) {
+  const symbolSet = new Set();
+  buyOrders.forEach(b => b.symbol && symbolSet.add(b.symbol.toUpperCase()));
+  let total = 0;
+  for (const sym of symbolSet) {
+    const symBuys = buyOrders.filter(b => b.symbol?.toUpperCase() === sym);
+    const symSells = (sellOrders || []).filter(s => s.symbol?.toUpperCase() === sym);
+    total += computeSymbolHoldingCost(symBuys, symSells);
+  }
+  return Math.round(total);
+}
+
 function hasMatchingBonusBuyOrder(stockDiv, buys) {
   const divDate = getOrderDateKey(stockDiv?.date);
   const divQty = Number(stockDiv?.quantity) || 0;
@@ -465,9 +503,9 @@ export function computeStockPerformance(buyOrders = [], sellOrders = [], dividen
     const symbolSells = periodSellOrders.filter(s => s.symbol?.toUpperCase() === symbol);
     const symbolDivs = periodDividends.filter(d => d.symbol?.toUpperCase() === symbol);
 
-    // a. Khối lượng và giá vốn đang còn nắm giữ (vị thế mở thực tế)
+    // a. Khối lượng và giá vốn đang còn nắm giữ (vị thế mở thực tế — đồng bộ chuẩn CTCK khi có bán 'average')
     const holdingQty = allSymbolBuys.reduce((sum, b) => sum + (b.remainingQty !== undefined ? b.remainingQty : b.quantity), 0);
-    const holdingCost = allSymbolBuys.reduce((sum, b) => sum + ((b.remainingQty || 0) * (b.costPerShare || b.price)), 0);
+    const holdingCost = computeSymbolHoldingCost(allSymbolBuys, allSymbolSells);
     const avgCost = holdingQty > 0 ? Math.round(holdingCost / holdingQty) : 0;
     const isHolding = holdingQty > 0;
     const status = isHolding ? 'HOLDING' : 'CLOSED';
@@ -647,7 +685,7 @@ export function computeRiskAdjustedRatios(
   fundamentalsMap = {},
   riskFreeRate = DEFAULT_BANK_INTEREST_RATE
 ) {
-  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const holdingCost = computeTotalHoldingCost(buyOrders, sellOrders);
   const portfolioCapital = computePortfolioCapitalMetrics({
     buyOrders,
     sellOrders,
@@ -808,7 +846,7 @@ export function computeOpportunityCost(
   });
 
   // Dùng Vốn thực tối đa (Peak Net Capital) để không tính trùng lãi tiết kiệm khi đảo hàng xoay vòng vốn
-  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const holdingCost = computeTotalHoldingCost(buyOrders, sellOrders);
   const portfolioCapital = computePortfolioCapitalMetrics({
     buyOrders,
     sellOrders,
@@ -903,7 +941,7 @@ export function computeBenchmarkComparison({
   }
 
   // 3. Tính toán vốn thực tối đa toàn danh mục (Peak Net Capital) & P&L thực tế
-  const holdingCost = buyOrders.reduce((sum, b) => sum + ((b.remainingQty || 0) * (b.costPerShare || b.price)), 0);
+  const holdingCost = computeTotalHoldingCost(buyOrders, sellOrders);
   const portfolioCapital = computePortfolioCapitalMetrics({
     buyOrders,
     sellOrders,

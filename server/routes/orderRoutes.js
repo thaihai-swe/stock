@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import {
   getAllData,
   getBuyOrders,
+  getSellOrders,
   addBuyOrder,
   updateBuyOrder,
   deleteBuyOrder,
@@ -102,8 +103,11 @@ router.post('/sell', asyncHandler(async (req, res) => {
   const sellDate = sanitizeDate(date, getTodayString());
 
   const userId = req.user?.id || 'demo';
-  // Tối ưu hóa: Chỉ lấy các lô mua của người dùng thay vì tải toàn bộ database 5 bảng
-  const buyOrders = await getBuyOrders(userId);
+  // Lấy cả buyOrders và sellOrders của user để hỗ trợ chuẩn Moving Weighted Average (CTCK)
+  const [buyOrders, sellOrders] = await Promise.all([
+    getBuyOrders(userId),
+    getSellOrders(userId),
+  ]);
 
   const {
     matchedLots,
@@ -116,7 +120,7 @@ router.post('/sell', asyncHandler(async (req, res) => {
     netRevenue,
     profitLoss,
     profitLossPct,
-  } = matchSellOrder(sym, qty, prc, buyOrders, feePercent, matchMethod, taxPercent);
+  } = matchSellOrder(sym, qty, prc, buyOrders, feePercent, matchMethod, taxPercent, sellOrders);
 
   const sellOrder = {
     id: uuidv4(),

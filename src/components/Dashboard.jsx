@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchFundamentals, fetchPrices, updateCashBalance } from '../utils/api.js';
 import { fmtMoney } from '../utils/format.js';
-import { computePortfolioCapitalMetrics, computeRiskAdjustedRatios } from '../utils/stockAnalytics.js';
+import { computePortfolioCapitalMetrics, computeRiskAdjustedRatios, computeTotalHoldingCost } from '../utils/stockAnalytics.js';
 import DashboardAnalyticsHub from './dashboard/DashboardAnalyticsHub.jsx';
 import DashboardHero from './dashboard/DashboardHero.jsx';
 import DashboardHoldingsTable from './dashboard/DashboardHoldingsTable.jsx';
@@ -68,7 +68,7 @@ export default function Dashboard({
   }
 
   // 1. Tổng quan cơ bản & Vốn thực tối đa toàn danh mục (Peak Net Capital)
-  const holdingCost = buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const holdingCost = useMemo(() => computeTotalHoldingCost(buyOrders, sellOrders), [buyOrders, sellOrders]);
   const portfolioCapital = useMemo(() => {
     return computePortfolioCapitalMetrics({
       buyOrders,

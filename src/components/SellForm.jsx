@@ -127,9 +127,11 @@ export default function SellForm({
       return costA - costB;
     });
 
-    const isAverage = form.matchMethod === 'average';
+    const isAverage = form.matchMethod === 'average' || available.costBasisMethod === 'average';
     const portfolioAvgCost = isAverage && available.totalQty > 0
-      ? available.lots.reduce((sum, l) => sum + l.qty * (l.costPerShare || l.price), 0) / available.totalQty
+      ? (available.avgCost > 0
+          ? available.avgCost
+          : available.lots.reduce((sum, l) => sum + l.qty * (l.costPerShare || l.price), 0) / available.totalQty)
       : 0;
 
     let remaining = requestedQty;

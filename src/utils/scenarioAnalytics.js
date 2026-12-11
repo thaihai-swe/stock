@@ -1,4 +1,4 @@
-import { computePortfolioCapitalMetrics } from './stockAnalytics.js';
+import { computePortfolioCapitalMetrics, computeTotalHoldingCost } from './stockAnalytics.js';
 
 /**
  * 1. ĐÓNG GÓP LỢI NHUẬN THEO THỜI GIAN (THÁNG / QUÝ) & PHÂN RÃ TỪNG MÃ CỔ PHIẾU
@@ -24,7 +24,7 @@ export function computePeriodicProfitContribution({
   granularity = 'month', // 'month' | 'quarter'
   holdingCost = 0,
 } = {}) {
-  const safeHoldingCost = holdingCost || buyOrders.reduce((s, o) => s + ((o.remainingQty || 0) * (o.costPerShare || o.price)), 0);
+  const safeHoldingCost = holdingCost || computeTotalHoldingCost(buyOrders, sellOrders);
   const capitalMetrics = computePortfolioCapitalMetrics({
     buyOrders,
     sellOrders,

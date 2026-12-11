@@ -130,7 +130,7 @@ export async function getAllData(userId = 'demo') {
     }
   }
 
-  const portfolio = computePortfolio(buyOrders);
+  const portfolio = computePortfolio(buyOrders, sellOrders);
 
   return {
     buyOrders,
@@ -170,6 +170,16 @@ export async function getBuyOrders(userId = 'demo') {
     args: [userId],
   });
   return (res.rows || []).map(mapBuyOrder);
+}
+
+// 1e. Lấy danh sách lệnh bán chuyên biệt của người dùng
+export async function getSellOrders(userId = 'demo') {
+  await initDatabase();
+  const res = await db.execute({
+    sql: 'SELECT * FROM sell_orders WHERE user_id = ? ORDER BY date ASC, id ASC;',
+    args: [userId],
+  });
+  return (res.rows || []).map(mapSellOrder);
 }
 
 // 2. Thao tác Lệnh Mua (Buy Orders)
