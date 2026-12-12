@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-11T04:01:58Z",
+    "updatedAt": "2026-12-12T03:54:48Z",
     "source": "Vietstock, HNX, SBV, GICS Vietnam & TradingEconomics",
     "version": "4.0"
   },
@@ -70,7 +70,7 @@
       "equityRiskPremium": 5.04,
       "earningsYield": 9.5,
       "vnCurvature": -0.51,
-      "usCurvature": 0.46,
+      "usCurvature": 0.51,
       "vnMoveFocus": "LONG (Đầu dài 10Y)",
       "favoredSectors": "Luân chuyển cân bằng (Neutral Rotation)"
     },
@@ -120,15 +120,15 @@
         "id": 4,
         "metric": "2Y / 5Y / 10Y Yields (Bộ 3 kỳ hạn TPCP)",
         "vn": "2.45% / 3.20% / 4.46%",
-        "us": "4.65% / 5.02% / 4.93%",
-        "delta": "Spread 10Y: -0.47%",
+        "us": "4.65% / 5.02% / 4.88%",
+        "delta": "Spread 10Y: -0.42%",
         "highlight": "normal"
       },
       {
         "id": 5,
         "metric": "Level / Slope / Curvature (Nelson-Siegel)",
         "vn": "3.37% / +2.01% / -0.51%",
-        "us": "4.87% / +0.28% / +0.46%",
+        "us": "4.85% / +0.23% / +0.51%",
         "delta": "Curv VN: -0.51%",
         "highlight": "normal"
       },
@@ -144,7 +144,7 @@
         "id": 7,
         "metric": "Segmented Slope (Độ dốc phân đoạn)",
         "vn": "2-5Y: +0.75% | 5-10Y: +1.26%",
-        "us": "2-5Y: +0.37% | 5-10Y: -0.09%",
+        "us": "2-5Y: +0.37% | 5-10Y: -0.14%",
         "delta": "10Y-2Y: +2.01%",
         "highlight": "normal"
       },
@@ -152,7 +152,7 @@
         "id": 8,
         "metric": "Curve Stress Score (Điểm căng thẳng đường cong)",
         "vn": "37.6/100 (MID)",
-        "us": "57.5/100 (MID)",
+        "us": "59.8/100 (MID)",
         "delta": "Ngưỡng rủi ro: 75/100",
         "highlight": "normal"
       },
@@ -176,7 +176,7 @@
         "id": 11,
         "metric": "4 Macro Spreads (4 Chênh lệch vĩ mô)",
         "vn": "LiqGap: +1.97% | 10Y-Policy: -0.04%",
-        "us": "Spread10Y: -0.47% | PolicyGap: -0.35%",
+        "us": "Spread10Y: -0.42% | PolicyGap: -0.35%",
         "delta": "Driver: LOCAL STRESS",
         "highlight": "warning"
       },
@@ -233,13 +233,13 @@
   "marketIndex": {
     "symbol": "VNINDEX",
     "name": "Chỉ Số VN-Index",
-    "currentPoint": 1672.03,
-    "prevPoint": 1671.98,
-    "change": 0.05,
-    "changePercent": 0.0,
-    "high": 1673.46,
-    "low": 1661.79,
-    "volume": 479594688,
+    "currentPoint": 1660.1,
+    "prevPoint": 1672.03,
+    "change": -11.93,
+    "changePercent": -0.71,
+    "high": 1673.21,
+    "low": 1655.86,
+    "volume": 613035136,
     "currentPE": 10.53,
     "currentPB": 1.77,
     "historicalMeanPE": 11.49,
@@ -2206,7 +2206,7 @@
       {
         "level": "Cao",
         "title": "Cú Sốc Tỷ Giá Ngoại Vi (External Shock)",
-        "risk": "Tỷ giá USD/VND (25,977) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.47%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
+        "risk": "Tỷ giá USD/VND (25,977) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.42%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
         "color": "text-rose-400 bg-rose-500/10 border-rose-500/30"
       }
     ],
@@ -2299,16 +2299,16 @@
   "macro": {
     "vn10yYield": 4.46,
     "sbvRefinancingRate": 4.5,
-    "us10yYield": 4.93,
+    "us10yYield": 4.88,
     "usdVndRate": 25977.0,
-    "goldWorld": 3667.2,
-    "oilBrent": 88.3,
-    "dxy": 105.65,
-    "sjcGoldBuy": 131.3,
-    "sjcGoldSell": 135.3,
-    "pnjGoldBuy": 126.0,
-    "pnjGoldSell": 131.0,
-    "pnjUpdateDate": "11/12/2026 09:05:52",
+    "goldWorld": 3743.7,
+    "oilBrent": 82.74,
+    "dxy": 105.49,
+    "sjcGoldBuy": 132.0,
+    "sjcGoldSell": 136.0,
+    "pnjGoldBuy": 129.0,
+    "pnjGoldSell": 134.0,
+    "pnjUpdateDate": "12/12/2026 08:58:47",
     "inflationCpi": 5.08,
     "coreInflation": 4.45,
     "interbankOvernight": 6.47,
@@ -2365,25 +2365,25 @@
   },
   "yieldCurveAnalysis": {
     "vn10y": 4.46,
-    "us10y": 4.93,
+    "us10y": 4.88,
     "sbvRefinancingRate": 4.5,
     "longShortSpread": -0.04,
-    "crossCountrySpread": -0.47,
+    "crossCountrySpread": -0.42,
     "inversionWarning": true,
     "recessionLead": false,
     "ycRegime": "Stress",
     "ycRegimeVi": "Căng Thẳng / Nguy Cơ Đảo Ngược Kỳ Hạn",
     "regimeBadge": "bg-rose-500/20 text-rose-400 border-rose-500/30",
     "ycStressIndex": 65.9,
-    "assessment": "Lợi suất TPCP 10Y (4.46%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.04%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.47%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
+    "assessment": "Lợi suất TPCP 10Y (4.46%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.04%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.42%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
   },
   "scenarioMatrix": {
     "base": {
       "name": "Kịch Bản Cơ Sở (Base Case)",
       "probability": 55,
       "badgeColor": "bg-blue-500/20 text-blue-400 border border-blue-500/30",
-      "currentPoint": 1672.03,
-      "vnIndexRange": "1639 - 1731",
+      "currentPoint": 1660.1,
+      "vnIndexRange": "1627 - 1718",
       "conditions": "CPI duy trì quanh 5.1%, PMI mở rộng trên 51 điểm, SBV giữ lãi suất điều hành 4.5%, tỷ giá ổn định trong biên độ quản lý.",
       "sectorBenefit": [
         "Ngân Hàng",
@@ -2400,8 +2400,8 @@
       "name": "Kịch Bản Tích Cực (Bull Case)",
       "probability": 25,
       "badgeColor": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-      "currentPoint": 1672.03,
-      "vnIndexRange": "1714 - 1814",
+      "currentPoint": 1660.1,
+      "vnIndexRange": "1702 - 1801",
       "conditions": "Fed tiếp tục chu kỳ hạ lãi suất, SBV nới lỏng room tín dụng, dòng vốn FDI & khối ngoại quay lại mua ròng, tỷ giá hạ nhiệt.",
       "sectorBenefit": [
         "Chứng Khoán",
@@ -2419,8 +2419,8 @@
       "name": "Kịch Bản Thận Trọng (Bear Case)",
       "probability": 20,
       "badgeColor": "bg-rose-500/20 text-rose-400 border border-rose-500/30",
-      "currentPoint": 1672.03,
-      "vnIndexRange": "1538 - 1630",
+      "currentPoint": 1660.1,
+      "vnIndexRange": "1527 - 1619",
       "conditions": "Lạm phát thế giới và giá dầu tăng vọt, SBV buộc phải hút ròng thanh khoản tiền đồng hoặc tăng lãi suất, USD/VND vượt đỉnh.",
       "sectorBenefit": [
         "Năng Lượng & Dầu Khí",
@@ -2442,7 +2442,7 @@
       "signal": "CAUTION",
       "badge": "bg-amber-500/20 text-amber-300 border border-amber-500/40",
       "severity": "MEDIUM",
-      "trigger": "Tỷ giá USD/VND (25,977) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.47%).",
+      "trigger": "Tỷ giá USD/VND (25,977) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.42%).",
       "impact": "SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng."
     }
   ],
@@ -2467,7 +2467,7 @@
     "signalClarity": 70.0
   },
   "riskAssessment": {
-    "riskScore": 44.7,
+    "riskScore": 44.8,
     "riskBucket": "B2",
     "riskBucketLabel": "Trung Bình (Cần theo dõi cẩn trọng)",
     "riskBucketColor": "text-amber-400",
@@ -2475,7 +2475,7 @@
       "monetary": 36.5,
       "growth": 27.3,
       "price": 64.4,
-      "external": 56.6
+      "external": 57.0
     }
   },
   "sectorRotation": [
@@ -2818,19 +2818,19 @@
     }
   },
   "goldAdvisor": {
-    "worldConvertedVnd": 114853946,
-    "worldPriceUsd": 3667.2,
-    "spreadPct": 17.8,
-    "sjcSpreadPct": 17.8,
-    "pnjSpreadPct": 14.06,
-    "sjcBuy": 131.3,
-    "sjcSell": 135.3,
-    "pnjBuy": 126.0,
-    "pnjSell": 131.0,
-    "updatedAt": "11/12/2026 09:05:52",
+    "worldConvertedVnd": 117249868,
+    "worldPriceUsd": 3743.7,
+    "spreadPct": 15.99,
+    "sjcSpreadPct": 15.99,
+    "pnjSpreadPct": 14.29,
+    "sjcBuy": 132.0,
+    "sjcSell": 136.0,
+    "pnjBuy": 129.0,
+    "pnjSell": 134.0,
+    "updatedAt": "12/12/2026 08:58:47",
     "action": "MUA PHÒNG THỦ",
     "sizeHint": "5-10% danh mục",
-    "reason": "Chênh lệch SJC vs Thế giới rất lớn (17.8%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
+    "reason": "Chênh lệch SJC vs Thế giới rất lớn (15.99%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
   },
   "tradingEconomics": {
     "_meta": {
@@ -3976,7 +3976,7 @@
   },
   "marketValuationHistory": {
     "_meta": {
-      "updatedAt": "2026-12-11T04:02:00.401612",
+      "updatedAt": "2026-12-12T03:54:50.732616",
       "sheetId": "1TdXzsXN_bMQKHLN0Zqc8t4lS-59us02Btr_SLc0AgpQ",
       "source": "Google Sheets (Simply Wall St Vietnam)",
       "periods": [
