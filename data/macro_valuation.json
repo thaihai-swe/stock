@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-16T04:54:34Z",
+    "updatedAt": "2026-12-16T20:07:03Z",
     "source": "Vietstock, HNX, SBV, GICS Vietnam & TradingEconomics",
     "version": "4.0"
   },
@@ -70,7 +70,7 @@
       "equityRiskPremium": 5.05,
       "earningsYield": 9.5,
       "vnCurvature": -0.5,
-      "usCurvature": 0.55,
+      "usCurvature": 0.5,
       "vnMoveFocus": "LONG (Đầu dài 10Y)",
       "favoredSectors": "Luân chuyển cân bằng (Neutral Rotation)"
     },
@@ -120,15 +120,15 @@
         "id": 4,
         "metric": "2Y / 5Y / 10Y Yields (Bộ 3 kỳ hạn TPCP)",
         "vn": "2.45% / 3.20% / 4.45%",
-        "us": "4.65% / 5.02% / 4.84%",
-        "delta": "Spread 10Y: -0.39%",
+        "us": "4.65% / 5.02% / 4.89%",
+        "delta": "Spread 10Y: -0.44%",
         "highlight": "normal"
       },
       {
         "id": 5,
         "metric": "Level / Slope / Curvature (Nelson-Siegel)",
         "vn": "3.37% / +2.00% / -0.50%",
-        "us": "4.84% / +0.19% / +0.55%",
+        "us": "4.85% / +0.24% / +0.50%",
         "delta": "Curv VN: -0.50%",
         "highlight": "normal"
       },
@@ -144,7 +144,7 @@
         "id": 7,
         "metric": "Segmented Slope (Độ dốc phân đoạn)",
         "vn": "2-5Y: +0.75% | 5-10Y: +1.25%",
-        "us": "2-5Y: +0.37% | 5-10Y: -0.18%",
+        "us": "2-5Y: +0.37% | 5-10Y: -0.13%",
         "delta": "10Y-2Y: +2.00%",
         "highlight": "normal"
       },
@@ -152,7 +152,7 @@
         "id": 8,
         "metric": "Curve Stress Score (Điểm căng thẳng đường cong)",
         "vn": "37.5/100 (MID)",
-        "us": "61.5/100 (MID)",
+        "us": "59.3/100 (MID)",
         "delta": "Ngưỡng rủi ro: 75/100",
         "highlight": "normal"
       },
@@ -176,7 +176,7 @@
         "id": 11,
         "metric": "4 Macro Spreads (4 Chênh lệch vĩ mô)",
         "vn": "LiqGap: +1.97% | 10Y-Policy: -0.05%",
-        "us": "Spread10Y: -0.39% | PolicyGap: -0.35%",
+        "us": "Spread10Y: -0.44% | PolicyGap: -0.35%",
         "delta": "Driver: LOCAL STRESS",
         "highlight": "warning"
       },
@@ -192,7 +192,7 @@
         "id": 13,
         "metric": "Funding Dynamics (Động lực thanh khoản hệ thống)",
         "vn": "Thanh khoản dồi dào | Gap: +1.97%",
-        "us": "Spread 2Y: -2.20% | USD/VND: 26,045",
+        "us": "Spread 2Y: -2.20% | USD/VND: 26,062",
         "delta": "LOCAL STRESS",
         "highlight": "normal"
       },
@@ -233,13 +233,13 @@
   "marketIndex": {
     "symbol": "VNINDEX",
     "name": "Chỉ Số VN-Index",
-    "currentPoint": 1659.18,
-    "prevPoint": 1662.02,
-    "change": -2.84,
-    "changePercent": -0.17,
-    "high": 1665.98,
-    "low": 1652.12,
-    "volume": 684395200,
+    "currentPoint": 1657.6,
+    "prevPoint": 1659.18,
+    "change": -1.58,
+    "changePercent": -0.1,
+    "high": 1666.92,
+    "low": 1647.82,
+    "volume": 553489984,
     "currentPE": 10.53,
     "currentPB": 1.77,
     "historicalMeanPE": 11.49,
@@ -2188,7 +2188,7 @@
       {
         "level": "Rất cao",
         "title": "Áp Lực Tỷ Giá USD/VND & Can Thiệp Tiền Tệ",
-        "risk": "Tỷ giá USD/VND neo cao ở mức 26,045 đ/USD, gây áp lực lên thanh khoản tiền đồng và kích hoạt khối ngoại bán ròng.",
+        "risk": "Tỷ giá USD/VND neo cao ở mức 26,062 đ/USD, gây áp lực lên thanh khoản tiền đồng và kích hoạt khối ngoại bán ròng.",
         "color": "text-rose-400 bg-rose-500/10 border-rose-500/30"
       },
       {
@@ -2206,7 +2206,7 @@
       {
         "level": "Cao",
         "title": "Cú Sốc Tỷ Giá Ngoại Vi (External Shock)",
-        "risk": "Tỷ giá USD/VND (26,045) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.39%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
+        "risk": "Tỷ giá USD/VND (26,062) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.44%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
         "color": "text-rose-400 bg-rose-500/10 border-rose-500/30"
       }
     ],
@@ -2238,7 +2238,7 @@
     ],
     "keyTakeaways": [
       "⭐ Insight Tổng Hợp: Kinh tế Việt Nam đang trong pha 'Mở Rộng Tăng Trưởng' với điểm rủi ro vĩ mô 45/100. P/E thị trường 10.53x phản ánh vùng định giá hấp dẫn cho chu kỳ đầu tư mới.",
-      "Rủi ro lớn nhất: Căng thẳng tỷ giá USD/VND (26,045) và thanh khoản liên ngân hàng (6.47%) đòi hỏi kiểm soát chặt chẽ tỷ trọng đòn bẩy margin.",
+      "Rủi ro lớn nhất: Căng thẳng tỷ giá USD/VND (26,062) và thanh khoản liên ngân hàng (6.47%) đòi hỏi kiểm soát chặt chẽ tỷ trọng đòn bẩy margin.",
       "Cơ hội lớn nhất: Ưu tiên tích lũy cổ phiếu giá trị, tập trung vào nhóm cổ phiếu hưởng lợi vĩ mô (Ngân hàng, Chứng khoán, Công nghệ) và nhóm định giá rẻ vượt trội (VN Diamond, VN Midcap)."
     ]
   },
@@ -2299,16 +2299,16 @@
   "macro": {
     "vn10yYield": 4.45,
     "sbvRefinancingRate": 4.5,
-    "us10yYield": 4.84,
-    "usdVndRate": 26045.0,
-    "goldWorld": 3706.3,
-    "oilBrent": 82.43,
-    "dxy": 106.01,
+    "us10yYield": 4.89,
+    "usdVndRate": 26062.0,
+    "goldWorld": 3662.9,
+    "oilBrent": 84.84,
+    "dxy": 106.62,
     "sjcGoldBuy": 131.5,
     "sjcGoldSell": 135.5,
-    "pnjGoldBuy": 125.5,
-    "pnjGoldSell": 130.5,
-    "pnjUpdateDate": "16/12/2026 09:03:12",
+    "pnjGoldBuy": 125.0,
+    "pnjGoldSell": 130.0,
+    "pnjUpdateDate": "16/12/2026 13:50:31",
     "inflationCpi": 5.08,
     "coreInflation": 4.45,
     "interbankOvernight": 6.47,
@@ -2365,25 +2365,25 @@
   },
   "yieldCurveAnalysis": {
     "vn10y": 4.45,
-    "us10y": 4.84,
+    "us10y": 4.89,
     "sbvRefinancingRate": 4.5,
     "longShortSpread": -0.05,
-    "crossCountrySpread": -0.39,
+    "crossCountrySpread": -0.44,
     "inversionWarning": true,
     "recessionLead": false,
     "ycRegime": "Stress",
     "ycRegimeVi": "Căng Thẳng / Nguy Cơ Đảo Ngược Kỳ Hạn",
     "regimeBadge": "bg-rose-500/20 text-rose-400 border-rose-500/30",
     "ycStressIndex": 66.0,
-    "assessment": "Lợi suất TPCP 10Y (4.45%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.05%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.39%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
+    "assessment": "Lợi suất TPCP 10Y (4.45%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.05%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.44%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
   },
   "scenarioMatrix": {
     "base": {
       "name": "Kịch Bản Cơ Sở (Base Case)",
       "probability": 55,
       "badgeColor": "bg-blue-500/20 text-blue-400 border border-blue-500/30",
-      "currentPoint": 1659.18,
-      "vnIndexRange": "1626 - 1717",
+      "currentPoint": 1657.6,
+      "vnIndexRange": "1624 - 1716",
       "conditions": "CPI duy trì quanh 5.1%, PMI mở rộng trên 51 điểm, SBV giữ lãi suất điều hành 4.5%, tỷ giá ổn định trong biên độ quản lý.",
       "sectorBenefit": [
         "Ngân Hàng",
@@ -2400,8 +2400,8 @@
       "name": "Kịch Bản Tích Cực (Bull Case)",
       "probability": 25,
       "badgeColor": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-      "currentPoint": 1659.18,
-      "vnIndexRange": "1701 - 1800",
+      "currentPoint": 1657.6,
+      "vnIndexRange": "1699 - 1798",
       "conditions": "Fed tiếp tục chu kỳ hạ lãi suất, SBV nới lỏng room tín dụng, dòng vốn FDI & khối ngoại quay lại mua ròng, tỷ giá hạ nhiệt.",
       "sectorBenefit": [
         "Chứng Khoán",
@@ -2419,8 +2419,8 @@
       "name": "Kịch Bản Thận Trọng (Bear Case)",
       "probability": 20,
       "badgeColor": "bg-rose-500/20 text-rose-400 border border-rose-500/30",
-      "currentPoint": 1659.18,
-      "vnIndexRange": "1526 - 1618",
+      "currentPoint": 1657.6,
+      "vnIndexRange": "1525 - 1616",
       "conditions": "Lạm phát thế giới và giá dầu tăng vọt, SBV buộc phải hút ròng thanh khoản tiền đồng hoặc tăng lãi suất, USD/VND vượt đỉnh.",
       "sectorBenefit": [
         "Năng Lượng & Dầu Khí",
@@ -2442,16 +2442,16 @@
       "signal": "CAUTION",
       "badge": "bg-amber-500/20 text-amber-300 border border-amber-500/40",
       "severity": "MEDIUM",
-      "trigger": "Tỷ giá USD/VND (26,045) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.39%).",
+      "trigger": "Tỷ giá USD/VND (26,062) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.44%).",
       "impact": "SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng."
     }
   ],
   "hasActiveTailRisk": true,
   "criticalTailRiskCount": 0,
   "leadLagDivergence": {
-    "leadingPct": 58.7,
+    "leadingPct": 58.9,
     "laggingPct": 40.1,
-    "divergence": 18.6,
+    "divergence": 18.8,
     "signal": "⚠️ LEADING WARNS",
     "signalVi": "Chỉ Báo Sớm Báo Động (Leading Warns)",
     "badge": "bg-amber-500/20 text-amber-300 border border-amber-500/40",
@@ -2475,7 +2475,7 @@
       "monetary": 36.5,
       "growth": 27.4,
       "price": 64.4,
-      "external": 57.9
+      "external": 57.7
     }
   },
   "sectorRotation": [
@@ -2733,7 +2733,7 @@
       {
         "key": "fx",
         "name": "Tỷ Giá USD/VND",
-        "val": "26,045",
+        "val": "26,062",
         "status": "bearish",
         "lead": "Tỷ giá ổn định giảm áp lực can thiệp hút ròng của Ngân hàng Nhà nước."
       },
@@ -2818,19 +2818,19 @@
     }
   },
   "goldAdvisor": {
-    "worldConvertedVnd": 116382387,
-    "worldPriceUsd": 3706.3,
-    "spreadPct": 16.43,
-    "sjcSpreadPct": 16.43,
-    "pnjSpreadPct": 12.13,
+    "worldConvertedVnd": 115094649,
+    "worldPriceUsd": 3662.9,
+    "spreadPct": 17.73,
+    "sjcSpreadPct": 17.73,
+    "pnjSpreadPct": 12.95,
     "sjcBuy": 131.5,
     "sjcSell": 135.5,
-    "pnjBuy": 125.5,
-    "pnjSell": 130.5,
-    "updatedAt": "16/12/2026 09:03:12",
+    "pnjBuy": 125.0,
+    "pnjSell": 130.0,
+    "updatedAt": "16/12/2026 13:50:31",
     "action": "MUA PHÒNG THỦ",
     "sizeHint": "5-10% danh mục",
-    "reason": "Chênh lệch SJC vs Thế giới rất lớn (16.43%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
+    "reason": "Chênh lệch SJC vs Thế giới rất lớn (17.73%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
   },
   "tradingEconomics": {
     "_meta": {
@@ -3976,7 +3976,7 @@
   },
   "marketValuationHistory": {
     "_meta": {
-      "updatedAt": "2026-12-16T04:54:35.992444",
+      "updatedAt": "2026-12-16T20:07:05.115480",
       "sheetId": "1TdXzsXN_bMQKHLN0Zqc8t4lS-59us02Btr_SLc0AgpQ",
       "source": "Google Sheets (Simply Wall St Vietnam)",
       "periods": [
