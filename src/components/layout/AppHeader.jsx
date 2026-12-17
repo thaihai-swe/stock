@@ -40,7 +40,9 @@ export default function AppHeader({
           >
             <span className="text-2xl drop-shadow-2xs">📈</span>
             <div className="leading-tight">
-              <span className="font-extrabold text-slate-800 dark:text-white text-base sm:text-lg tracking-tight block" />
+              <span className="font-extrabold text-slate-800 dark:text-white text-sm sm:text-base tracking-tight block">
+                Stock Manager
+              </span>
             </div>
           </div>
 
@@ -72,6 +74,21 @@ export default function AppHeader({
               onCloneDemo={onCloneDemo}
               isCloning={isCloning}
             />
+
+            <button
+              type="button"
+              onClick={() => onSwitchTab('settings')}
+              onMouseEnter={() => onPrefetchTab('settings')}
+              className={`w-9 h-9 flex items-center justify-center rounded-xl transition-colors cursor-pointer text-base ${
+                activeTab === 'settings'
+                  ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60'
+                  : 'text-gray-500 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-slate-800'
+              }`}
+              title="Cài đặt hệ thống, dữ liệu & sao lưu"
+              aria-label="Cài đặt hệ thống"
+            >
+              ⚙️
+            </button>
 
             <button
               type="button"
@@ -111,6 +128,7 @@ export default function AppHeader({
           {tabs.map((t, idx) => {
             const prevTab = tabs[idx - 1];
             const showDivider = prevTab && prevTab.group !== t.group;
+            const isTabActive = activeTab === t.id || (t.id === 'market' && activeTab === 'macro');
             return (
               <Fragment key={t.id}>
                 {showDivider && (
@@ -121,7 +139,7 @@ export default function AppHeader({
                   onMouseEnter={() => onPrefetchTab(t.id)}
                   onTouchStart={() => onPrefetchTab(t.id)}
                   className={`px-3 py-2.5 text-xs font-semibold border-b-2 transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                    activeTab === t.id
+                    isTabActive
                       ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 rounded-t-lg'
                       : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-50/80 dark:hover:bg-slate-800/60 rounded-t-lg'
                   }`}
@@ -132,17 +150,6 @@ export default function AppHeader({
               </Fragment>
             );
           })}
-
-          <div className="h-4 w-px bg-gray-200 dark:bg-slate-700 mx-1 shrink-0 select-none self-center" />
-          <button
-            type="button"
-            onClick={onOpenDrawer}
-            className="px-3 py-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40 rounded-t-lg transition flex items-center gap-1.5 shrink-0 border-b-2 border-transparent cursor-pointer ml-0.5"
-            title="Xem toàn bộ tính năng được phân nhóm"
-          >
-            <span className="text-sm">📑</span>
-            <span>Tất Cả</span>
-          </button>
         </nav>
       </div>
     </header>

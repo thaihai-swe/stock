@@ -53,8 +53,8 @@ const WORKSPACES = [
     id: 'valuation-models',
     label: '1. Định Giá & Quyết Định',
     icon: '🎯',
-    badge: '9 Công Cụ',
-    desc: 'AI Executive Summary, 7 Vùng Giá, Sandbox Giả Định, 6 Triết Lý Đầu Tư, 7 Bẫy, Bands 5Y, DCF, Giải Phẫu Toán & FinVal Lab',
+    badge: '6 Công Cụ',
+    desc: 'AI Summary, 7 Vùng Giá & Bẫy, Phòng Thí Nghiệm (Sandbox · DCF · FinVal), 6 Triết Lý, Bands 5Y & Giải Phẫu Toán',
   },
   {
     id: 'financial-statements',
@@ -67,8 +67,8 @@ const WORKSPACES = [
     id: 'forensics-health',
     label: '3. Pháp Y BCTC & Sức Khỏe',
     icon: '🛡️',
-    badge: 'Kiểm Toán',
-    desc: 'Beneish M-Score, Sloan Accruals, Chất Lượng Lợi Nhuận, Điểm Uốn FCF & Sức Khỏe',
+    badge: '4 Công Cụ',
+    desc: 'Pháp Y Beneish & Chất Lượng LN Sloan, Sức Khỏe Tài Chính, Cổ Tức FCF & Cổ Đông',
   },
   {
     id: 'market-dynamics',
@@ -83,14 +83,11 @@ const WORKSPACES = [
 const WORKSPACE_CARDS = {
   'valuation-models': [
     { id: 'card-ai-summary', label: 'AI Summary', icon: '⚡' },
-    { id: 'card-seven-zones', label: '7 Vùng Giá', icon: '🎯' },
-    { id: 'card-sandbox', label: 'Sandbox', icon: '🧪' },
+    { id: 'card-seven-zones', label: '7 Vùng & Bẫy', icon: '🎯' },
+    { id: 'card-valuation-lab', label: 'Sandbox · DCF · Lab', icon: '🧪' },
     { id: 'card-philosophies', label: '6 Triết Lý', icon: '📜' },
-    { id: 'card-traps', label: '7 Bẫy Định Giá', icon: '⚠️' },
     { id: 'card-bands', label: 'PE/PB Bands', icon: '📊' },
     { id: 'card-formulas', label: 'Giải Phẫu Toán', icon: '🧮' },
-    { id: 'card-dcf', label: 'Mô Hình DCF', icon: '💰' },
-    { id: 'card-finval', label: 'FinVal Lab', icon: '🔬' },
   ],
   'financial-statements': [
     { id: 'card-statements', label: '3 BCTC VAS', icon: '📑' },
@@ -100,8 +97,7 @@ const WORKSPACE_CARDS = {
     { id: 'card-industry', label: 'Đặc Thù Ngành', icon: '🏭' },
   ],
   'forensics-health': [
-    { id: 'card-forensics', label: 'Pháp Y BCTC', icon: '🕵️' },
-    { id: 'card-quality-earnings', label: 'Chất Lượng LN', icon: '💎' },
+    { id: 'card-forensics', label: 'Pháp Y & CL LN', icon: '🕵️' },
     { id: 'card-health', label: 'Sức Khỏe TC', icon: '🏥' },
     { id: 'card-dividend', label: 'Cổ Tức FCF', icon: '💵' },
     { id: 'card-shareholders', label: 'Cổ Đông & Sự Kiện', icon: '👥' },
@@ -137,12 +133,16 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
   const [financialPeriod, setFinancialPeriod] = useState('quarterly'); // 'quarterly' | 'yearly' | 'ttm'
   const [financialTab, setFinancialTab] = useState('income'); // 'income' | 'balance' | 'cashflow'
 
-  // ── STATE RAW JSON INSPECTOR ──
+  // ── STATE RAW JSON INSPECTOR & GỘP TAB NỘI BỘ ──
   const [inspectorType, setInspectorType] = useState('fundamentals');
   const [rawJsonContent, setRawJsonContent] = useState('');
   const [rawJsonPath, setRawJsonPath] = useState('');
   const [copied, setCopied] = useState(false);
   const [jsonSearchTerm, setJsonSearchTerm] = useState('');
+  const [showDevJson, setShowDevJson] = useState(false);
+  const [zonesSubTab, setZonesSubTab] = useState('zones'); // 'zones' | 'traps'
+  const [labSubTab, setLabSubTab] = useState('sandbox'); // 'sandbox' | 'dcf' | 'finval'
+  const [forensicSubTab, setForensicSubTab] = useState('forensics'); // 'forensics' | 'quality'
 
   // ── STATE LOADING & SYNC ──
   const [loading, setLoading] = useState(true);
@@ -158,9 +158,10 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
   // Ghi nhớ trạng thái thu gọn thẻ & chế độ xem (1 cột / 2 cột)
   const [collapsedCards, setCollapsedCards] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('valuation_collapsed_cards') || '{}');
+      const saved = JSON.parse(localStorage.getItem('valuation_collapsed_cards') || 'null');
+      return saved || { 'card-formulas': true };
     } catch {
-      return {};
+      return { 'card-formulas': true };
     }
   });
 
@@ -522,48 +523,154 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
             />
           </ValuationCardContainer>
 
-          {/* Card 2: Bản đồ 7 Vùng Định Giá & Khung Quyết Định 3 Tầng */}
+          {/* Card 2: Gộp Bản đồ 7 Vùng Định Giá & Bộ Quét 7 Bẫy Định Giá */}
           <ValuationCardContainer
             id="card-seven-zones"
-            title="Bản Đồ 7 Vùng Định Giá & Khung Quyết Định 3 Tầng"
+            title="7 Vùng Định Giá & Quét 7 Bẫy Rủi Ro"
             icon="🎯"
-            badge="Graham & Dynamic Bands"
+            badge={
+              (currentStock.valuation?.valuationTraps?.triggeredCount || 0) === 0
+                ? '0/7 Bẫy'
+                : `${currentStock.valuation?.valuationTraps?.triggeredCount}/7 Bẫy`
+            }
             isCollapsed={!!collapsedCards['card-seven-zones']}
             onToggleCollapse={() => handleToggleCollapse('card-seven-zones')}
-            teaserContent={`Vị thế hiện tại: ${currentStock.valuation?.valuationRatingText || 'Vùng Hợp Lý'} · Biên an toàn MoS: ${currentStock.valuation?.marginOfSafetyFairValue != null ? `${currentStock.valuation.marginOfSafetyFairValue}%` : '—'}`}
+            teaserContent={`Vị thế: ${currentStock.valuation?.valuationRatingText || 'Vùng Hợp Lý'} · MoS: ${currentStock.valuation?.marginOfSafetyFairValue != null ? `${currentStock.valuation.marginOfSafetyFairValue}%` : '—'}`}
           >
-            <ValuationSevenZonesCard
-              sevenPriceZones={
-                currentStock.valuation?.sevenPriceZones ||
-                financials?.valuationMultiples?.sevenPriceZones
-              }
-              threeLayerDecision={
-                currentStock.valuation?.threeLayerDecision ||
-                financials?.valuationMultiples?.threeLayerDecision
-              }
-              currentPrice={currentStock.close}
-              symbol={selectedSymbol}
-            />
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+                <button
+                  type="button"
+                  onClick={() => setZonesSubTab('zones')}
+                  className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                    zonesSubTab === 'zones'
+                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  7 Vùng Giá &amp; Quyết Định 3 Tầng
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZonesSubTab('traps')}
+                  className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                    zonesSubTab === 'traps'
+                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  Bộ Quét 7 Bẫy Định Giá ({currentStock.valuation?.valuationTraps?.triggeredCount || 0}/7)
+                </button>
+              </div>
+
+              {zonesSubTab === 'zones' ? (
+                <ValuationSevenZonesCard
+                  sevenPriceZones={
+                    currentStock.valuation?.sevenPriceZones ||
+                    financials?.valuationMultiples?.sevenPriceZones
+                  }
+                  threeLayerDecision={
+                    currentStock.valuation?.threeLayerDecision ||
+                    financials?.valuationMultiples?.threeLayerDecision
+                  }
+                  currentPrice={currentStock.close}
+                  symbol={selectedSymbol}
+                />
+              ) : (
+                <ValuationTrapsCard
+                  valuationTraps={
+                    currentStock.valuation?.valuationTraps ||
+                    financials?.valuationMultiples?.valuationTraps
+                  }
+                  symbol={selectedSymbol}
+                  aiAuditComment={
+                    financials?.forensicAnalysis?.aiAuditComment ||
+                    financials?.aiAuditComment ||
+                    currentStock?.valuation?.forensicAnalysis?.aiAuditComment
+                  }
+                />
+              )}
+            </div>
           </ValuationCardContainer>
 
-          {/* Card 3: Phòng Thí Nghiệm Giả Định Định Giá (Interactive Valuation Sandbox) */}
+          {/* Card 3: Gộp Phòng Thí Nghiệm Định Giá (Sandbox · DCF · FinVal Lab) */}
           <ValuationCardContainer
-            id="card-sandbox"
-            title="Phòng Thí Nghiệm Giả Định Định Giá (Valuation Sandbox)"
+            id="card-valuation-lab"
+            title="Phòng Thí Nghiệm Định Giá (Sandbox · DCF · FinVal Lab)"
             icon="🧪"
-            badge="Mô Phỏng Trực Tiếp"
-            isCollapsed={!!collapsedCards['card-sandbox']}
-            onToggleCollapse={() => handleToggleCollapse('card-sandbox')}
+            badge="Mô Phỏng & Độ Nhạy"
+            isCollapsed={!!collapsedCards['card-valuation-lab']}
+            onToggleCollapse={() => handleToggleCollapse('card-valuation-lab')}
             className={viewMode === 'grid' ? 'xl:col-span-2' : ''}
-            teaserContent="Thử nghiệm điều chỉnh WACC, Terminal Growth, Target P/E và Net Margin tức thời"
+            teaserContent="Điều chỉnh giả định WACC/P/E, ma trận độ nhạy DCF 3 kịch bản và đối chiếu 20+ chỉ tiêu FinVal vs SMA 5Y"
           >
-            <InteractiveValuationSandboxCard
-              valuation={currentStock?.valuation || financials?.valuationMultiples}
-              currentStock={currentStock}
-              financials={financials}
-              currentPrice={currentStock?.close}
-              symbol={selectedSymbol}
-            />
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => setLabSubTab('sandbox')}
+                  className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                    labSubTab === 'sandbox'
+                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  Sandbox Giả Định
+                </button>
+                {financials?.dcfAnalysis && (
+                  <button
+                    type="button"
+                    onClick={() => setLabSubTab('dcf')}
+                    className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                      labSubTab === 'dcf'
+                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    Mô Hình DCF &amp; Độ Nhạy
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLabSubTab('finval')}
+                  className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                    labSubTab === 'finval'
+                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  FinVal Lab (20+ Chỉ Tiêu vs 5Y)
+                </button>
+              </div>
+
+              {labSubTab === 'sandbox' && (
+                <InteractiveValuationSandboxCard
+                  valuation={currentStock?.valuation || financials?.valuationMultiples}
+                  currentStock={currentStock}
+                  financials={financials}
+                  currentPrice={currentStock?.close}
+                  symbol={selectedSymbol}
+                />
+              )}
+              {labSubTab === 'dcf' && financials?.dcfAnalysis && (
+                <DcfValuationCard
+                  dcfAnalysis={financials.dcfAnalysis}
+                  currentPrice={currentStock?.close}
+                  symbol={selectedSymbol}
+                />
+              )}
+              {labSubTab === 'finval' && (
+                <FinValLabCard
+                  finvalLab={
+                    financials?.valuationMultiples?.finvalLab ||
+                    currentStock?.valuation?.finvalLab
+                  }
+                  symbol={selectedSymbol}
+                  financials={financials}
+                  currentStock={currentStock}
+                />
+              )}
+            </div>
           </ValuationCardContainer>
 
           {/* Card 4: Thẩm Định Cổ Phiếu Theo 6 Triết Lý Đầu Tư Kinh Điển */}
@@ -584,35 +691,7 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
             />
           </ValuationCardContainer>
 
-          {/* Card 5: Bộ Quét 7 Bẫy Định Giá & Bộ Lọc Giá Rẻ Giả Tạo */}
-          <ValuationCardContainer
-            id="card-traps"
-            title="Bộ Quét 7 Bẫy Định Giá & Bộ Lọc Giá Rẻ Giả Tạo"
-            icon="⚠️"
-            badge="Bộ Lọc Rủi Ro"
-            isCollapsed={!!collapsedCards['card-traps']}
-            onToggleCollapse={() => handleToggleCollapse('card-traps')}
-            teaserContent={
-              (currentStock.valuation?.valuationTraps?.triggeredCount || 0) === 0
-                ? '🛡️ 0/7 Bẫy Kích Hoạt — Báo cáo minh bạch, an toàn cao'
-                : `⚠️ Phát hiện ${currentStock.valuation?.valuationTraps?.triggeredCount} bẫy tiềm ẩn cần lưu ý`
-            }
-          >
-            <ValuationTrapsCard
-              valuationTraps={
-                currentStock.valuation?.valuationTraps ||
-                financials?.valuationMultiples?.valuationTraps
-              }
-              symbol={selectedSymbol}
-              aiAuditComment={
-                financials?.forensicAnalysis?.aiAuditComment ||
-                financials?.aiAuditComment ||
-                currentStock?.valuation?.forensicAnalysis?.aiAuditComment
-              }
-            />
-          </ValuationCardContainer>
-
-          {/* Card 6: Dải Băng Phân Vị Lịch Sử 5 Năm P/E & P/B */}
+          {/* Card 5: Dải Băng Phân Vị Lịch Sử 5 Năm P/E & P/B */}
           <ValuationCardContainer
             id="card-bands"
             title="Dải Băng Phân Vị Lịch Sử 5 Năm P/E & P/B (P25 - P50 - P75)"
@@ -642,7 +721,7 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
             />
           </ValuationCardContainer>
 
-          {/* Card 7: Giải Phẫu Công Thức Toán & Từng Bước Thế Số BCTC */}
+          {/* Card 6: Giải Phẫu Công Thức Toán & Từng Bước Thế Số BCTC (Mặc định thu gọn) */}
           <ValuationCardContainer
             id="card-formulas"
             title="Giải Phẫu Công Thức Toán & Từng Bước Thế Số BCTC"
@@ -657,47 +736,6 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
               financials={financials}
               currentPrice={currentStock?.close}
               symbol={selectedSymbol}
-            />
-          </ValuationCardContainer>
-
-          {/* Card 8: Mô Hình DCF & Ma Trận Độ Nhạy Cảm */}
-          {financials?.dcfAnalysis && (
-            <ValuationCardContainer
-              id="card-dcf"
-              title="Mô Hình Chiết Khấu Dòng Tiền DCF & Ma Trận Độ Nhạy"
-              icon="💰"
-              badge="Dòng Tiền Tự Do"
-              isCollapsed={!!collapsedCards['card-dcf']}
-              onToggleCollapse={() => handleToggleCollapse('card-dcf')}
-              teaserContent={`DCF Kịch Bản Base: ${formatVND(financials.dcfAnalysis?.baseCase?.fairValue)} · Chiết khấu WACC: ${financials.dcfAnalysis?.wacc || 11.5}%`}
-            >
-              <DcfValuationCard
-                dcfAnalysis={financials.dcfAnalysis}
-                currentPrice={currentStock?.close}
-                symbol={selectedSymbol}
-              />
-            </ValuationCardContainer>
-          )}
-
-          {/* Card 9: Phòng Thí Nghiệm Định Giá FinVal Lab (20+ Chỉ Tiêu vs SMA 5Y) */}
-          <ValuationCardContainer
-            id="card-finval"
-            title="Phòng Thí Nghiệm Tài Chính FinVal Lab (20+ Chỉ Tiêu vs SMA 5Y)"
-            icon="🔬"
-            badge="Thống Kê Định Lượng"
-            isCollapsed={!!collapsedCards['card-finval']}
-            onToggleCollapse={() => handleToggleCollapse('card-finval')}
-            className={viewMode === 'grid' ? 'xl:col-span-2' : ''}
-            teaserContent="Đối chiếu toàn diện 20+ chỉ tiêu tài chính và định giá hiện tại so với trung bình 5 năm"
-          >
-            <FinValLabCard
-              finvalLab={
-                financials?.valuationMultiples?.finvalLab ||
-                currentStock?.valuation?.finvalLab
-              }
-              symbol={selectedSymbol}
-              financials={financials}
-              currentStock={currentStock}
             />
           </ValuationCardContainer>
         </div>
@@ -828,40 +866,56 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
       {/* 🛡️ KHÔNG GIAN 3: PHÁP Y BCTC, SỨC KHỎE & DÒNG TIỀN */}
       {activeWorkspace === 'forensics-health' && (
         <div className={cardsContainerClass}>
-          {/* Card 1: Pháp Y BCTC Beneish M-Score, Magic Formula */}
+          {/* Card 1: Gộp Pháp Y BCTC (Beneish M-Score) & Chất Lượng Lợi Nhuận (Sloan) */}
           {financials && (
             <ValuationCardContainer
               id="card-forensics"
-              title="Pháp Y BCTC: Beneish M-Score, Magic Formula & FCF Inflection"
+              title="Pháp Y BCTC & Chất Lượng Lợi Nhuận (Beneish · Sloan · Magic Formula)"
               icon="🕵️"
-              badge="Pháp Y BCTC"
+              badge="Kiểm Toán BCTC"
               isCollapsed={!!collapsedCards['card-forensics']}
               onToggleCollapse={() => handleToggleCollapse('card-forensics')}
-              teaserContent={`Beneish M-Score: ${financials.beneishMScore?.score != null ? financials.beneishMScore.score : '-2.85'} (${financials.beneishMScore?.score < -2.22 ? '✅ Không phát hiện gian lận' : 'Cần cẩn trọng'}) · Greenblatt ROC`}
+              teaserContent={`Beneish M-Score: ${financials.beneishMScore?.score != null ? financials.beneishMScore.score : '-2.85'} · Sloan Accrual: ${financials.forensicAnalysis?.sloanRatio != null ? `${financials.forensicAnalysis.sloanRatio}%` : 'Tốt'}`}
             >
-              <ForensicAccountingCard
-                financials={financials}
-                stockItem={currentStock}
-              />
-            </ValuationCardContainer>
-          )}
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setForensicSubTab('forensics')}
+                    className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                      forensicSubTab === 'forensics'
+                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    Beneish M-Score &amp; Magic Formula
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setForensicSubTab('quality')}
+                    className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+                      forensicSubTab === 'quality'
+                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    Chất Lượng Lợi Nhuận &amp; Sloan Accruals
+                  </button>
+                </div>
 
-          {/* Card 2: Chất Lượng Lợi Nhuận & Hệ Số Dồn Tích Sloan */}
-          {financials && (
-            <ValuationCardContainer
-              id="card-quality-earnings"
-              title="Thước Đo Chất Lượng Lợi Nhuận & Hệ Số Dồn Tích Sloan"
-              icon="💎"
-              badge="Chất Lượng Lợi Nhuận"
-              isCollapsed={!!collapsedCards['card-quality-earnings']}
-              onToggleCollapse={() => handleToggleCollapse('card-quality-earnings')}
-              teaserContent={`Sloan Accrual: ${financials.forensicAnalysis?.sloanRatio != null ? `${financials.forensicAnalysis.sloanRatio}%` : 'Chất lượng tiền mặt cao'} · CFO / Net Income`}
-            >
-              <QualityOfEarningsCard
-                financials={financials}
-                stockItem={currentStock}
-                symbol={selectedSymbol}
-              />
+                {forensicSubTab === 'forensics' ? (
+                  <ForensicAccountingCard
+                    financials={financials}
+                    stockItem={currentStock}
+                  />
+                ) : (
+                  <QualityOfEarningsCard
+                    financials={financials}
+                    stockItem={currentStock}
+                    symbol={selectedSymbol}
+                  />
+                )}
+              </div>
             </ValuationCardContainer>
           )}
 
@@ -1070,18 +1124,32 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
         </div>
       )}
 
-      {/* ── TẦNG PHỤ: TRÌNH KIỂM TRA FILE JSON CỤC BỘ (RAW JSON INSPECTOR ACCORDION) ── */}
-      <RawJsonInspectorPanel
-        selectedSymbol={selectedSymbol}
-        inspectorType={inspectorType}
-        handleChangeInspectorType={handleChangeInspectorType}
-        rawJsonContent={rawJsonContent}
-        rawJsonPath={rawJsonPath}
-        copied={copied}
-        handleCopyJson={handleCopyJson}
-        jsonSearchTerm={jsonSearchTerm}
-        setJsonSearchTerm={setJsonSearchTerm}
-      />
+      {/* ── TẦNG PHỤ: CÔNG CỤ DEVELOPER (RAW JSON INSPECTOR — ẨN MẶC ĐỊNH) ── */}
+      <div className="pt-2 flex flex-col items-end gap-3">
+        <button
+          type="button"
+          onClick={() => setShowDevJson(prev => !prev)}
+          className="text-xs text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium px-3 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors cursor-pointer"
+        >
+          {showDevJson ? '✕ Ẩn Raw JSON Inspector' : '🛠️ Developer: Xem dữ liệu Raw JSON'}
+        </button>
+
+        {showDevJson && (
+          <div className="w-full">
+            <RawJsonInspectorPanel
+              selectedSymbol={selectedSymbol}
+              inspectorType={inspectorType}
+              handleChangeInspectorType={handleChangeInspectorType}
+              rawJsonContent={rawJsonContent}
+              rawJsonPath={rawJsonPath}
+              copied={copied}
+              handleCopyJson={handleCopyJson}
+              jsonSearchTerm={jsonSearchTerm}
+              setJsonSearchTerm={setJsonSearchTerm}
+            />
+          </div>
+        )}
+      </div>
 
       {/* ── MODAL BÁO CÁO PHÂN TÍCH TOÀN DIỆN MASTER DOSSIER (10 CHƯƠNG) ── */}
       {isReportModalOpen && (

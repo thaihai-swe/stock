@@ -15,7 +15,7 @@ export default function MobileNavAndDrawer({
   isDrawerOpen = false,
   onSetDrawerOpen,
 }) {
-  const isMenuTabActive = ['trade', 'market', 'macro', 'watchlist', 'settings'].includes(activeTab);
+  const isMenuTabActive = ['trade', 'history', 'market', 'macro', 'watchlist', 'settings'].includes(activeTab);
 
   return (
     <>
@@ -35,24 +35,24 @@ export default function MobileNavAndDrawer({
             }`}
           >
             <span className="text-xl leading-none">📊</span>
-            <span className="text-[10px] mt-1 tracking-tight">Tổng quan</span>
+            <span className="text-[10px] mt-1 tracking-tight">Danh mục</span>
             {activeTab === 'dashboard' && <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-0.5" />}
           </button>
 
           <button
             type="button"
-            onClick={() => onSwitchTab('valuation')}
-            onMouseEnter={() => onPrefetchTab('valuation')}
-            onTouchStart={() => onPrefetchTab('valuation')}
+            onClick={() => onSwitchTab('analytics')}
+            onMouseEnter={() => onPrefetchTab('analytics')}
+            onTouchStart={() => onPrefetchTab('analytics')}
             className={`flex flex-col items-center justify-center h-full transition-all cursor-pointer ${
-              activeTab === 'valuation'
+              activeTab === 'analytics'
                 ? 'text-indigo-600 dark:text-indigo-400 font-bold'
                 : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
             }`}
           >
-            <span className="text-xl leading-none">🏢</span>
-            <span className="text-[10px] mt-1 tracking-tight">Định giá</span>
-            {activeTab === 'valuation' && <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-0.5" />}
+            <span className="text-xl leading-none">📈</span>
+            <span className="text-[10px] mt-1 tracking-tight">Hiệu quả</span>
+            {activeTab === 'analytics' && <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-0.5" />}
           </button>
 
           <div className="flex flex-col items-center justify-center -mt-4">
@@ -72,18 +72,18 @@ export default function MobileNavAndDrawer({
 
           <button
             type="button"
-            onClick={() => onSwitchTab('history')}
-            onMouseEnter={() => onPrefetchTab('history')}
-            onTouchStart={() => onPrefetchTab('history')}
+            onClick={() => onSwitchTab('valuation')}
+            onMouseEnter={() => onPrefetchTab('valuation')}
+            onTouchStart={() => onPrefetchTab('valuation')}
             className={`flex flex-col items-center justify-center h-full transition-all cursor-pointer ${
-              activeTab === 'history'
+              activeTab === 'valuation'
                 ? 'text-indigo-600 dark:text-indigo-400 font-bold'
                 : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
             }`}
           >
-            <span className="text-xl leading-none">📋</span>
-            <span className="text-[10px] mt-1 tracking-tight">Lịch sử</span>
-            {activeTab === 'history' && <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-0.5" />}
+            <span className="text-xl leading-none">🏢</span>
+            <span className="text-[10px] mt-1 tracking-tight">Định giá</span>
+            {activeTab === 'valuation' && <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-0.5" />}
           </button>
 
           <button

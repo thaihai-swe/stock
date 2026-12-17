@@ -5,6 +5,7 @@
 
 export const VALID_TABS = [
   'dashboard',
+  'analytics',
   'trade',
   'history',
   'valuation',
@@ -19,7 +20,9 @@ const ALIAS_TABS = {
   sell: { tab: 'trade', tradeType: 'sell' },
   dividend: { tab: 'trade', tradeType: 'dividend' },
   dca: { tab: 'trade', tradeType: 'dca' },
-  strategy: { tab: 'dashboard', tradeType: 'buy' },
+  strategy: { tab: 'analytics', tradeType: 'buy' },
+  performance: { tab: 'analytics', tradeType: 'buy' },
+  factsheet: { tab: 'analytics', tradeType: 'buy' },
   vnindex: { tab: 'market' },
 };
 

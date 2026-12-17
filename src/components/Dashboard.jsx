@@ -2,16 +2,13 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react
 import { fetchFundamentals, fetchPrices, updateCashBalance } from '../utils/api.js';
 import { fmtMoney } from '../utils/format.js';
 import { computePortfolioCapitalMetrics, computeRiskAdjustedRatios, computeTotalHoldingCost } from '../utils/stockAnalytics.js';
-import DashboardAnalyticsHub from './dashboard/DashboardAnalyticsHub.jsx';
 import DashboardHero from './dashboard/DashboardHero.jsx';
 import DashboardHoldingsTable from './dashboard/DashboardHoldingsTable.jsx';
 import DashboardKpiMatrix from './dashboard/DashboardKpiMatrix.jsx';
 import DashboardRecentSales from './dashboard/DashboardRecentSales.jsx';
-import PortfolioStressTestCard from './dashboard/PortfolioStressTestCard.jsx';
 import SmartProfitProtectionAdvisor from './dashboard/SmartProfitProtectionAdvisor.jsx';
 import WatchlistAlertsBanner from './dashboard/WatchlistAlertsBanner.jsx';
-import OpportunityCostCard from './OpportunityCostCard.jsx';
-import TimeHorizonFilter, { calculateDateRange } from './common/TimeHorizonFilter.jsx';
+import TimeHorizonFilter from './common/TimeHorizonFilter.jsx';
 import Modal from './common/Modal.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { TIMEFRAME_IDS } from '../utils/constants.js';
@@ -233,23 +230,6 @@ export default function Dashboard({
   const [isEditingCash, setIsEditingCash] = useState(false);
   const [cashInput, setCashInput] = useState('');
   const [savingCash, setSavingCash] = useState(false);
-
-  // State chế độ hiển thị Dashboard: 'holdings' (Danh Mục & Sổ Cái - Mặc định) | 'analytics' (Phân Tích Chuyên Sâu)
-  const [dashboardMode, setDashboardMode] = useState(() => {
-    try {
-      const saved = localStorage.getItem('stock_dashboard_mode');
-      return saved === 'analytics' ? 'analytics' : 'holdings';
-    } catch {
-      return 'holdings';
-    }
-  });
-
-  const handleSelectDashboardMode = (modeId) => {
-    setDashboardMode(modeId);
-    try {
-      localStorage.setItem('stock_dashboard_mode', modeId);
-    } catch {}
-  };
 
   useEffect(() => {
     if (data.settings?.cashBalance !== undefined) {
@@ -492,45 +472,12 @@ export default function Dashboard({
         onSwitchTab={onSwitchTab}
       />
 
-      {/* 🌟 2. BỘ ĐIỀU PHỐI GIAO DIỆN 2 PHÂN HỆ & BỘ LỌC CHU KỲ */}
-      <div className="card-base p-3 sm:p-4 space-y-3">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Segmented Control 2 Phân Hệ */}
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-xs">
-            <button
-              type="button"
-              onClick={() => handleSelectDashboardMode('holdings')}
-              title="Bàn làm việc danh mục: Bảng lệnh chi tiết, Lưới chốt lời, Chặn lãi & Lịch sử bán"
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                dashboardMode === 'holdings'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <span>💼</span>
-              <span>Danh Mục & Sổ Cái</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectDashboardMode('analytics')}
-              title="Trung tâm phân tích: 6 biểu đồ chuyên sâu, AI Stress-test & Chi phí cơ hội"
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                dashboardMode === 'analytics'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <span>📊</span>
-              <span>Phân Tích Chuyên Sâu</span>
-            </button>
-          </div>
-
-          {/* Bộ lọc chu kỳ thời gian */}
-          <div className="flex items-center gap-2 justify-between lg:justify-end flex-wrap">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">Chu kỳ:</span>
-              <span className="badge-indigo text-xs">{periodLabel}</span>
-            </div>
+      {/* 🌟 2. THANH BỘ LỌC CHU KỲ & LIÊN KẾT NHANH SANG HIỆU QUẢ PHÂN TÍCH */}
+      <div className="card-base p-3 sm:p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Chu kỳ sổ cái:</span>
+            <span className="badge-indigo text-xs">{periodLabel}</span>
             <TimeHorizonFilter
               preset={timePreset}
               startDate={periodStartDate}
@@ -539,12 +486,22 @@ export default function Dashboard({
               customLabel="Khoảng Thời Gian:"
             />
           </div>
+
+          {onSwitchTab && (
+            <button
+              type="button"
+              onClick={() => onSwitchTab('analytics')}
+              className="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 transition-colors cursor-pointer flex items-center gap-1.5 shrink-0"
+            >
+              <span>📈</span>
+              <span>Xem Báo Cáo Hiệu Quả &amp; Phân Tích →</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* ─── PHÂN HỆ 1: DANH MỤC & SỔ CÁI (HOLDINGS DESK) ─── */}
-      {dashboardMode === 'holdings' && (
-        <>
+      {/* ─── DANH MỤC NẮM GIỮ & SỔ CÁI ─── */}
+      <>
           {/* Cảnh Báo Mục Tiêu Watchlist (nếu có) */}
           {watchlistAlerts.length > 0 && !dismissAlerts && (
             <WatchlistAlertsBanner
@@ -630,78 +587,7 @@ export default function Dashboard({
             periodLabel={periodLabel}
             onSwitchTab={onSwitchTab}
           />
-        </>
-      )}
-
-      {/* ─── PHÂN HỆ 2: PHÂN TÍCH CHUYÊN SÂU (ANALYTICS HUB) ─── */}
-      {dashboardMode === 'analytics' && (
-        <>
-          {/* Ma Trận Tài Chính 3 Trụ Cột Tóm Tắt */}
-          <DashboardKpiMatrix
-            totalInvested={totalInvested}
-            totalBuyVolume={totalBuyVolume}
-            capitalTurnover={capitalTurnover}
-            holdingCost={holdingCost}
-            totalMarketValue={totalMarketValue}
-            totalUnrealizedPL={totalUnrealizedPL}
-            totalUnrealizedPLPct={totalUnrealizedPLPct}
-            buyOrdersCount={buyOrders.length}
-            timeWindow={timePreset}
-            periodLabel={periodLabel}
-            periodRealizedPL={periodRealizedPL}
-            periodCashDividends={periodCashDividends}
-            periodDividendsCount={(dividendsInPeriod || []).length}
-            sellOrdersInPeriodCount={sellOrdersInPeriod.length}
-            totalCumulativePL={totalCumulativePL}
-            totalCumulativePLPct={totalCumulativePLPct}
-            winRate={winRate}
-            winCount={winCount}
-            lossCount={lossCount}
-            avgWin={avgWin}
-            avgLoss={avgLoss}
-            profitFactor={profitFactor}
-            portfolioBeta={portfolioBeta}
-            portfolioDividendYield={portfolioDividendYield}
-            riskRatios={riskRatios}
-          />
-
-          {/* Trung Tâm Phân Tích & Kịch Bản */}
-          <DashboardAnalyticsHub
-            portfolio={portfolio}
-            watchlist={watchlist}
-            buyOrders={buyOrders}
-            sellOrders={sellOrders}
-            dividends={dividends}
-            marketPrices={pricesData?.prices || {}}
-            fundamentalsMap={fundamentalsMap}
-            cashBalance={cashBalance}
-            timeWindow={timePreset}
-            periodLabel={periodLabel}
-            onSelectSymbolModal={setSelectedSymbolModal}
-            onNavigateBuy={onNavigateBuy}
-            onNavigateSell={onNavigateSell}
-          />
-
-          {/* Đo Lường Sức Khỏe Danh Mục & Chịu Tải Vĩ Mô AI */}
-          <PortfolioStressTestCard
-            holdings={displayedPortfolio}
-            cashBalance={data?.cashBalance || 0}
-            onRefreshSuccess={onSuccess}
-          />
-
-          {/* Chi Phí Cơ Hội vs Gửi Tiết Kiệm Ngân Hàng */}
-          <OpportunityCostCard
-            buyOrders={buyOrders}
-            sellOrders={sellOrders}
-            dividends={dividends}
-            totalCumulativePL={
-              timePreset === TIMEFRAME_IDS.ALL
-                ? totalCumulativePL
-                : (periodRealizedPL + periodCashDividends + totalUnrealizedPL)
-            }
-          />
-        </>
-      )}
+      </>
 
       {/* 🌟 8. MODAL SỔ CÁI TÍCH LUỸ TỪNG MÃ (FIFO P/L LEDGER) */}
       {selectedSymbolModal && (

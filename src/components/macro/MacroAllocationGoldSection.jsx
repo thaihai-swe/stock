@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ScenarioAllocationMatrix from './ScenarioAllocationMatrix.jsx';
 import ScenarioMatrixCard from './ScenarioMatrixCard.jsx';
 import MacroIntermarketGrid from './MacroIntermarketGrid.jsx';
@@ -16,6 +16,7 @@ export default function MacroAllocationGoldSection({
   hasActiveTailRisk = false,
   market = {},
 }) {
+  const [scenarioTab, setScenarioTab] = useState('matrix'); // 'matrix' | 'allocation'
   const aiTailRisk = macroData?.aiTailRiskAnalysis;
   const aiInflation = macroData?.aiInflationDiagnosis;
 
@@ -80,18 +81,46 @@ export default function MacroAllocationGoldSection({
         </div>
       )}
 
-      {/* ── 2. CARD MA TRẬN 3 KỊCH BẢN THỊ TRƯỜNG (SCENARIO MATRIX) ── */}
-      <ScenarioMatrixCard
-        macroData={macroData}
-        scenarioMatrix={scenarioMatrix}
-        market={market}
-      />
+      {/* ── 2. KHU VỰC KỊCH BẢN & PHÂN BỔ ĐA KỊCH BẢN (GỘP GỌN BẰNG TAB CHUYỂN NHANH) ── */}
+      <div className="space-y-3">
+        <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+          <button
+            type="button"
+            onClick={() => setScenarioTab('matrix')}
+            className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+              scenarioTab === 'matrix'
+                ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            Ma Trận 3 Kịch Bản Thị Trường
+          </button>
+          <button
+            type="button"
+            onClick={() => setScenarioTab('allocation')}
+            className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-all ${
+              scenarioTab === 'allocation'
+                ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            Tỷ Trọng 4 Tài Sản Theo Kịch Bản
+          </button>
+        </div>
 
-      {/* ── 3. MA TRẬN PHÂN BỔ 4 LỚP TÀI SẢN ĐA KỊCH BẢN (BASE / BULL / BEAR) ── */}
-      <ScenarioAllocationMatrix
-        scenarioAllocation={macroData?.scenarioAllocation}
-        currentBucket={macroData?.scenarioAllocation?.currentBucket || assetAlloc.riskBucket || regime.bucket || 'B2'}
-      />
+        {scenarioTab === 'matrix' ? (
+          <ScenarioMatrixCard
+            macroData={macroData}
+            scenarioMatrix={scenarioMatrix}
+            market={market}
+          />
+        ) : (
+          <ScenarioAllocationMatrix
+            scenarioAllocation={macroData?.scenarioAllocation}
+            currentBucket={macroData?.scenarioAllocation?.currentBucket || assetAlloc.riskBucket || regime.bucket || 'B2'}
+          />
+        )}
+      </div>
 
       {/* ── 4. BOX 1 & 2: PHÂN BỔ 4 LỚP TÀI SẢN & CHÊNH LỆCH GIÁ VÀNG ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -16,9 +16,9 @@ import {
 import { parseUrlRoute, syncUrlRoute } from './utils/navigation.js';
 
 // Nạp lười (Code Splitting) các Tab nặng để tối ưu dung lượng Bundle ban đầu
+const PortfolioAnalyticsPage = lazy(() => import('./components/PortfolioAnalyticsPage.jsx'));
 const ValuationDashboard = lazy(() => import('./components/ValuationDashboard.jsx'));
-const MarketDashboard = lazy(() => import('./components/MarketDashboard.jsx'));
-const MacroDashboard = lazy(() => import('./components/MacroDashboard.jsx'));
+const MarketMacroHub = lazy(() => import('./components/MarketMacroHub.jsx'));
 const TransactionHistory = lazy(() => import('./components/TransactionHistory.jsx'));
 const TradeOrderView = lazy(() => import('./components/TradeOrderView.jsx'));
 const Watchlist = lazy(() => import('./components/Watchlist.jsx'));
@@ -28,9 +28,12 @@ const LoginModal = lazy(() => import('./components/LoginModal.jsx'));
 // Hover Prefetching: Nạp trước chunk trong RAM/Cache khi người dùng di chuột qua tab
 const prefetchTab = (tabId) => {
   switch (tabId) {
+    case 'analytics': import('./components/PortfolioAnalyticsPage.jsx'); break;
     case 'valuation': import('./components/ValuationDashboard.jsx'); break;
-    case 'market': import('./components/MarketDashboard.jsx'); break;
-    case 'macro': import('./components/MacroDashboard.jsx'); break;
+    case 'market':
+    case 'macro':
+      import('./components/MarketMacroHub.jsx');
+      break;
     case 'history': import('./components/TransactionHistory.jsx'); break;
     case 'trade': import('./components/TradeOrderView.jsx'); break;
     case 'watchlist': import('./components/Watchlist.jsx'); break;
@@ -40,36 +43,35 @@ const prefetchTab = (tabId) => {
 };
 
 const TABS = [
-  // Cụm 1: Quản Trị Danh Mục & Giao Dịch
-  { id: 'dashboard', label: '📊 Dashboard', shortLabel: 'Dashboard', icon: '📊', group: 'portfolio' },
+  // Cụm 1: Quản Trị Danh Mục & Hiệu Quả
+  { id: 'dashboard', label: '📊 Danh Mục', shortLabel: 'Danh Mục', icon: '📊', group: 'portfolio' },
+  { id: 'analytics', label: '📈 Hiệu Quả & Phân Tích', shortLabel: 'Hiệu Quả', icon: '📈', group: 'portfolio' },
   { id: 'trade', label: '⚡ Giao Dịch', shortLabel: 'Giao Dịch', icon: '⚡', group: 'portfolio' },
-  { id: 'history', label: '📋 Lịch sử', shortLabel: 'Lịch sử', icon: '📋', group: 'portfolio' },
+  { id: 'history', label: '📋 Lịch Sử', shortLabel: 'Lịch Sử', icon: '📋', group: 'portfolio' },
 
   // Cụm 2: Định Giá & Phân Tích Thị Trường
   { id: 'valuation', label: '🏢 Định Giá', shortLabel: 'Định Giá', icon: '🏢', group: 'research' },
-  { id: 'market', label: '🏛️ VN-Index', shortLabel: 'Thị Trường', icon: '🏛️', group: 'research' },
-  { id: 'macro', label: '🌐 Vĩ Mô', shortLabel: 'Vĩ Mô', icon: '🌐', group: 'research' },
+  { id: 'market', label: '🌐 Thị Trường & Vĩ Mô', shortLabel: 'Thị Trường', icon: '🌐', group: 'research' },
 
-  // Cụm 3: Tiện Ích & Cấu Hình Hệ Thống
-  { id: 'watchlist', label: '👁️ Theo dõi', shortLabel: 'Theo dõi', icon: '👁️', group: 'tools' },
-  { id: 'settings', label: '⚙️ Cài đặt', shortLabel: 'Cài đặt', icon: '⚙️', group: 'tools' },
+  // Cụm 3: Theo Dõi
+  { id: 'watchlist', label: '👁️ Theo Dõi', shortLabel: 'Theo Dõi', icon: '👁️', group: 'tools' },
 ];
 
 const TAB_GROUPS = [
   {
     groupTitle: 'Quản Trị Danh Mục & Giao Dịch',
     items: [
-      { id: 'dashboard', label: 'Tổng Quan (Dashboard)', icon: '📊', desc: 'Nắm giữ, lãi/lỗ, Benchmark, Win Rate & Expectancy' },
+      { id: 'dashboard', label: 'Danh Mục Nắm Giữ', icon: '📊', desc: 'Tài sản ròng NAV, danh sách nắm giữ, chặn lãi & cảnh báo' },
+      { id: 'analytics', label: 'Hiệu Quả & Phân Tích', icon: '📈', desc: 'Factsheet hiệu quả, rủi ro, kịch bản What-If, X-Ray & tái cân bằng' },
       { id: 'trade', label: 'Giao Dịch, Cổ Tức & DCA', icon: '⚡', desc: 'Đặt lệnh mua/bán, cổ tức & lập kế hoạch DCA đa tầng' },
-      { id: 'history', label: 'Lịch Sử Giao Dịch', icon: '📋', desc: 'Nhật ký mua/bán & sổ hiệu suất theo mã' },
+      { id: 'history', label: 'Lịch Sử Giao Dịch', icon: '📋', desc: 'Nhật ký mua/bán & bảng kiểm toán hiệu suất từng mã' },
     ]
   },
   {
     groupTitle: 'Định Giá & Phân Tích Chuyên Sâu',
     items: [
       { id: 'valuation', label: 'Định Giá Cổ Phiếu', icon: '🏢', desc: '10 mô hình định lượng (Graham, DCF, RIM, NAV...), 7 Vùng giá & BCTC 122+ chỉ tiêu' },
-      { id: 'market', label: 'VN-Index', icon: '🏛️', desc: 'Chỉ số trực tuyến, P/E chu kỳ, 4 phong cách vốn hóa & 10 nhóm ngành' },
-      { id: 'macro', label: 'Vĩ Mô', icon: '🌐', desc: 'Regime chu kỳ 5 pha, đường cong lợi suất, phân bổ tài sản & 95 chỉ số' },
+      { id: 'market', label: 'Thị Trường & Vĩ Mô', icon: '🌐', desc: 'VN-Index 25 năm, 10 nhóm ngành GICS, chu kỳ 5 pha, lợi suất TPCP & 95 chỉ số vĩ mô' },
     ]
   },
   {
@@ -575,16 +577,20 @@ export default function App({ hasGoogleClientId = false }) {
               />
             )}
             <Suspense fallback={<TabSkeleton />}>
-              {tab === 'market' && (
-                <MarketDashboard
+              {tab === 'analytics' && (
+                <PortfolioAnalyticsPage
+                  data={data}
                   refreshKey={refreshKey}
+                  onSuccess={loadData}
+                  onNavigateBuy={handleSelectBuy}
+                  onNavigateSell={handleSelectSell}
                   onSwitchTab={switchTab}
                 />
               )}
-              {tab === 'macro' && (
-                <MacroDashboard
+              {(tab === 'market' || tab === 'macro') && (
+                <MarketMacroHub
                   refreshKey={refreshKey}
-                  onSwitchTab={switchTab}
+                  initialSubTab={tab === 'macro' ? 'macro_regime' : 'vnindex'}
                 />
               )}
               {tab === 'valuation' && (
