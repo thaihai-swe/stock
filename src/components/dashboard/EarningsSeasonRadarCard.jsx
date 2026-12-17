@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchStockFinancials } from '../../utils/api.js';
 import { computeEarningsSeasonRadar } from '../../utils/portfolioMacroEarnings.js';
 import { getStockColor } from '../../utils/format.js';
+import AiCopilotCard from '../common/AiCopilotCard.jsx';
 
 function tierBadge(tier) {
   switch (tier) {
@@ -257,6 +258,34 @@ export default function EarningsSeasonRadarCard({
           </tbody>
         </table>
       </div>
+
+      {/* Bản Tin Tóm Tắt Mùa BCTC Từ AI */}
+      <AiCopilotCard
+        scope="earnings_digest"
+        entityKey={`earnings_${radar?.items?.length || 0}`}
+        title="AI Earnings Digest — Điểm Sáng & Cảnh Báo Mùa BCTC"
+        subtitle="Tổng hợp nhanh doanh nghiệp tăng trưởng lợi nhuận thực chất bằng tiền mặt và cảnh báo mã suy yếu biên LN"
+        buttonLabel="Tóm tắt mùa BCTC bằng AI"
+        compact
+        buildContext={() => {
+          const list = radar?.items || [];
+          return {
+            totalScanned: list.length,
+            topGrowers: list.filter(r => r.tier === 'breakout' || r.tier === 'solid').slice(0, 5).map(r => r.symbol),
+            weakSpots: list.filter(r => r.tier === 'declining').slice(0, 5).map(r => r.symbol),
+            items: list.slice(0, 12).map(r => ({
+              symbol: r.symbol,
+              inPortfolio: r.isHolding,
+              period: r.latestQuarter,
+              revYoY: r.revenueYoY,
+              npatYoY: r.npatYoY,
+              cfoToNi: r.cfoToNetIncome,
+              tier: r.tierLabel,
+              score: r.earningsScore,
+            })),
+          };
+        }}
+      />
     </div>
   );
 }

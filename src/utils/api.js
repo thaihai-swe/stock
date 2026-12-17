@@ -359,6 +359,14 @@ export const refreshSingleStockAi = async (symbol) => {
   return request(`/valuation/ai-refresh/${sym}`, { method: 'POST' });
 };
 
+// AI Copilot Thống Nhất cho 6 Phân Hệ (Factsheet, Trading Coach, News, Exit, Earnings, Rebalance)
+export const requestAiCopilot = async ({ scope, context = {}, force = false }) => {
+  return request('/ai/copilot', {
+    method: 'POST',
+    body: JSON.stringify({ scope, context, force }),
+  });
+};
+
 
 
 

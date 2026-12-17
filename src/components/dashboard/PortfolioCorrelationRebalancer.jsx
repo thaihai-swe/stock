@@ -6,6 +6,7 @@ import {
   computeCorrelationMatrix,
   computeRebalancePlan,
 } from '../../utils/portfolioOptimizer.js';
+import AiCopilotCard from '../common/AiCopilotCard.jsx';
 
 function getCorrCellStyle(r, isDiag) {
   if (isDiag) {
@@ -573,6 +574,34 @@ export default function PortfolioCorrelationRebalancer({
             </>
           )}
         </div>
+      )}
+
+      {/* Giải Thích Chiến Lược Tái Cân Bằng Từ AI */}
+      {activePortfolio.length > 0 && (
+        <AiCopilotCard
+          scope="rebalance_brief"
+          entityKey={`rebal_${activePortfolio.length}`}
+          title="AI Rebalance Brief — Lý Do & Ưu Tiên Tái Cân Bằng"
+          subtitle="Giải thích mối liên hệ tương quan giữa các mã và thứ tự ưu tiên giao dịch lô 100 CP để giảm rủi ro tập trung"
+          buttonLabel="Phân tích tái cân bằng AI"
+          compact
+          buildContext={() => ({
+            holdingsCount: activePortfolio.length,
+            cashPct: rebalancePlan?.cashPct ?? 0,
+            highCorrCount: (corrResult?.highPairs || []).length,
+            highPairs: (corrResult?.highPairs || []).slice(0, 5),
+            trades: (rebalancePlan?.rows || [])
+              .filter(r => Math.abs(r.suggestedShares || 0) >= 100)
+              .slice(0, 8)
+              .map(r => ({
+                symbol: r.symbol,
+                currentPct: r.currentPct,
+                targetPct: r.targetPct,
+                action: r.action,
+                shares: r.suggestedShares,
+              })),
+          })}
+        />
       )}
     </div>
   );

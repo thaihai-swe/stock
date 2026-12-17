@@ -14,6 +14,7 @@ import { fetchFundamentals } from '../../utils/api.js';
 import { computeTradeExpectancyAnalytics } from '../../utils/strategyAnalytics.js';
 import { fmtMoney, plColor } from '../../utils/format.js';
 import { useChartTheme } from '../../utils/useChartTheme.js';
+import AiCopilotCard from '../common/AiCopilotCard.jsx';
 
 const DIMENSIONS = [
   { id: 'strategy', label: 'Theo Chiến Lược (Tag)', icon: '🏷️' },
@@ -398,6 +399,50 @@ export default function TradeExpectancyCard({
           </tbody>
         </table>
       </div>
+
+      {/* Huấn Luyện Viên Tâm Lý & Kỷ Luật AI (AI Trading Coach) */}
+      <AiCopilotCard
+        scope="trading_coach"
+        entityKey={`trades_${sellOrders.length}`}
+        title="AI Trading Coach — Phân Tích Tâm Lý & Kỷ Luật"
+        subtitle="Đọc thống kê Win Rate, Expectancy cùng ghi chú & thẻ kỷ luật từng lệnh để phát hiện thiên kiến tâm lý lặp lại"
+        buttonLabel="Phân tích kỷ luật bằng AI"
+        buildContext={() => {
+          const strategies = analytics?.byStrategy || [];
+          const sortedStrat = [...strategies].sort((a, b) => (b.expectancyVnd || 0) - (a.expectancyVnd || 0));
+          return {
+            totalTrades: analytics?.overall?.totalTrades || sellOrders.length,
+            winRate: analytics?.overall?.winRate || 0,
+            profitFactor: analytics?.overall?.profitFactor ?? 0,
+            payoffRatio: analytics?.overall?.payoffRatio ?? 0,
+            expectancyVnd: analytics?.overall?.expectancyVnd || 0,
+            bestTag: sortedStrat[0]?.label || '',
+            worstTag: sortedStrat.length > 1 ? sortedStrat[sortedStrat.length - 1]?.label : '',
+            byStrategy: sortedStrat.slice(0, 6).map(s => ({
+              label: s.label,
+              trades: s.totalTrades,
+              winRate: s.winRate,
+              profitFactor: s.profitFactor,
+              expectancyPct: s.expectancyPct,
+            })),
+            byDiscipline: (analytics?.byDiscipline || []).slice(0, 6).map(d => ({
+              label: d.label,
+              trades: d.totalTrades,
+              winRate: d.winRate,
+              netProfit: d.netProfit,
+            })),
+            recentNotes: (sellOrders || [])
+              .filter(s => s.note || (s.tags && s.tags.length > 0))
+              .slice(0, 12)
+              .map(s => ({
+                symbol: s.symbol,
+                pl: s.profitLoss,
+                tags: s.tags || [],
+                note: String(s.note || '').slice(0, 120),
+              })),
+          };
+        }}
+      />
     </div>
   );
 }

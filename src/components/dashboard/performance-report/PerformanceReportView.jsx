@@ -311,7 +311,7 @@ export default function PerformanceReportView({
       />
 
       {/* 7. TỔNG KẾT ĐÁNH GIÁ & GHI CHÚ KỲ BÁO CÁO */}
-      <PerformanceCommentaryCard commentary={commentary} />
+      <PerformanceCommentaryCard commentary={commentary} report={report} />
     </div>
   );
 }

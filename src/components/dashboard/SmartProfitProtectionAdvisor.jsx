@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { fmtMoney, plColor, getStockColor } from '../../utils/format.js';
 import { evaluatePortfolioProtections } from '../../utils/riskRewardAdvisor.js';
+import AiCopilotCard from '../common/AiCopilotCard.jsx';
 
 export default function SmartProfitProtectionAdvisor({
   portfolio = [],
@@ -414,6 +415,33 @@ export default function SmartProfitProtectionAdvisor({
           );
         })}
       </div>
+
+      {/* Cố Vấn Chốt Lời & Chặn Lãi AI */}
+      {items.length > 0 && (
+        <div className="mt-4">
+          <AiCopilotCard
+            scope="exit_strategy"
+            entityKey={`exit_${items.length}`}
+            title="AI Exit Strategist — Chiến Lược Chốt Lời & Chặn Lãi"
+            subtitle="Kết hợp lãi/lỗ tạm tính, ngưỡng Trailing Stop và biên an toàn định giá để gợi ý giữ tiếp hay chốt lời từng phần"
+            buttonLabel="Gợi ý chiến lược chốt lời AI"
+            compact
+            buildContext={() => ({
+              positionsCount: items.length,
+              highProfitCount: items.filter(it => (it.plPct || 0) >= 15).length,
+              drawdownCount: items.filter(it => (it.plPct || 0) < 0).length,
+              positions: items.slice(0, 10).map(it => ({
+                symbol: it.symbol,
+                plPct: it.plPct,
+                status: it.statusLabel || it.status,
+                trailingStop: it.trailingStopPrice,
+                currentPrice: it.currentPrice,
+                mos: fundamentalsMap[it.symbol]?.valuation?.marginOfSafety ?? null,
+              })),
+            })}
+          />
+        </div>
+      )}
       </>
       )}
     </div>

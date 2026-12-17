@@ -7,6 +7,7 @@ import {
 import { getPortfolioAiInsight, savePortfolioAiInsight } from '../../storage/sqliteStore.js';
 import { readJsonCached, invalidateJsonCache } from '../../utils/cachedFileReader.js';
 import { isPythonAvailable, runPythonScript } from '../../utils/pythonRunner.js';
+import { generateAiCopilotInsight } from '../../services/aiCopilotService.js';
 import { asyncHandler } from '../../middleware/asyncHandler.js';
 
 const router = express.Router();
@@ -142,6 +143,23 @@ router.post('/portfolio/ai-stress-test/refresh', asyncHandler(async (req, res) =
   }
 
   return res.status(500).json({ error: 'Không thể tạo báo cáo danh mục' });
+}));
+
+/**
+ * 11. POST /api/ai/copilot
+ * Dịch vụ AI Copilot thống nhất cho 6 phân hệ:
+ * performance_review | trading_coach | news_catalyst | exit_strategy | earnings_digest | rebalance_brief
+ */
+router.post('/ai/copilot', asyncHandler(async (req, res) => {
+  const userId = req.user?.id || 'demo';
+  const { scope, context = {}, force = false } = req.body || {};
+
+  if (!scope) {
+    return res.status(400).json({ error: 'Thiếu tham số scope cho AI Copilot' });
+  }
+
+  const insight = await generateAiCopilotInsight({ scope, context, userId, force: Boolean(force) });
+  return res.json({ success: true, data: insight });
 }));
 
 export default router;

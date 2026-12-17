@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import IntelligenceBadge from '../common/IntelligenceBadge.jsx';
+import AiCopilotCard from '../common/AiCopilotCard.jsx';
 
 function getArticleUrl(item, symbol) {
   if (item?.link && item.link !== '#' && item.link.startsWith('http')) {
@@ -87,6 +88,33 @@ export default function NewsSentimentCard({ newsDigest, symbol }) {
           </div>
           <p>{tldrSummary}</p>
         </div>
+
+        {/* AI News Catalyst On-Demand (khi chưa có phân tích AI sẵn từ batch) */}
+        {!newsDigest?.aiNewsAnalysis && (
+          <div className="mt-4">
+            <AiCopilotCard
+              scope="news_catalyst"
+              entityKey={`${symbol || 'STOCK'}_${totalCount || items.length}`}
+              title={`AI News Catalyst — Lọc Tin Thật vs Nhiễu (${symbol})`}
+              subtitle="Đọc sâu các tiêu đề tin tức 30 ngày để phân loại động lực tăng trưởng thật và rủi ro sự kiện"
+              buttonLabel="Phân tích Catalyst bằng AI"
+              compact
+              buildContext={() => ({
+                symbol,
+                totalArticles: totalCount || items.length,
+                sentimentScore: score,
+                bullishCount,
+                bearishCount,
+                headlines: items.slice(0, 18).map(it => ({
+                  date: it.date || it.pubDate || '',
+                  category: it.category || '',
+                  title: it.title || '',
+                  sentiment: it.sentiment || '',
+                })),
+              })}
+            />
+          </div>
+        )}
 
         {/* ── AI SEMANTIC NEWS NLP & CATALYST TRACKER ── */}
         {newsDigest?.aiNewsAnalysis && (

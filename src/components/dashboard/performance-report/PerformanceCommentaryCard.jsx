@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import AiCopilotCard from '../../common/AiCopilotCard.jsx';
 
 const STORAGE_KEY = 'stock_performance_report_note';
 
-export default function PerformanceCommentaryCard({ commentary = [] }) {
+export default function PerformanceCommentaryCard({ commentary = [], report = null }) {
   const [note, setNote] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) || '';
@@ -44,6 +45,32 @@ export default function PerformanceCommentaryCard({ commentary = [] }) {
           </p>
         ))}
       </div>
+
+      {/* Trợ Lý Đánh Giá Hiệu Quả AI (AI Portfolio Review) */}
+      {report && (
+        <AiCopilotCard
+          scope="performance_review"
+          entityKey={`${report.meta?.period || 'ALL'}_${report.meta?.activeBenchmark || 'VNINDEX'}`}
+          title="Đánh Giá Chuyên Sâu Từ AI (Portfolio Review)"
+          subtitle="Phân tích mối liên hệ TWR vs XIRR, khả năng phòng thủ Up/Down Capture, nguồn gốc Alpha & gợi ý kỳ tới"
+          buttonLabel="Nhận xét bằng AI"
+          compact
+          buildContext={() => ({
+            period: report.meta?.period,
+            benchLabel: report.meta?.benchLabel,
+            kpis: report.kpis,
+            winMonths: `${report.heatmap?.winningMonths || 0}/${report.heatmap?.totalMonths || 0}`,
+            bestMonth: report.heatmap?.bestMonth,
+            worstMonth: report.heatmap?.worstMonth,
+            topContributors: (report.attribution?.contributors || []).slice(0, 3),
+            topDetractors: (report.attribution?.detractors || []).slice(0, 3),
+            topSectors: (report.attribution?.sectorAttribution || []).slice(0, 4),
+            stockPct: report.snapshot?.stockPct,
+            top5Concentration: report.snapshot?.top5Concentration,
+            valuation: report.snapshot?.valuation,
+          })}
+        />
+      )}
 
       <div>
         <div className="flex items-center justify-between mb-1">
