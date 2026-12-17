@@ -1,6 +1,7 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
 import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
 
+const PerformanceReportView = lazy(() => import('./performance-report/PerformanceReportView.jsx'));
 const MonthlyPLChart = lazy(() => import('../charts/MonthlyPLChart.jsx'));
 const PortfolioChart = lazy(() => import('../charts/PortfolioChart.jsx'));
 const StockContributionChart = lazy(() => import('../charts/StockContributionChart.jsx'));
@@ -42,7 +43,7 @@ export default function DashboardAnalyticsHub({
   onNavigateSell,
 }) {
   const [activeGroup, setActiveGroup] = useState('performance'); // 'performance' | 'risk' | 'allocation'
-  const [activeTab, setActiveTab] = useState('benchmark');
+  const [activeTab, setActiveTab] = useState('factsheet');
   const [viewMode, setViewMode] = useState('tabs'); // 'tabs' | 'grid'
 
   const groups = useMemo(() => ([
@@ -50,8 +51,15 @@ export default function DashboardAnalyticsHub({
       id: 'performance',
       label: 'Hiệu Suất',
       icon: '📈',
-      desc: 'Đo lường tăng trưởng so với VN-Index, đóng góp theo kỳ, theo mã và dòng tiền lợi nhuận',
+      desc: 'Báo cáo hiệu quả chuẩn Factsheet, đối chiếu VN-Index, đóng góp theo kỳ, theo mã và dòng tiền lợi nhuận',
       tabs: [
+        {
+          id: 'factsheet',
+          label: 'Báo Cáo Hiệu Quả (Factsheet)',
+          shortLabel: 'Factsheet',
+          icon: '🏛️',
+          desc: 'Báo cáo tổng hợp phong cách quỹ: TWR vs XIRR, tăng trưởng 100tr & Drawdown, bảng nhiệt theo tháng, Up/Down Capture & Attribution',
+        },
         {
           id: 'benchmark',
           label: 'Benchmark vs VN-Index & VN30',
@@ -190,6 +198,19 @@ export default function DashboardAnalyticsHub({
 
   const renderModule = (tabId) => {
     switch (tabId) {
+      case 'factsheet':
+        return (
+          <PerformanceReportView
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            cashBalance={cashBalance}
+            onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
       case 'benchmark':
         return (
           <BenchmarkComparisonChart
@@ -455,6 +476,13 @@ export default function DashboardAnalyticsHub({
         <div className="space-y-4 pt-2">
           {activeGroup === 'performance' && (
             <>
+              <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-3">
+                  <span>🏛️</span> Báo Cáo Hiệu Quả Danh Mục (Factsheet)
+                </h4>
+                {renderModule('factsheet')}
+              </div>
+
               <div className="bg-gray-50/60 dark:bg-slate-950/60 p-4 rounded-2xl border border-gray-100 dark:border-slate-800">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-gray-700 dark:text-slate-200 flex items-center gap-1.5 mb-2">
                   <span>⚔️</span> Benchmark vs VN-Index & VN30
