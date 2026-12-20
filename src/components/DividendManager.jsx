@@ -3,13 +3,18 @@ import { addDividend, deleteDividend } from '../utils/api.js';
 import { fmtMoney, fmtDate, getTodayDate } from '../utils/format.js';
 import { DIVIDEND_CASH_TAX_PCT } from '../utils/constants.js';
 import { useToast } from '../context/ToastContext.jsx';
+import CorporateActionsManager from './CorporateActionsManager.jsx';
 
 export default function DividendManager({
   dividends = [],
+  corporateActions = [],
   portfolio = [],
+  buyOrders = [],
+  sellOrders = [],
   onSuccess,
 }) {
   const { showToast } = useToast();
+  const [subMode, setSubMode] = useState('corporate_actions'); // 'corporate_actions' | 'quick_dividend'
   const [type, setType] = useState('CASH'); // 'CASH' | 'STOCK'
   const [symbol, setSymbol] = useState('');
   const [date, setDate] = useState(getTodayDate());
@@ -120,6 +125,50 @@ export default function DividendManager({
 
   return (
     <div className="space-y-6">
+      {/* 0. THANH CHUYỂN CHẾ ĐỘ: SỰ KIỆN QUYỀN TỰ ĐỘNG vs SỔ CỔ TỨC NHANH */}
+      <div className="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-2xs flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setSubMode('corporate_actions')}
+          className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            subMode === 'corporate_actions'
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800'
+          }`}
+        >
+          <span>⚙️</span>
+          <span>Xử Lý Sự Kiện Quyền Tự Động</span>
+          {corporateActions.length > 0 && (
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+              subMode === 'corporate_actions'
+                ? 'bg-white/20 text-white'
+                : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'
+            }`}>
+              {corporateActions.length}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubMode('quick_dividend')}
+          className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            subMode === 'quick_dividend'
+              ? 'bg-amber-500 text-white shadow-sm'
+              : 'text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800'
+          }`}
+        >
+          <span>🎁</span>
+          <span>Sổ Cổ Tức Nhanh</span>
+          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+            subMode === 'quick_dividend'
+              ? 'bg-white/20 text-white'
+              : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+          }`}>
+            {dividends.length}
+          </span>
+        </button>
+      </div>
+
       {/* 1. STAT CARDS TỔNG QUAN CỔ TỨC (3 KPI CARDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-gray-100 dark:border-slate-800 shadow-sm transition-colors">
@@ -159,6 +208,16 @@ export default function DividendManager({
         </div>
       </div>
 
+      {subMode === 'corporate_actions' ? (
+        <CorporateActionsManager
+          corporateActions={corporateActions}
+          portfolio={portfolio}
+          buyOrders={buyOrders}
+          sellOrders={sellOrders}
+          onSuccess={onSuccess}
+        />
+      ) : (
+      <>
       {/* 2. FORM GHI NHẬN CỔ TỨC */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden transition-colors">
         <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-teal-600 px-6 py-5 text-white">
@@ -551,6 +610,8 @@ export default function DividendManager({
           </div>
         )}
       </div>
+      </>
+      )}
     </div>
   );
 }

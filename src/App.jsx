@@ -176,6 +176,7 @@ export default function App({ hasGoogleClientId = false }) {
     sellOrders: [],
     portfolio: [],
     dividends: [],
+    corporateActions: [],
     watchlist: [],
   });
   const [loading, setLoading] = useState(true);
@@ -606,7 +607,10 @@ export default function App({ hasGoogleClientId = false }) {
                   initialType={tradeType}
                   onTypeChange={setTradeType}
                   portfolio={data.portfolio || []}
+                  buyOrders={data.buyOrders || []}
+                  sellOrders={data.sellOrders || []}
                   dividends={data.dividends || []}
+                  corporateActions={data.corporateActions || []}
                   watchlist={data.watchlist || []}
                   buyInitial={buyInitial}
                   sellInitial={sellInitial}

@@ -135,9 +135,11 @@ async function request(path, options = {}) {
           invalidateApiCache('/data');
           invalidateApiCache('/prices');
           invalidateApiCache('/cash-balance');
-        } else if (path.startsWith('/dividends')) {
+        } else if (path.startsWith('/dividends') || path.startsWith('/corporate-actions')) {
           invalidateApiCache('/data');
           invalidateApiCache('/dividends');
+          invalidateApiCache('/corporate-actions');
+          invalidateApiCache('/cash-balance');
         } else if (path.startsWith('/cash-balance')) {
           invalidateApiCache('/data');
           invalidateApiCache('/cash-balance');
@@ -187,6 +189,13 @@ export const fetchDividends  = ()        => request('/dividends');
 export const addDividend    = (body)    => request('/dividends', { method: 'POST', body: JSON.stringify(body) });
 export const deleteDividend = (id)      => request(`/dividends/${id}`, { method: 'DELETE' });
 
+// Corporate Actions (Sự kiện quyền tự động)
+export const fetchCorporateActions            = ()     => request('/corporate-actions');
+export const fetchCorporateActionSuggestions  = ()     => request('/corporate-actions/suggestions');
+export const previewCorporateAction           = (body) => request('/corporate-actions/preview', { method: 'POST', body: JSON.stringify(body) });
+export const applyCorporateActionApi          = (body) => request('/corporate-actions', { method: 'POST', body: JSON.stringify(body) });
+export const deleteCorporateActionApi         = (id)   => request(`/corporate-actions/${id}`, { method: 'DELETE' });
+
 export const fetchBackup     = ()        => request('/backup');
 export const restoreData     = (body)    => request('/restore',  { method: 'POST', body: JSON.stringify(body) });
 export const clearUserData   = ()        => request('/user-data', { method: 'DELETE' });
@@ -213,6 +222,7 @@ export const fetchMarketIndex = (force = false) =>
 
 // Valuation & Local JSON APIs
 export const fetchValuationStocks = () => request('/valuation/stocks');
+export const fetchDeepValueScan   = () => request('/valuation/deep-value-scan');
 export const fetchValuationMacro  = () => request('/valuation/macro');
 export const fetchMacroConfig     = () => request('/valuation/macro/config');
 export const fetchMacroIndicators = () => request('/valuation/macro-indicators');

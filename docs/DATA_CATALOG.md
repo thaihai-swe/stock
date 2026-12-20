@@ -12,7 +12,7 @@ Toàn bộ hệ thống được phân định rạch ròi theo triết lý **Hy
 
 | Tầng Dữ Liệu | Đối Tượng Dữ Liệu | File / DB Lưu Trữ | Trạng Thái Git | Chu Kỳ Cập Nhật & Trigger | Mục Đích Sử Dụng |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TẦNG 1: ACID Relational Database** | Sổ lệnh Mua/Bán (`buy_orders`, `sell_orders`), cổ tức, watchlist, tài khoản, hàng đợi yêu cầu (`requested_stocks`), cấu hình | `data/stock.db` (Local) / Turso Cloud (Vercel) | **GITIGNORED (100%)** | Realtime khi user thao tác. Sao lưu/khôi phục qua `scripts/db_manager.py`. | Đảm bảo toàn vẹn giao dịch (ACID), bảo mật thông tin cá nhân. |
+| **TẦNG 1: ACID Relational Database** | Sổ lệnh Mua/Bán (`buy_orders`, `sell_orders`), cổ tức (`dividends`), sự kiện quyền (`corporate_actions`), watchlist, tài khoản, hàng đợi yêu cầu (`requested_stocks`), cấu hình | `data/stock.db` (Local) / Turso Cloud (Vercel) | **GITIGNORED (100%)** | Realtime khi user thao tác. Sao lưu/khôi phục qua `scripts/db_manager.py`. | Đảm bảo toàn vẹn giao dịch (ACID), bảo mật thông tin cá nhân. |
 | **TẦNG 2: Ephemeral Intraday Cache** | Thị giá khớp lệnh realtime, điểm số VNINDEX & VN30 trong phiên | RAM Node.js + `data/prices_cache.json` | **GITIGNORED (100%)** | Trong phiên (9:00 - 15:00 T2-T6). Cache TTL 1h (`priceService.js`). | Phục vụ realtime UI mà không gây ô nhiễm lịch sử Git. |
 | **TẦNG 3: Daily EOD Snapshot JSON** | TradingView Scanner 50+ chỉ số, Nhiệt kế VN-Index EOD, Vàng SJC/PNJ/TG, Dầu, Tỷ giá, 60 nến DNSE, Snapshot Hàng đợi yêu cầu | `data/fundamentals_cache.json`, `data/macro_valuation.json`, `data/financials/<MÃ>.json`, `data/requested_stocks.json`, `data/supported_stocks.json` | **COMMIT VỀ GIT** | **Daily EOD (18:00 T2-T6)**: GitHub Actions `daily-eod-sync.yml` (`run_pipeline.py --cadence daily`). | Đảm bảo web Vercel có số liệu EOD mới nhất và tự động nạp mã yêu cầu mới. |
 | **TẦNG 4: Weekly Macro, Sector & AI Suite** | 95 Chỉ số TradingEconomics, 10 nhóm ngành GICS, Simply Wall St, Tin tức 30 ngày, AI Portfolio Stress-Tester, AI Stock Suite (Delta 6d) | `data/macro_indicators.json`, `data/sector_valuation_cache.json`, `data/market_valuation_history.json`, `data/portfolio_ai_insights.json`, `data/financials/<MÃ>.json` | **COMMIT VỀ GIT** | **Weekly (10:00 Sáng T7)**: GitHub Actions `weekly-macro-sync.yml` (`run_pipeline.py --cadence weekly`). | Cung cấp dữ liệu vĩ mô, luân chuyển ngành và toàn bộ nhận định AI 1 tuần/lần. |
@@ -1587,6 +1587,50 @@ Nhằm đảm bảo tính minh bạch tuyệt đối đối với người sử 
   | `defaultBenchmarkSavingsRate`| `number` | `5.5%` | Lãi suất tiền gửi tiết kiệm 12 tháng bình quân của các NHTM để làm benchmark phi rủi ro. |
   | `defaultAnnualCpi` | `number` | `5.08%` | Tỷ lệ lạm phát CPI hàng năm mặc định dùng trong các phép tính chiết khấu sức mua. |
   | `realReturnBrackets` | `array` | 4 bậc | Thang đánh giá thành quả sức mua: `OUTPERFORM` ($> +10\%$), `BEAT_INFLATION` ($+3\%$ đến $+10\%$), `PRESERVED` ($0\%$ đến $+3\%$), `EROSION` ($< 0\%$ - Bị lạm phát bào mòn). |
+
+---
+
+### PHÂN HỆ 15: TRÌNH XỬ LÝ SỰ KIỆN QUYỀN TỰ ĐỘNG (CORPORATE ACTIONS ENGINE)
+
+* **Vị trí lưu trữ**:
+  - **Tầng 1 (ACID SQLite / Turso)**: Bảng `corporate_actions` trong `data/stock.db` (khởi tạo tại `server/storage/db.js`, repository tại `server/storage/repos/corporateActionsRepo.js`).
+  - **Nguồn tự động gợi ý**: Đọc mảng `corporateEvents` từ `data/financials/<MÃ>.json` (`server/services/corporateActionsService.js`).
+  - **API Endpoints** (`server/routes/corporateActionRoutes.js`):
+    - `GET /api/corporate-actions` — Lấy lịch sử sự kiện quyền đã áp dụng của người dùng.
+    - `GET /api/corporate-actions/suggestions` — Quét tự động sự kiện quyền chưa hạch toán cho các mã nắm giữ trước ngày GDKHQ.
+    - `POST /api/corporate-actions/preview` — Mô phỏng tác động Trước/Sau lên số lượng CP, giá vốn TB và tiền mặt.
+    - `POST /api/corporate-actions` — Hạch toán nguyên tử (tạo bản ghi `corporate_actions`, lô `buy_orders`, bản ghi `dividends` và cập nhật `cash_balance`).
+    - `DELETE /api/corporate-actions/:id` — Hoàn tác an toàn (chặn hoàn tác nếu lô CP phát sinh đã khớp bán).
+  - **Giao diện trực quan**: `src/components/CorporateActionsManager.jsx` (tích hợp trong tab `🎁 Quyền & Cổ Tức` tại `src/components/DividendManager.jsx`).
+* **Đặc tả Schema bảng `corporate_actions`**:
+  | Cột SQLite | Key JSON | Kiểu Dữ Liệu | Ý Nghĩa Nghiệp Vụ |
+  | :--- | :--- | :--- | :--- |
+  | `id` | `id` | `TEXT (UUID)` | Khóa chính duy nhất của bản ghi sự kiện quyền. |
+  | `symbol` | `symbol` | `TEXT` | Mã cổ phiếu áp dụng quyền. |
+  | `action_type` | `actionType` | `TEXT` | 4 loại chuẩn TTCK VN: `STOCK_DIVIDEND`, `RIGHTS_ISSUE`, `CASH_DIVIDEND`, `SPLIT`. |
+  | `ex_date` | `exDate` | `TEXT (YYYY-MM-DD)` | Ngày Giao Dịch Không Hưởng Quyền (GDKHQ). Chỉ lệnh mua trước `ex_date` mới được tính hưởng quyền. |
+  | `settlement_date` | `settlementDate` | `TEXT` | Ngày dự kiến cổ phiếu thưởng / mua quyền về tài khoản (tùy chọn). |
+  | `eligible_qty` | `eligibleQty` | `INTEGER` | Số lượng cổ phiếu đủ điều kiện hưởng quyền trước ngày GDKHQ. |
+  | `ratio_receive` / `ratio_base` | `ratioReceive` / `ratioBase` | `REAL` | Tỷ lệ thực hiện quyền (sở hữu `ratioBase` CP nhận/mua thêm `ratioReceive` CP). |
+  | `new_shares` | `newShares` | `INTEGER` | Số lượng cổ phiếu mới phát sinh (làm tròn xuống hàng đơn vị theo quy chế VSD). |
+  | `fractional_shares` | `fractionalShares` | `REAL` | Phần cổ phiếu lẻ sau làm tròn VSD. |
+  | `odd_lot_cash_price` / `odd_lot_cash` | `oddLotCashPrice` / `oddLotCash` | `REAL` | Giá mua lại cổ phiếu lẻ (VNĐ/cp) và tổng tiền mặt nhận lại từ phần lẻ. |
+  | `issue_price` | `issuePrice` | `REAL` | Giá phát hành ưu đãi cho `RIGHTS_ISSUE` (VNĐ/cp). |
+  | `cash_per_share` / `tax_pct` | `cashPerShare` / `taxPct` | `REAL` | Tiền cổ tức/cp và thuế TNCN (%) cho `CASH_DIVIDEND`. |
+  | `gross_amount` / `tax_amount` / `net_cash_impact` | `grossAmount` / `taxAmount` / `netCashImpact` | `REAL` | Tổng giá trị, thuế và tác động ròng lên số dư tiền mặt (`+` thu tiền, `-` chi tiền mua quyền). |
+  | `linked_buy_order_id` / `linked_dividend_id` | `linkedBuyOrderId` / `linkedDividendId` | `TEXT` | ID liên kết tới lô `buy_orders` và bản ghi `dividends` để hỗ trợ hoàn tác nguyên tử 1 chạm. |
+  | `note` / `created_at` / `user_id` | `note` / `createdAt` / `userId` | `TEXT` | Ghi chú sự kiện, ngày hạch toán và mã định danh người dùng. |
+
+---
+
+### PHÂN HỆ 16: MA TRẬN HỘI TỤ CƠ BẢN × KỸ THUẬT & BỘ QUÉT TIỀN MẶT RÒNG GRAHAM
+
+* **Endpoint API**: `GET /api/valuation/deep-value-scan` (`server/routes/valuation/valuationStockRoutes.js`).
+* **Nguồn dữ liệu**: Hợp nhất thời gian thực (có RAM cache) từ `data/fundamentals_cache.json` và toàn bộ `data/financials/*.json`.
+* **Trường dữ liệu trả về mỗi mã**: `symbol`, `name`, `sector`, `isBank`, `close`, `high52w`, `low52w`, `range52wPercent`, `drawdownFrom52wHighPct`, `earningsGrowthYoYPct`, `revenueGrowthYoYPct`, `marketCapBn`, `cashTotalBn` (`cashAndEquivalents + shortTermInvestments`), `totalDebtBn`, `netCashBn`, `netCashToMarketCapPct`, `pe`, `pb`, `roe`, `consensusFairValue`, `marginOfSafety`, `techScore`, `recommendText`.
+* **Giao diện trực quan**: `src/components/dashboard/ConfluenceAndDeepValueCard.jsx` (3 chế độ: Ma Trận Hội Tụ 4G, Bộ Quét Tiền Mặt Ròng Graham, Bộ Quét Bán Tháo Quá Đà Overreaction) và `src/components/valuation/PriceVsFairValueDriftCard.jsx` (Biểu đồ dịch chuyển Giá trị nội tại theo thời gian tại Tab Định Giá).
+
+
 
 
 

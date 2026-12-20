@@ -1,11 +1,12 @@
 import React from 'react';
 import { formatVND } from '../../utils/format.js';
 import IntelligenceBadge from '../common/IntelligenceBadge.jsx';
+import SelfValuationPercentileGauge from './SelfValuationPercentileGauge.jsx';
 
-export default function HistoricalValuationBandCard({ historicalBands, currentPrice, symbol, eps, bvps }) {
-  if (!historicalBands) return null;
+export default function HistoricalValuationBandCard({ historicalBands, financials, currentPrice, symbol, eps, bvps }) {
+  if (!historicalBands && !financials) return null;
 
-  const { peBand = {}, pbBand = {}, priceBands = {} } = historicalBands;
+  const { peBand = {}, pbBand = {}, priceBands = {} } = historicalBands || {};
 
   const renderBandGauge = (label, band = {}, unit = 'x') => {
     const p25 = band.p25 ?? 0;
@@ -125,6 +126,16 @@ export default function HistoricalValuationBandCard({ historicalBands, currentPr
           </span>
         </div>
       </div>
+
+      {/* ── THƯỚC ĐO PHÂN VỊ ĐỊNH GIÁ TỰ THÂN (0-100% PERCENTILE GAUGE) ── */}
+      <SelfValuationPercentileGauge
+        financials={financials}
+        historicalBands={historicalBands}
+        currentPrice={currentPrice}
+        symbol={symbol}
+        eps={eps}
+        bvps={bvps}
+      />
 
       {/* ── 2 GAUGES P/E & P/B BANDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

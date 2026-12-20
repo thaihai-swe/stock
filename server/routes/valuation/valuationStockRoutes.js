@@ -317,4 +317,149 @@ router.post('/valuation/ai-refresh/:symbol', asyncHandler(async (req, res) => {
   return res.status(404).json({ error: `Không tìm thấy file BCTC sau khi chạy AI cho ${sym}` });
 }));
 
+/**
+ * 9. GET /api/valuation/deep-value-scan
+ * Quét nhanh toàn bộ kho fundamentals_cache.json + data/financials/*.json để phục vụ:
+ * - Ma Trận Hội Tụ Cơ Bản × Kỹ Thuật (4 Góc Phần Tư)
+ * - Bộ Quét Tiền Mặt Ròng Graham (Net-Cash Deep Value Scanner)
+ */
+router.get('/valuation/deep-value-scan', (req, res) => {
+  try {
+    const rawFund = readJsonCached(FUNDAMENTALS_FILE, { fallback: {} });
+    const fundMap = rawFund?.data && typeof rawFund.data === 'object' ? rawFund.data : rawFund;
+
+    const allSymbols = new Set(
+      Object.keys(fundMap || {}).filter(k => !k.startsWith('_'))
+    );
+
+    if (fs.existsSync(FINANCIALS_DIR)) {
+      for (const file of fs.readdirSync(FINANCIALS_DIR)) {
+        if (file.endsWith('.json')) {
+          allSymbols.add(file.replace(/\.json$/i, '').toUpperCase());
+        }
+      }
+    }
+
+    const stocks = [];
+    for (const sym of Array.from(allSymbols).sort()) {
+      const f = fundMap?.[sym] || {};
+      const finPath = path.join(FINANCIALS_DIR, `${sym}.json`);
+      const fin = fs.existsSync(finPath) ? readJsonCached(finPath, { fallback: null }) : null;
+
+      const quarterly = Array.isArray(fin?.quarterly) ? fin.quarterly : [];
+      const yearly = Array.isArray(fin?.yearly) ? fin.yearly : [];
+      const latestQ = quarterly.length > 0 ? quarterly[quarterly.length - 1] : null;
+      const latestY = yearly.length > 0 ? yearly[yearly.length - 1] : null;
+
+      const cashEq = Number(latestQ?.cashAndEquivalents ?? latestY?.cashAndEquivalents ?? 0);
+      const stInv = Number(latestQ?.shortTermInvestments ?? latestY?.shortTermInvestments ?? 0);
+      const cashTotalBn = Math.round((cashEq + stInv) * 10) / 10;
+
+      const finDebtBn = Number(latestQ?.totalDebt ?? latestY?.totalDebt ?? 0);
+      const fundDebtRaw = Number(f?.health?.totalDebt ?? 0);
+      const totalDebtBn = finDebtBn > 0
+        ? Math.round(finDebtBn * 10) / 10
+        : (fundDebtRaw > 0 ? Math.round((fundDebtRaw > 1e9 ? fundDebtRaw / 1e9 : fundDebtRaw) * 10) / 10 : 0);
+
+      const rawMc = Number(f?.scale?.marketCap ?? 0);
+      const marketCapBn = rawMc > 0 ? Math.round((rawMc > 1e9 ? rawMc / 1e9 : rawMc) * 10) / 10 : 0;
+
+      const netCashBn = Math.round((cashTotalBn - totalDebtBn) * 10) / 10;
+      const netCashToMarketCapPct = marketCapBn > 0
+        ? Math.round((netCashBn / marketCapBn) * 1000) / 10
+        : null;
+
+      const sector = String(f?.sector || fin?._meta?.sector || '').trim();
+      const industry = String(f?.industry || fin?._meta?.industry || '').trim();
+      const sectorLower = `${sector} ${industry}`.toLowerCase();
+      const isBank =
+        sectorLower.includes('ngân hàng') ||
+        sectorLower.includes('bank') ||
+        sectorLower.includes('tài chính') ||
+        sectorLower.includes('chứng khoán') ||
+        sectorLower.includes('bảo hiểm') ||
+        (latestQ && Number(latestQ.grossProfit || 0) === 0 && Number(latestQ.inventory || 0) === 0 && Number(latestQ.totalAssets || 0) > 100000);
+
+      const val = f?.valuation || fin?.valuationMultiples || {};
+      const tech = f?.technicals || {};
+
+      // Chuẩn hóa Tech Score sang thang -100 .. +100
+      let techScore = Number(tech.techScore);
+      if (!Number.isFinite(techScore) || (techScore === 0 && Number.isFinite(Number(tech.recommendScore)) && Number(tech.recommendScore) !== 0)) {
+        techScore = Math.round(Number(tech.recommendScore || 0) * 100);
+      }
+
+      const marginOfSafety = val.marginOfSafety !== undefined && val.marginOfSafety !== null
+        ? Number(val.marginOfSafety)
+        : null;
+
+      // Tính Drawdown từ đỉnh 52 tuần & Tăng trưởng LNST/Doanh thu YoY cho Overreaction Scanner
+      const perf = f?.performance || {};
+      const closePrice = Number(f?.close || 0);
+      const high52w = Number(perf.high52w || 0);
+      const low52w = Number(perf.low52w || 0);
+      const drawdownFrom52wHighPct = (closePrice > 0 && high52w > 0)
+        ? Math.round(((closePrice - high52w) / high52w) * 1000) / 10
+        : null;
+
+      let earningsGrowthYoYPct = null;
+      let revenueGrowthYoYPct = null;
+      if (yearly.length >= 2) {
+        const sortedY = [...yearly].sort((a, b) => String(a.year || '').localeCompare(String(b.year || '')));
+        const yCurr = sortedY[sortedY.length - 1];
+        const yPrev = sortedY[sortedY.length - 2];
+        const niCurr = Number(yCurr?.netIncomeParent || yCurr?.netIncome || 0);
+        const niPrev = Number(yPrev?.netIncomeParent || yPrev?.netIncome || 0);
+        if (Math.abs(niPrev) > 1) {
+          earningsGrowthYoYPct = Math.round(((niCurr - niPrev) / Math.abs(niPrev)) * 1000) / 10;
+        }
+        const revCurr = Number(yCurr?.revenue || 0);
+        const revPrev = Number(yPrev?.revenue || 0);
+        if (revPrev > 1) {
+          revenueGrowthYoYPct = Math.round(((revCurr - revPrev) / revPrev) * 1000) / 10;
+        }
+      }
+
+      stocks.push({
+        symbol: sym,
+        name: f?.name || fin?._meta?.name || sym,
+        sector: sector || 'Khác',
+        industry: industry || '',
+        isBank,
+        close: closePrice,
+        change: Number(f?.change || 0),
+        high52w: high52w > 0 ? Math.round(high52w) : null,
+        low52w: low52w > 0 ? Math.round(low52w) : null,
+        range52wPercent: perf.range52wPercent !== undefined ? Number(perf.range52wPercent) : null,
+        drawdownFrom52wHighPct,
+        earningsGrowthYoYPct,
+        revenueGrowthYoYPct,
+        marketCapBn,
+        cashTotalBn,
+        totalDebtBn,
+        netCashBn,
+        netCashToMarketCapPct,
+        pe: Number(val.pe ?? fin?.financialRatios?.valuation?.pe ?? 0) || null,
+        pb: Number(val.pb ?? fin?.financialRatios?.valuation?.pb ?? 0) || null,
+        roe: Number(f?.profitability?.roe ?? fin?.financialRatios?.profitability?.roe ?? 0) || null,
+        consensusFairValue: Number(val.consensusFairValue || 0) || null,
+        marginOfSafety,
+        techScore: Number.isFinite(techScore) ? techScore : 0,
+        recommendText: tech.recommendText || tech.techScoreVerdict || 'Trung lập',
+        latestPeriod: latestQ?.period || latestY?.year || '',
+        hasFinancials: Boolean(fin),
+      });
+    }
+
+    return res.json({
+      total: stocks.length,
+      updatedAt: rawFund?._meta?.updatedAt || new Date().toISOString(),
+      stocks,
+    });
+  } catch (error) {
+    console.error('Lỗi quét deep-value-scan:', error);
+    return res.status(500).json({ error: error.message });
+  }
+});
+
 export default router;

@@ -203,6 +203,40 @@ export async function initDatabase() {
     );
   `);
 
+  // 6d. Tạo bảng corporate_actions (Lịch sử áp dụng Sự kiện Quyền tự động: Cổ tức CP, Quyền mua, Cổ tức tiền, Chia tách)
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS corporate_actions (
+      id TEXT PRIMARY KEY,
+      symbol TEXT NOT NULL,
+      action_type TEXT NOT NULL,
+      ex_date TEXT NOT NULL,
+      settlement_date TEXT DEFAULT '',
+      eligible_qty INTEGER NOT NULL,
+      ratio_receive REAL DEFAULT 0,
+      ratio_base REAL DEFAULT 1,
+      new_shares INTEGER DEFAULT 0,
+      fractional_shares REAL DEFAULT 0,
+      odd_lot_cash_price REAL DEFAULT 0,
+      odd_lot_cash REAL DEFAULT 0,
+      issue_price REAL DEFAULT 0,
+      cash_per_share REAL DEFAULT 0,
+      tax_pct REAL DEFAULT 0,
+      gross_amount REAL DEFAULT 0,
+      tax_amount REAL DEFAULT 0,
+      net_cash_impact REAL DEFAULT 0,
+      linked_buy_order_id TEXT DEFAULT '',
+      linked_dividend_id TEXT DEFAULT '',
+      note TEXT DEFAULT '',
+      created_at TEXT,
+      user_id TEXT DEFAULT 'demo'
+    );
+  `);
+  try {
+    await db.execute(`CREATE INDEX IF NOT EXISTS idx_corporate_actions_user_date ON corporate_actions(user_id, ex_date DESC);`);
+  } catch (e) {
+    // bỏ qua nếu index đã tồn tại
+  }
+
   // 7. Migration an toàn: Bổ sung cột user_id vào các database đã có sẵn dữ liệu
   await addColumnSafe('buy_orders', 'user_id TEXT DEFAULT "demo"');
   await addColumnSafe('sell_orders', 'user_id TEXT DEFAULT "demo"');

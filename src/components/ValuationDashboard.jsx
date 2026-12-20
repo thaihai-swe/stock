@@ -28,6 +28,7 @@ const RawJsonInspectorPanel = lazy(() => import('./valuation/RawJsonInspectorPan
 import ValuationSevenZonesCard from './valuation/ValuationSevenZonesCard.jsx';
 const ValuationTrapsCard = lazy(() => import('./valuation/ValuationTrapsCard.jsx'));
 const HistoricalValuationBandCard = lazy(() => import('./valuation/HistoricalValuationBandCard.jsx'));
+const PriceVsFairValueDriftCard = lazy(() => import('./valuation/PriceVsFairValueDriftCard.jsx'));
 const ValuationFormulasDeconstructionCard = lazy(() => import('./valuation/ValuationFormulasDeconstructionCard.jsx'));
 const DcfValuationCard = lazy(() => import('./valuation/DcfValuationCard.jsx'));
 const FinValLabCard = lazy(() => import('./valuation/FinValLabCard.jsx'));
@@ -44,6 +45,9 @@ const InteractiveValuationSandboxCard = lazy(() => import('./valuation/Interacti
 const ClassicInvestmentPhilosophiesCard = lazy(() => import('./valuation/ClassicInvestmentPhilosophiesCard.jsx'));
 const QualityOfEarningsCard = lazy(() => import('./valuation/QualityOfEarningsCard.jsx'));
 const SmartStatementNotesCard = lazy(() => import('./valuation/SmartStatementNotesCard.jsx'));
+const QuarterlyEarningsDeltaCard = lazy(() => import('./valuation/QuarterlyEarningsDeltaCard.jsx'));
+const BusinessInflectionCard = lazy(() => import('./valuation/BusinessInflectionCard.jsx'));
+const CoreEarningsAndOwnerEarningsCard = lazy(() => import('./valuation/CoreEarningsAndOwnerEarningsCard.jsx'));
 const AiExecutiveSummaryCard = lazy(() => import('./valuation/AiExecutiveSummaryCard.jsx'));
 const OrderFlowDynamicsCard = lazy(() => import('./valuation/OrderFlowDynamicsCard.jsx'));
 
@@ -61,14 +65,14 @@ const WORKSPACES = [
     label: '2. Báo Cáo Tài Chính & Chỉ Số',
     icon: '📊',
     badge: 'VAS / TT200',
-    desc: '3 BCTC, Sổ Tay Thuyết Minh BCTC, 54 Tỷ Số Ratios, Extended DuPont & Ngành',
+    desc: 'Soi Biến Động BCTC 30s, 3 BCTC VAS, Thuyết Minh, 54 Tỷ Số Ratios, Extended DuPont & Ngành',
   },
   {
     id: 'forensics-health',
     label: '3. Pháp Y BCTC & Sức Khỏe',
     icon: '🛡️',
-    badge: '4 Công Cụ',
-    desc: 'Pháp Y Beneish & Chất Lượng LN Sloan, Sức Khỏe Tài Chính, Cổ Tức FCF & Cổ Đông',
+    badge: '5 Công Cụ',
+    desc: 'Phân Rã Lợi Nhuận Core/One-Off & Buffett Owner Earnings, Pháp Y Beneish & Sloan, Sức Khỏe TC, Cổ Tức & Cổ Đông',
   },
   {
     id: 'market-dynamics',
@@ -86,10 +90,13 @@ const WORKSPACE_CARDS = {
     { id: 'card-seven-zones', label: '7 Vùng & Bẫy', icon: '🎯' },
     { id: 'card-valuation-lab', label: 'Sandbox · DCF · Lab', icon: '🧪' },
     { id: 'card-philosophies', label: '6 Triết Lý', icon: '📜' },
-    { id: 'card-bands', label: 'PE/PB Bands', icon: '📊' },
+    { id: 'card-bands', label: 'Phân Vị & Bands', icon: '🧭' },
+    { id: 'card-value-drift', label: 'Price vs Value Drift', icon: '📈' },
     { id: 'card-formulas', label: 'Giải Phẫu Toán', icon: '🧮' },
   ],
   'financial-statements': [
+    { id: 'card-earnings-delta', label: 'Soi Biến Động 30s', icon: '⚡' },
+    { id: 'card-inflection', label: 'Điểm Uốn KD', icon: '🚀' },
     { id: 'card-statements', label: '3 BCTC VAS', icon: '📑' },
     { id: 'card-notes', label: 'Thuyết Minh', icon: '📝' },
     { id: 'card-ratios', label: '54 Tỷ Số', icon: '📐' },
@@ -97,6 +104,7 @@ const WORKSPACE_CARDS = {
     { id: 'card-industry', label: 'Đặc Thù Ngành', icon: '🏭' },
   ],
   'forensics-health': [
+    { id: 'card-core-owner-earnings', label: 'Core & Owner Earnings', icon: '🧬' },
     { id: 'card-forensics', label: 'Pháp Y & CL LN', icon: '🕵️' },
     { id: 'card-health', label: 'Sức Khỏe TC', icon: '🏥' },
     { id: 'card-dividend', label: 'Cổ Tức FCF', icon: '💵' },
@@ -691,21 +699,22 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
             />
           </ValuationCardContainer>
 
-          {/* Card 5: Dải Băng Phân Vị Lịch Sử 5 Năm P/E & P/B */}
+          {/* Card 5: Thước Đo Phân Vị Định Giá Lịch Sử & Dải Băng P/E, P/B */}
           <ValuationCardContainer
             id="card-bands"
-            title="Dải Băng Phân Vị Lịch Sử 5 Năm P/E & P/B (P25 - P50 - P75)"
-            icon="📊"
-            badge="Chu Kỳ 5 Năm"
+            title="Thước Đo Phân Vị Định Giá Lịch Sử & Dải Băng P/E, P/B"
+            icon="🧭"
+            badge="0–100% Percentile"
             isCollapsed={!!collapsedCards['card-bands']}
             onToggleCollapse={() => handleToggleCollapse('card-bands')}
-            teaserContent="Khảo sát dải định giá bội số lịch sử 5 năm định vị vùng định giá hấp dẫn"
+            teaserContent="Đồng hồ phân vị lịch sử 0–100%, Z-Score, hồi quy trung vị P50 & dải băng P25–P75 của riêng doanh nghiệp"
           >
             <HistoricalValuationBandCard
               historicalBands={
                 currentStock.valuation?.historicalBands ||
                 financials?.valuationMultiples?.historicalBands
               }
+              financials={financials}
               currentPrice={currentStock.close}
               symbol={selectedSymbol}
               eps={
@@ -718,6 +727,31 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
                 currentStock.bvps ||
                 financials?.valuationMultiples?.bvps
               }
+            />
+          </ValuationCardContainer>
+
+          {/* Card 5b: Biểu Đồ Dịch Chuyển Giá Trị Nội Tại Theo Thời Gian (Price vs Fair Value Drift) */}
+          <ValuationCardContainer
+            id="card-value-drift"
+            title="Biểu Đồ Biến Động Giá Trị Nội Tại Theo Thời Gian (Price vs Fair Value Drift)"
+            icon="📈"
+            badge="Value Compounding"
+            isCollapsed={!!collapsedCards['card-value-drift']}
+            onToggleCollapse={() => handleToggleCollapse('card-value-drift')}
+            teaserContent="Phân biệt cổ phiếu rẻ lên vì giá giảm hay rẻ lên vì doanh nghiệp liên tục tăng trưởng Giá trị nội tại"
+          >
+            <PriceVsFairValueDriftCard
+              financials={financials}
+              historicalBands={
+                currentStock.valuation?.historicalBands ||
+                financials?.valuationMultiples?.historicalBands
+              }
+              currentPrice={currentStock.close}
+              consensusFairValue={
+                currentStock.valuation?.consensusFairValue ||
+                financials?.valuationMultiples?.consensusFairValue
+              }
+              symbol={selectedSymbol}
             />
           </ValuationCardContainer>
 
@@ -746,6 +780,40 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
         <div className={cardsContainerClass}>
           {financials ? (
             <>
+              {/* Card 0: Thẻ Soi Biến Động BCTC 30 Giây (Quarterly Earnings Delta & Anomaly Highlighter) */}
+              <ValuationCardContainer
+                id="card-earnings-delta"
+                title="Soi Biến Động BCTC 30 Giây (Earnings Delta & Anomaly Highlighter)"
+                icon="⚡"
+                badge="YoY / QoQ"
+                isCollapsed={!!collapsedCards['card-earnings-delta']}
+                onToggleCollapse={() => handleToggleCollapse('card-earnings-delta')}
+                className={viewMode === 'grid' ? 'xl:col-span-2' : ''}
+                teaserContent="Đọc nhanh biến động Doanh thu, LNST, Biên lợi nhuận (bps), Top chỉ tiêu nhảy vọt & cờ cảnh báo bất thường"
+              >
+                <QuarterlyEarningsDeltaCard
+                  financials={financials}
+                  symbol={selectedSymbol}
+                />
+              </ValuationCardContainer>
+
+              {/* Card 0b: Bộ Quét Điểm Uốn Kinh Doanh (Business Inflection Point Detector) */}
+              <ValuationCardContainer
+                id="card-inflection"
+                title='Bộ Quét "Điểm Uốn Kinh Doanh" (Business Inflection Detector)'
+                icon="🚀"
+                badge="4 Tín Hiệu Chu Kỳ"
+                isCollapsed={!!collapsedCards['card-inflection']}
+                onToggleCollapse={() => handleToggleCollapse('card-inflection')}
+                className={viewMode === 'grid' ? 'xl:col-span-2' : ''}
+                teaserContent="Phát hiện sớm đảo chiều LNST, biên gộp tạo đáy, nghiệm thu dự án XDCB sang TSCĐ và xả tồn kho thành công"
+              >
+                <BusinessInflectionCard
+                  financials={financials}
+                  symbol={selectedSymbol}
+                />
+              </ValuationCardContainer>
+
               {/* Card 1: 3 BCTC Chuẩn VAS TT200 & CAGR */}
               <ValuationCardContainer
                 id="card-statements"
@@ -866,6 +934,26 @@ export default function ValuationDashboard({ data, refreshKey, onSwitchTab, init
       {/* 🛡️ KHÔNG GIAN 3: PHÁP Y BCTC, SỨC KHỎE & DÒNG TIỀN */}
       {activeWorkspace === 'forensics-health' && (
         <div className={cardsContainerClass}>
+          {/* Card 0: Phân Rã Lợi Nhuận Core vs One-Off & Buffett Owner Earnings */}
+          {financials && (
+            <ValuationCardContainer
+              id="card-core-owner-earnings"
+              title="Phân Rã Lợi Nhuận (Core vs One-Off) & Buffett Owner Earnings"
+              icon="🧬"
+              badge="Chất Lượng Tiền Thật"
+              isCollapsed={!!collapsedCards['card-core-owner-earnings']}
+              onToggleCollapse={() => handleToggleCollapse('card-core-owner-earnings')}
+              className={viewMode === 'grid' ? 'xl:col-span-2' : ''}
+              teaserContent="Bóc tách tăng trưởng LNTT từ Doanh thu vs Biên cốt lõi vs Phi cốt lõi và tính Lợi nhuận Chủ sở hữu thực theo Warren Buffett"
+            >
+              <CoreEarningsAndOwnerEarningsCard
+                financials={financials}
+                stockItem={currentStock}
+                symbol={selectedSymbol}
+              />
+            </ValuationCardContainer>
+          )}
+
           {/* Card 1: Gộp Pháp Y BCTC (Beneish M-Score) & Chất Lượng Lợi Nhuận (Sloan) */}
           {financials && (
             <ValuationCardContainer

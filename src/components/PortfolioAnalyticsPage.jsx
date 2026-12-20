@@ -78,6 +78,7 @@ export default function PortfolioAnalyticsPage({
         onSelectSymbolModal={setSelectedSymbolModal}
         onNavigateBuy={onNavigateBuy}
         onNavigateSell={onNavigateSell}
+        onSwitchTab={onSwitchTab}
         onRefreshSuccess={onSuccess}
       />
 

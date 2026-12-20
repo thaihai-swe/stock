@@ -2,6 +2,7 @@ import { Suspense, lazy, useMemo, useState } from 'react';
 import { TIMEFRAME_IDS } from '../../utils/timeframe.js';
 
 const PerformanceReportView = lazy(() => import('./performance-report/PerformanceReportView.jsx'));
+const FundBenchmarkDuelCard = lazy(() => import('./FundBenchmarkDuelCard.jsx'));
 const MonthlyPLChart = lazy(() => import('../charts/MonthlyPLChart.jsx'));
 const WaterfallReturnChart = lazy(() => import('../charts/WaterfallReturnChart.jsx'));
 const TradeExpectancyCard = lazy(() => import('./TradeExpectancyCard.jsx'));
@@ -19,6 +20,7 @@ const PortfolioPhilosophiesCard = lazy(() => import('./PortfolioPhilosophiesCard
 const EarningsSeasonRadarCard = lazy(() => import('./EarningsSeasonRadarCard.jsx'));
 const PortfolioChart = lazy(() => import('../charts/PortfolioChart.jsx'));
 const PortfolioCorrelationRebalancer = lazy(() => import('./PortfolioCorrelationRebalancer.jsx'));
+const ConfluenceAndDeepValueCard = lazy(() => import('./ConfluenceAndDeepValueCard.jsx'));
 
 function ModuleLoadingFallback() {
   return (
@@ -47,6 +49,7 @@ export default function DashboardAnalyticsHub({
   onSelectSymbolModal,
   onNavigateBuy,
   onNavigateSell,
+  onSwitchTab,
   onRefreshSuccess,
 }) {
   const [activeGroup, setActiveGroup] = useState('performance'); // 'performance' | 'risk' | 'quality'
@@ -65,6 +68,13 @@ export default function DashboardAnalyticsHub({
           shortLabel: 'Factsheet',
           icon: '🏛️',
           desc: 'TWR vs XIRR, tăng trưởng 100tr & Drawdown vs VN-Index/VN30, bảng nhiệt theo tháng, Up/Down Capture & Attribution',
+        },
+        {
+          id: 'benchmark_duel',
+          label: 'Đấu Trường Quỹ & ETF Việt Nam',
+          shortLabel: 'Đấu Trường ETF',
+          icon: '🏆',
+          desc: 'So sánh trực tiếp đường tăng trưởng 100tr, Alpha, Max Drawdown & Sharpe của danh mục với ETF E1VFVN30, FUEVFVND, FUESSVFL, VN-Index & Tiết kiệm',
         },
         {
           id: 'cashflow_pl',
@@ -138,6 +148,13 @@ export default function DashboardAnalyticsHub({
           icon: '⚖️',
           desc: 'Cấu trúc tỷ trọng theo Mã/Ngành GICS, ma trận tương quan 180 ngày và công cụ tái cân bằng tròn lô 100 CP',
         },
+        {
+          id: 'confluence_deep_value',
+          label: 'Hội Tụ Cơ Bản × Kỹ Thuật & Quét Tiền Mặt',
+          shortLabel: 'Hội Tụ & Tiền Mặt',
+          icon: '🎯',
+          desc: 'Ma trận 4 góc phần tư (Biên an toàn × Tech Score) và Bộ quét Graham Tiền mặt ròng / Vốn hóa',
+        },
       ],
     },
   ]), [timeWindow, periodLabel]);
@@ -166,6 +183,18 @@ export default function DashboardAnalyticsHub({
             fundamentalsMap={fundamentalsMap}
             cashBalance={cashBalance}
             onSelectSymbolModal={onSelectSymbolModal}
+          />
+        );
+      case 'benchmark_duel':
+        return (
+          <FundBenchmarkDuelCard
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
+            cashBalance={cashBalance}
           />
         );
       case 'cashflow_pl':
@@ -310,6 +339,15 @@ export default function DashboardAnalyticsHub({
               />
             </div>
           </div>
+        );
+      case 'confluence_deep_value':
+        return (
+          <ConfluenceAndDeepValueCard
+            portfolio={portfolio}
+            watchlist={watchlist}
+            onNavigateBuy={onNavigateBuy}
+            onSwitchTab={onSwitchTab}
+          />
         );
       default:
         return null;

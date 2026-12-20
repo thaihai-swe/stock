@@ -2,11 +2,18 @@ import { db, initDatabase } from './db.js';
 import { computePortfolio } from '../services/matchingService.js';
 import { verifyOrdersIntegrity } from './repos/integrityVerifier.js';
 import { adjustCashBalance } from './repos/watchlistAndSettingsRepo.js';
+import { mapCorporateAction } from './repos/corporateActionsRepo.js';
 import { v4 as uuidv4 } from 'uuid';
 
 export { getPortfolioAiInsight, savePortfolioAiInsight } from './repos/aiInsightsRepo.js';
 export { verifyOrdersIntegrity } from './repos/integrityVerifier.js';
 export { addCashDividend, addStockDividend, deleteDividend } from './repos/dividendRepo.js';
+export {
+  getCorporateActions,
+  applyCorporateAction,
+  deleteCorporateAction,
+  mapCorporateAction,
+} from './repos/corporateActionsRepo.js';
 export {
   addWatchlistItem,
   deleteWatchlistItem,
@@ -104,7 +111,7 @@ function mapWatchlist(r) {
 export async function getAllData(userId = 'demo') {
   await initDatabase();
 
-  const [buyRes, sellRes, divRes, watchRes, setRes] = await Promise.all([
+  const [buyRes, sellRes, divRes, watchRes, setRes, caRes] = await Promise.all([
     db.execute({
       sql: 'SELECT * FROM buy_orders WHERE user_id = ? ORDER BY date ASC, id ASC;',
       args: [userId],
@@ -125,12 +132,17 @@ export async function getAllData(userId = 'demo') {
       sql: 'SELECT * FROM app_settings WHERE user_id = ?;',
       args: [userId],
     }),
+    db.execute({
+      sql: 'SELECT * FROM corporate_actions WHERE user_id = ? ORDER BY ex_date DESC, created_at DESC, id DESC;',
+      args: [userId],
+    }),
   ]);
 
   const buyOrders = buyRes.rows.map(mapBuyOrder);
   const sellOrders = sellRes.rows.map(mapSellOrder);
   const dividends = divRes.rows.map(mapDividend);
   const watchlist = watchRes.rows.map(mapWatchlist);
+  const corporateActions = (caRes.rows || []).map(mapCorporateAction);
 
   let settings = {};
 
@@ -150,6 +162,7 @@ export async function getAllData(userId = 'demo') {
     buyOrders,
     sellOrders,
     dividends,
+    corporateActions,
     watchlist,
     settings,
     portfolio,
@@ -529,6 +542,7 @@ export async function restoreAllData(fullJson, userId = 'demo') {
     { sql: 'DELETE FROM buy_orders WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM sell_orders WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM dividends WHERE user_id = ?;', args: [userId] },
+    { sql: 'DELETE FROM corporate_actions WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM watchlist WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM app_settings WHERE user_id = ?;', args: [userId] },
   ];
@@ -608,6 +622,44 @@ export async function restoreAllData(fullJson, userId = 'demo') {
           d.netAmount || 0,
           d.note || '',
           d.createdAt || d.date,
+          userId,
+        ],
+      });
+    }
+  }
+
+  if (Array.isArray(fullJson.corporateActions)) {
+    for (const ca of fullJson.corporateActions) {
+      statements.push({
+        sql: `INSERT INTO corporate_actions
+              (id, symbol, action_type, ex_date, settlement_date, eligible_qty, ratio_receive, ratio_base,
+               new_shares, fractional_shares, odd_lot_cash_price, odd_lot_cash, issue_price, cash_per_share,
+               tax_pct, gross_amount, tax_amount, net_cash_impact, linked_buy_order_id, linked_dividend_id,
+               note, created_at, user_id)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+        args: [
+          ca.id,
+          ca.symbol,
+          ca.actionType,
+          ca.exDate,
+          ca.settlementDate || '',
+          ca.eligibleQty || 0,
+          ca.ratioReceive || 0,
+          ca.ratioBase || 1,
+          ca.newShares || 0,
+          ca.fractionalShares || 0,
+          ca.oddLotCashPrice || 0,
+          ca.oddLotCash || 0,
+          ca.issuePrice || 0,
+          ca.cashPerShare || 0,
+          ca.taxPct || 0,
+          ca.grossAmount || 0,
+          ca.taxAmount || 0,
+          ca.netCashImpact || 0,
+          ca.linkedBuyOrderId || '',
+          ca.linkedDividendId || '',
+          ca.note || '',
+          ca.createdAt || ca.exDate,
           userId,
         ],
       });
@@ -698,6 +750,7 @@ export async function clearUserData(userId) {
     { sql: 'DELETE FROM buy_orders WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM sell_orders WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM dividends WHERE user_id = ?;', args: [userId] },
+    { sql: 'DELETE FROM corporate_actions WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM watchlist WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM app_settings WHERE user_id = ?;', args: [userId] },
     { sql: 'DELETE FROM portfolio_ai_insights WHERE user_id = ?;', args: [userId] },

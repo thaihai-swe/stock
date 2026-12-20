@@ -13,7 +13,10 @@ export default function TradeOrderView({
   initialType = 'buy',
   onTypeChange,
   portfolio = [],
+  buyOrders = [],
+  sellOrders = [],
   dividends = [],
+  corporateActions = [],
   watchlist = [],
   buyInitial = { symbol: '', quantity: '', price: '' },
   sellInitial = { symbol: '', quantity: '', price: '' },
@@ -199,14 +202,14 @@ export default function TradeOrderView({
             }`}
         >
           <span className="text-base sm:text-lg">🎁</span>
-          <span>Cổ Tức</span>
+          <span>Quyền & Cổ Tức</span>
           <span
             className={`hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full font-bold ${activeType === 'dividend'
                 ? 'bg-white/20 text-white'
                 : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400'
               }`}
           >
-            {dividends.length} đợt
+            {Math.max(dividends.length, corporateActions.length)} đợt
           </span>
         </button>
 
@@ -311,7 +314,10 @@ export default function TradeOrderView({
           {activeType === 'dividend' && (
             <DividendManager
               dividends={dividends}
+              corporateActions={corporateActions}
               portfolio={portfolio}
+              buyOrders={buyOrders}
+              sellOrders={sellOrders}
               onSuccess={handleDividendSuccess}
             />
           )}
