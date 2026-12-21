@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import 'dotenv/config';
 import { getSystemConstants } from '../config/configLoader.js';
 
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 phút
@@ -178,20 +179,49 @@ function buildHeuristicFallback(scope, context = {}) {
 }
 
 function parseJsonFromText(rawText) {
-  if (!rawText) return null;
+  if (!rawText || typeof rawText !== 'string') return null;
+  // Loại bỏ thẻ <think>...</think> từ các model reasoning (DeepSeek R1, Nemotron...)
+  const cleaned = rawText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : cleaned;
   try {
-    return JSON.parse(rawText);
+    return JSON.parse(candidate);
   } catch {
-    const match = rawText.match(/\{[\s\S]*\}/);
-    if (match) {
+    const start = candidate.indexOf('{');
+    const end = candidate.lastIndexOf('}');
+    if (start !== -1 && end > start) {
       try {
-        return JSON.parse(match[0]);
+        return JSON.parse(candidate.slice(start, end + 1));
       } catch {
         return null;
       }
     }
     return null;
   }
+}
+
+function buildFallbackModels(primaryModel) {
+  const customFallbacks = String(process.env.OPENROUTER_FALLBACK_MODELS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const defaults = [
+    'deepseek/deepseek-chat',
+    'google/gemini-2.0-flash-001',
+    'openai/gpt-4o-mini',
+  ];
+
+  const ordered = [primaryModel, ...customFallbacks, ...defaults].filter(Boolean);
+  return Array.from(new Set(ordered)).slice(0, 3);
+}
+
+function withFallbackMeta(fallbackObj, reason, hint) {
+  return {
+    ...fallbackObj,
+    fallbackReason: reason,
+    fallbackHint: hint,
+  };
 }
 
 /**
@@ -211,13 +241,24 @@ export async function generateAiCopilotInsight({ scope, context = {}, userId = '
     responseCache.delete(cacheKey);
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey || !apiKey.trim()) {
-    return buildHeuristicFallback(scope, context);
+  const apiKey = (process.env.OPENROUTER_API_KEY || '').trim();
+  if (!apiKey) {
+    return withFallbackMeta(
+      buildHeuristicFallback(scope, context),
+      'missing_api_key',
+      'Server chưa có biến môi trường OPENROUTER_API_KEY (hãy thêm trong Vercel Settings → Environment Variables).'
+    );
   }
 
   const sysCfg = getSystemConstants();
-  const model = process.env.OPENROUTER_MODEL || sysCfg?.macro?.aiMacroConfig?.model || 'deepseek/deepseek-chat';
+  const baseUrl = (process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').trim().replace(/\/+$/, '');
+  const primaryModel = (
+    process.env.OPENROUTER_MODEL ||
+    process.env.AI_MODEL ||
+    sysCfg?.macro?.aiMacroConfig?.model ||
+    'deepseek/deepseek-chat'
+  ).trim();
+  const candidateModels = buildFallbackModels(primaryModel);
   const promptSpec = SCOPE_PROMPTS[scope];
 
   const systemPrompt = `Bạn là ${promptSpec.role}. Trả lời bằng tiếng Việt chuyên nghiệp, súc tích, thực chiến, bám sát số liệu đầu vào và tuyệt đối không bịa số.
@@ -231,59 +272,86 @@ CHỈ trả về duy nhất một JSON object hợp lệ (không thêm markdown 
 
   const userPrompt = `Nhiệm vụ: ${promptSpec.task}\n\nDữ liệu thực tế (JSON):\n${JSON.stringify(context).slice(0, 6000)}`;
 
-  try {
+  let lastReason = 'openrouter_unavailable';
+  let lastHint = 'Không thể nhận phản hồi hợp lệ từ OpenRouter.';
+
+  for (const model of candidateModels) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 22000);
+    const timeout = setTimeout(() => controller.abort(), 14000);
+    try {
+      const resp = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+          'HTTP-Referer': process.env.OPENROUTER_SITE_URL || 'https://stock-manager.app',
+          'X-Title': process.env.OPENROUTER_APP_NAME || 'Stock Portfolio Manager AI Copilot',
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.25,
+          max_tokens: 800,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+        }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
 
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey.trim()}`,
-        'HTTP-Referer': 'https://stock-manager.app',
-        'X-Title': 'Stock Portfolio Manager AI Copilot',
-      },
-      body: JSON.stringify({
+      if (!resp.ok) {
+        const errText = await resp.text().catch(() => '');
+        console.warn(`[aiCopilotService] OpenRouter HTTP ${resp.status} (${model}) for ${scope}: ${errText.slice(0, 180)}`);
+        lastReason = `openrouter_http_${resp.status}`;
+        if (resp.status === 401) {
+          lastHint = 'OPENROUTER_API_KEY không hợp lệ hoặc đã bị thu hồi (HTTP 401).';
+          break;
+        }
+        if (resp.status === 402) {
+          lastHint = 'Tài khoản OpenRouter hết credit (HTTP 402).';
+        } else if (resp.status === 429) {
+          lastHint = `Model ${model} bị giới hạn tần suất (HTTP 429).`;
+        } else {
+          lastHint = `OpenRouter trả lỗi HTTP ${resp.status} với model ${model}.`;
+        }
+        continue;
+      }
+
+      const json = await resp.json();
+      const msg = json?.choices?.[0]?.message || {};
+      const rawContent = msg.content || msg.reasoning || msg.reasoning_content || '';
+      const parsed = parseJsonFromText(rawContent);
+
+      if (!parsed || !parsed.headline) {
+        console.warn(`[aiCopilotService] JSON parse failed for ${model} (${scope})`);
+        lastReason = 'invalid_json_response';
+        lastHint = `Model ${model} không trả về đúng định dạng JSON.`;
+        continue;
+      }
+
+      const result = {
+        headline: String(parsed.headline),
+        bullets: Array.isArray(parsed.bullets) ? parsed.bullets.map(String).slice(0, 4) : [],
+        actionPlan: Array.isArray(parsed.actionPlan) ? parsed.actionPlan.map(String).slice(0, 3) : [],
+        riskAlert: parsed.riskAlert ? String(parsed.riskAlert) : '',
+        provider: 'openrouter',
         model,
-        temperature: 0.3,
-        max_tokens: 700,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-      }),
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
+        updatedAt: new Date().toISOString(),
+        fromCache: false,
+      };
 
-    if (!resp.ok) {
-      console.warn(`[aiCopilotService] OpenRouter HTTP ${resp.status} for ${scope}`);
-      return buildHeuristicFallback(scope, context);
+      responseCache.set(cacheKey, { ts: Date.now(), data: result });
+      return result;
+    } catch (err) {
+      clearTimeout(timeout);
+      console.warn(`[aiCopilotService] Error (${model}) cho ${scope}: ${err.message}`);
+      lastReason = err.name === 'AbortError' ? 'timeout' : 'network_error';
+      lastHint = err.name === 'AbortError'
+        ? `Model ${model} phản hồi quá thời gian chờ (timeout).`
+        : `Lỗi kết nối tới OpenRouter: ${err.message}`;
     }
-
-    const json = await resp.json();
-    const content = json?.choices?.[0]?.message?.content || '';
-    const parsed = parseJsonFromText(content);
-
-    if (!parsed || !parsed.headline) {
-      return buildHeuristicFallback(scope, context);
-    }
-
-    const result = {
-      headline: String(parsed.headline),
-      bullets: Array.isArray(parsed.bullets) ? parsed.bullets.map(String).slice(0, 4) : [],
-      actionPlan: Array.isArray(parsed.actionPlan) ? parsed.actionPlan.map(String).slice(0, 3) : [],
-      riskAlert: parsed.riskAlert ? String(parsed.riskAlert) : '',
-      provider: 'openrouter',
-      model,
-      updatedAt: new Date().toISOString(),
-      fromCache: false,
-    };
-
-    responseCache.set(cacheKey, { ts: Date.now(), data: result });
-    return result;
-  } catch (err) {
-    console.warn(`[aiCopilotService] Fallback heuristic cho ${scope}: ${err.message}`);
-    return buildHeuristicFallback(scope, context);
   }
+
+  return withFallbackMeta(buildHeuristicFallback(scope, context), lastReason, lastHint);
 }

@@ -428,14 +428,15 @@ export default function SmartProfitProtectionAdvisor({
             compact
             buildContext={() => ({
               positionsCount: items.length,
-              highProfitCount: items.filter(it => (it.plPct || 0) >= 15).length,
-              drawdownCount: items.filter(it => (it.plPct || 0) < 0).length,
+              highProfitCount: items.filter(it => (it.currentPLPct ?? it.plPct ?? 0) >= 15).length,
+              drawdownCount: items.filter(it => (it.currentPLPct ?? it.plPct ?? 0) < 0).length,
               positions: items.slice(0, 10).map(it => ({
                 symbol: it.symbol,
-                plPct: it.plPct,
-                status: it.statusLabel || it.status,
-                trailingStop: it.trailingStopPrice,
-                currentPrice: it.currentPrice,
+                plPct: Number(((it.currentPLPct ?? it.plPct ?? 0)).toFixed(2)),
+                status: it.modeLabel || it.statusText || it.mode,
+                trailingStop: it.trailingStopPrice ?? it.stopPrice,
+                currentPrice: it.marketPrice ?? it.currentPrice,
+                costPrice: it.costPrice,
                 mos: fundamentalsMap[it.symbol]?.valuation?.marginOfSafety ?? null,
               })),
             })}

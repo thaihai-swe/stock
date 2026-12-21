@@ -135,6 +135,12 @@ export default function AiCopilotCard({
             </div>
           )}
 
+          {insight.fallbackHint && insight.provider === 'offline-heuristic-engine' && (
+            <div className="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
+              ℹ️ <b>Đang chạy chế độ dự phòng (H):</b> {insight.fallbackHint}
+            </div>
+          )}
+
           {insight.updatedAt && (
             <div className="text-[11px] text-slate-400 dark:text-slate-500 text-right">
               Cập nhật lúc {new Date(insight.updatedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}

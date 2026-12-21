@@ -2,6 +2,7 @@
 
 Dont run git add and git push
 Always upate data_catalog.md when you add new data source or new field.
+All real-time AI Copilot calls MUST go exclusively through the centralized `server/services/aiCopilotService.js` (`POST /api/ai/copilot`) with OpenRouter fallback chain & 0ms Heuristic fallback; heavy deep-dive AI reports MUST run offline via scheduled GitHub Actions (`scripts/generate_ai_insights.py`).
 
 Tài liệu này là quy chuẩn kỹ thuật và nguyên tắc vận hành cao nhất dành cho các AI Agent (Antigravity, Codex, Pair-Programmer) khi làm việc trên codebase **Stock Portfolio Manager & Enterprise Valuation Engine**. Mọi thay đổi mã nguồn, dữ liệu và quy trình phát triển đều phải tuân thủ nghiêm ngặt các quy tắc dưới đây.
 
@@ -72,6 +73,14 @@ Hệ thống phân định rạch ròi dữ liệu thành 5 tầng độc lập 
    - `python scripts/run_pipeline.py --cadence quarterly`: Chạy toàn bộ BCTC & DCF (25s).
    - `python scripts/run_pipeline.py --cadence all`: Chạy toàn diện hệ thống.
    - `python scripts/db_manager.py status|export|import`: Quản lý sao lưu/phục hồi DB.
+
+### 🤖 Quy Chuẩn Tích Hợp AI (Hybrid Batch + Centralized Copilot):
+1. **Báo Cáo AI Chuyên Sâu Nặng (100% Background Batch qua GitHub Actions)**:
+   - Toàn bộ phân tích sâu cấp cổ phiếu (`aiDeepDive`), vĩ mô (`macro_valuation.json`) và Stress-Test danh mục (`portfolio_ai_insights`) phải chạy qua Python pipeline (`scripts/generate_ai_insights.py`) theo lịch GitHub Actions (`daily-eod-sync.yml` / `weekly-macro-sync.yml`) để UI đọc 0ms.
+2. **AI Copilot Tương Tác Real-Time (Chỉ Qua 1 Cổng Duy Nhất `POST /api/ai/copilot`)**:
+   - Mọi tính năng AI on-demand trên UI **bắt buộc** đi qua `server/services/aiCopilotService.js` + component dùng chung `AiCopilotCard.jsx` (tuyệt đối không tự viết `fetch` tới OpenRouter/OpenAI/Gemini rải rác ở các route khác).
+   - Bắt buộc có: RAM cache (TTL ≥ 30 phút), chuỗi fallback model OpenRouter (`OPENROUTER_MODEL` → `OPENROUTER_FALLBACK_MODELS` → `deepseek/deepseek-chat` / `google/gemini-2.0-flash-001` / `openai/gpt-4o-mini`), timeout ngắn (≤ 14s cho Vercel Serverless), và tự động fallback về Heuristic 0ms kèm `fallbackHint` minh bạch.
+   - Yêu cầu cấu hình `OPENROUTER_API_KEY` (và tùy chọn `OPENROUTER_MODEL`) trên cả Local `.env` lẫn Vercel Environment Variables.
 
 > 📌 **Chi tiết toàn diện về schema, nguồn dữ liệu và ma trận trường thông tin:** Xem tại [`docs/DATA_CATALOG.md`](file:///Users/thaihai-swe/Desktop/stock/docs/DATA_CATALOG.md).
 > ⚙️ **Đặc tả luồng kỹ thuật tải dữ liệu nền & điều phối API:** Xem tại [`docs/BACKGROUND_DATA_PIPELINE.md`](file:///Users/thaihai-swe/Desktop/stock/docs/BACKGROUND_DATA_PIPELINE.md).
