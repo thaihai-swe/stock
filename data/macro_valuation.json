@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-21T20:00:26Z",
+    "updatedAt": "2026-12-22T17:48:03Z",
     "source": "Vietstock, HNX, SBV, GICS Vietnam & TradingEconomics",
     "version": "4.0"
   },
@@ -67,9 +67,9 @@
       "assetDecision": "EQUITY FAVORED OVER BONDS",
       "assetDecisionVi": "Ưu Tiên Cổ Phiếu Vượt Trội Trái Phiếu (ERP cao)",
       "assetBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-      "equityRiskPremium": 5.05,
+      "equityRiskPremium": 5.02,
       "earningsYield": 9.5,
-      "vnCurvature": -0.5,
+      "vnCurvature": -0.53,
       "usCurvature": 0.38,
       "vnMoveFocus": "LONG (Đầu dài 10Y)",
       "favoredSectors": "Luân chuyển cân bằng (Neutral Rotation)"
@@ -119,17 +119,17 @@
       {
         "id": 4,
         "metric": "2Y / 5Y / 10Y Yields (Bộ 3 kỳ hạn TPCP)",
-        "vn": "2.45% / 3.20% / 4.45%",
+        "vn": "2.45% / 3.20% / 4.48%",
         "us": "4.65% / 5.02% / 5.01%",
-        "delta": "Spread 10Y: -0.56%",
+        "delta": "Spread 10Y: -0.53%",
         "highlight": "normal"
       },
       {
         "id": 5,
         "metric": "Level / Slope / Curvature (Nelson-Siegel)",
-        "vn": "3.37% / +2.00% / -0.50%",
+        "vn": "3.38% / +2.03% / -0.53%",
         "us": "4.89% / +0.36% / +0.38%",
-        "delta": "Curv VN: -0.50%",
+        "delta": "Curv VN: -0.53%",
         "highlight": "normal"
       },
       {
@@ -143,15 +143,15 @@
       {
         "id": 7,
         "metric": "Segmented Slope (Độ dốc phân đoạn)",
-        "vn": "2-5Y: +0.75% | 5-10Y: +1.25%",
+        "vn": "2-5Y: +0.75% | 5-10Y: +1.28%",
         "us": "2-5Y: +0.37% | 5-10Y: -0.01%",
-        "delta": "10Y-2Y: +2.00%",
+        "delta": "10Y-2Y: +2.03%",
         "highlight": "normal"
       },
       {
         "id": 8,
         "metric": "Curve Stress Score (Điểm căng thẳng đường cong)",
-        "vn": "37.5/100 (MID)",
+        "vn": "37.8/100 (MID)",
         "us": "53.9/100 (MID)",
         "delta": "Ngưỡng rủi ro: 75/100",
         "highlight": "normal"
@@ -175,8 +175,8 @@
       {
         "id": 11,
         "metric": "4 Macro Spreads (4 Chênh lệch vĩ mô)",
-        "vn": "LiqGap: +1.97% | 10Y-Policy: -0.05%",
-        "us": "Spread10Y: -0.56% | PolicyGap: -0.35%",
+        "vn": "LiqGap: +1.97% | 10Y-Policy: -0.02%",
+        "us": "Spread10Y: -0.53% | PolicyGap: -0.35%",
         "delta": "Driver: LOCAL STRESS",
         "highlight": "warning"
       },
@@ -192,7 +192,7 @@
         "id": 13,
         "metric": "Funding Dynamics (Động lực thanh khoản hệ thống)",
         "vn": "Thanh khoản dồi dào | Gap: +1.97%",
-        "us": "Spread 2Y: -2.20% | USD/VND: 26,120",
+        "us": "Spread 2Y: -2.20% | USD/VND: 26,100",
         "delta": "LOCAL STRESS",
         "highlight": "normal"
       },
@@ -223,7 +223,7 @@
       {
         "id": 17,
         "metric": "Asset Decision (Quyết định ưu tiên tài sản)",
-        "vn": "EQUITY FAVORED OVER BONDS (ERP = +5.05%)",
+        "vn": "EQUITY FAVORED OVER BONDS (ERP = +5.02%)",
         "us": "Neutral Equity vs Fixed Income",
         "delta": "Ưu Tiên Cổ Phiếu Vượt Trội Trái Phiếu (ERP cao)",
         "highlight": "success"
@@ -233,13 +233,13 @@
   "marketIndex": {
     "symbol": "VNINDEX",
     "name": "Chỉ Số VN-Index",
-    "currentPoint": 1618.66,
-    "prevPoint": 1643.33,
-    "change": -24.67,
-    "changePercent": -1.5,
-    "high": 1647.97,
-    "low": 1609.86,
-    "volume": 711439936,
+    "currentPoint": 1619.59,
+    "prevPoint": 1618.66,
+    "change": 0.93,
+    "changePercent": 0.06,
+    "high": 1623.32,
+    "low": 1593.94,
+    "volume": 653460160,
     "currentPE": 10.53,
     "currentPB": 1.77,
     "historicalMeanPE": 11.49,
@@ -1341,47 +1341,6 @@
   "dualMatrix": {
     "items": [
       {
-        "code": "VNENE",
-        "name": "Năng lượng",
-        "label": "Năng lượng & Dầu khí",
-        "icon": "⚡",
-        "slug": "nang-luong",
-        "gicsGroup": "Energy",
-        "pe": 11.27,
-        "pb": 2.09,
-        "divYield": 2.28,
-        "marketCapBn": 470031.0,
-        "totalTickers": 82,
-        "netIncomeEstGrowth": 2.34,
-        "pricePctChg1d": -0.65,
-        "pricePctChg7d": -7.96,
-        "pricePctChgYtd": 30.21,
-        "pricePctChg1y": 38.99,
-        "pricePctChg3y": 51.96,
-        "valuationBand": "Rẻ",
-        "valuationBadge": "bg-teal-500/20 text-teal-400 border-teal-400/40",
-        "valuationColor": "#14b8a6",
-        "macroScore": 3.0,
-        "macroAction": "TẬP TRUNG MUA",
-        "actionTag": "Overweight",
-        "rank": 1,
-        "decomposition": {
-          "interbank": 0.0,
-          "sbvRate": -0.0,
-          "cpi": 0.0,
-          "usdVnd": 0.5,
-          "oil": 2.0,
-          "pmi": 0.5
-        },
-        "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-        "badgeColor": "bg-emerald-500",
-        "quadrantKey": "sweet_spot",
-        "quadrantTitle": "Vùng Vàng Gom Mua (Sweet Spot)",
-        "quadrantIcon": "💎",
-        "quadrantBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
-        "recommendation": "Thiên thời hội tụ: Định giá rẻ kết hợp vĩ mô ủng hộ. Ưu tiên giải ngân chủ động."
-      },
-      {
         "code": "VNMAT",
         "name": "Nguyên vật liệu",
         "label": "Nguyên vật liệu & Thép",
@@ -1402,20 +1361,20 @@
         "valuationBand": "Rất rẻ",
         "valuationBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
         "valuationColor": "#10b981",
-        "macroScore": 2.5,
-        "macroAction": "TẬP TRUNG MUA",
-        "actionTag": "Overweight",
-        "rank": 2,
+        "macroScore": 1.0,
+        "macroAction": "KHẢ QUAN",
+        "actionTag": "Accumulate",
+        "rank": 5,
         "decomposition": {
           "interbank": 0.0,
           "sbvRate": -0.0,
           "cpi": 0.0,
           "usdVnd": -0.5,
-          "oil": 1.5,
+          "oil": 0.0,
           "pmi": 1.5
         },
-        "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-        "badgeColor": "bg-emerald-500",
+        "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+        "badgeColor": "bg-green-500",
         "quadrantKey": "sweet_spot",
         "quadrantTitle": "Vùng Vàng Gom Mua (Sweet Spot)",
         "quadrantIcon": "💎",
@@ -1446,7 +1405,7 @@
         "macroScore": 1.0,
         "macroAction": "KHẢ QUAN",
         "actionTag": "Accumulate",
-        "rank": 3,
+        "rank": 1,
         "decomposition": {
           "interbank": -1.0,
           "sbvRate": 2.0,
@@ -1454,6 +1413,47 @@
           "usdVnd": -1.0,
           "oil": 0.0,
           "pmi": 1.0
+        },
+        "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+        "badgeColor": "bg-green-500",
+        "quadrantKey": "sweet_spot",
+        "quadrantTitle": "Vùng Vàng Gom Mua (Sweet Spot)",
+        "quadrantIcon": "💎",
+        "quadrantBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
+        "recommendation": "Thiên thời hội tụ: Định giá rẻ kết hợp vĩ mô ủng hộ. Ưu tiên giải ngân chủ động."
+      },
+      {
+        "code": "VNENE",
+        "name": "Năng lượng",
+        "label": "Năng lượng & Dầu khí",
+        "icon": "⚡",
+        "slug": "nang-luong",
+        "gicsGroup": "Energy",
+        "pe": 11.27,
+        "pb": 2.09,
+        "divYield": 2.28,
+        "marketCapBn": 470031.0,
+        "totalTickers": 82,
+        "netIncomeEstGrowth": 2.34,
+        "pricePctChg1d": -0.65,
+        "pricePctChg7d": -7.96,
+        "pricePctChgYtd": 30.21,
+        "pricePctChg1y": 38.99,
+        "pricePctChg3y": 51.96,
+        "valuationBand": "Rẻ",
+        "valuationBadge": "bg-teal-500/20 text-teal-400 border-teal-400/40",
+        "valuationColor": "#14b8a6",
+        "macroScore": 1.0,
+        "macroAction": "KHẢ QUAN",
+        "actionTag": "Accumulate",
+        "rank": 4,
+        "decomposition": {
+          "interbank": 0.0,
+          "sbvRate": -0.0,
+          "cpi": 0.0,
+          "usdVnd": 0.5,
+          "oil": 0.0,
+          "pmi": 0.5
         },
         "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
         "badgeColor": "bg-green-500",
@@ -1505,6 +1505,47 @@
         "recommendation": "Thiên thời hội tụ: Định giá rẻ kết hợp vĩ mô ủng hộ. Ưu tiên giải ngân chủ động."
       },
       {
+        "code": "VNIND",
+        "name": "Công nghiệp",
+        "label": "Công nghiệp & Xây dựng",
+        "icon": "🏗️",
+        "slug": "cong-nghiep",
+        "gicsGroup": "Industrials",
+        "pe": 12.14,
+        "pb": 2.69,
+        "divYield": 4.07,
+        "marketCapBn": 838150.0,
+        "totalTickers": 457,
+        "netIncomeEstGrowth": 0.2,
+        "pricePctChg1d": -1.05,
+        "pricePctChg7d": -0.26,
+        "pricePctChgYtd": -9.2,
+        "pricePctChg1y": -13.24,
+        "pricePctChg3y": 73.34,
+        "valuationBand": "Hợp lý",
+        "valuationBadge": "bg-blue-500/20 text-blue-400 border-blue-400/40",
+        "valuationColor": "#3b82f6",
+        "macroScore": 1.0,
+        "macroAction": "KHẢ QUAN",
+        "actionTag": "Accumulate",
+        "rank": 2,
+        "decomposition": {
+          "interbank": -1.0,
+          "sbvRate": 1.0,
+          "cpi": -0.0,
+          "usdVnd": -0.5,
+          "oil": -0.0,
+          "pmi": 1.5
+        },
+        "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+        "badgeColor": "bg-green-500",
+        "quadrantKey": "defense",
+        "quadrantTitle": "Vùng Phòng Thủ (Defense)",
+        "quadrantIcon": "🛡️",
+        "quadrantBadge": "bg-rose-500/20 text-rose-400 border-rose-400/40",
+        "recommendation": "Vĩ mô bất lợi và định giá không hấp dẫn. Khuyến nghị đứng ngoài hoặc hạ tỷ trọng."
+      },
+      {
         "code": "VNDISCR",
         "name": "Hàng hóa không thiết yếu",
         "label": "Tiêu dùng không thiết yếu & Bán lẻ",
@@ -1528,7 +1569,7 @@
         "macroScore": 1.0,
         "macroAction": "KHẢ QUAN",
         "actionTag": "Accumulate",
-        "rank": 4,
+        "rank": 3,
         "decomposition": {
           "interbank": -0.5,
           "sbvRate": 0.5,
@@ -1569,7 +1610,7 @@
         "macroScore": 1.0,
         "macroAction": "KHẢ QUAN",
         "actionTag": "Accumulate",
-        "rank": 5,
+        "rank": 6,
         "decomposition": {
           "interbank": 0.0,
           "sbvRate": -0.0,
@@ -1585,47 +1626,6 @@
         "quadrantIcon": "🔥",
         "quadrantBadge": "bg-purple-500/20 text-purple-400 border-purple-400/40",
         "recommendation": "Động lực vĩ mô mạnh nhưng định giá cao. Phù hợp lướt sóng theo dòng tiền, quản trị rủi ro chặt chẽ."
-      },
-      {
-        "code": "VNIND",
-        "name": "Công nghiệp",
-        "label": "Công nghiệp & Xây dựng",
-        "icon": "🏗️",
-        "slug": "cong-nghiep",
-        "gicsGroup": "Industrials",
-        "pe": 12.14,
-        "pb": 2.69,
-        "divYield": 4.07,
-        "marketCapBn": 838150.0,
-        "totalTickers": 457,
-        "netIncomeEstGrowth": 0.2,
-        "pricePctChg1d": -1.05,
-        "pricePctChg7d": -0.26,
-        "pricePctChgYtd": -9.2,
-        "pricePctChg1y": -13.24,
-        "pricePctChg3y": 73.34,
-        "valuationBand": "Hợp lý",
-        "valuationBadge": "bg-blue-500/20 text-blue-400 border-blue-400/40",
-        "valuationColor": "#3b82f6",
-        "macroScore": 0.5,
-        "macroAction": "KHẢ QUAN",
-        "actionTag": "Accumulate",
-        "rank": 6,
-        "decomposition": {
-          "interbank": -1.0,
-          "sbvRate": 1.0,
-          "cpi": -0.0,
-          "usdVnd": -0.5,
-          "oil": -0.5,
-          "pmi": 1.5
-        },
-        "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
-        "badgeColor": "bg-green-500",
-        "quadrantKey": "defense",
-        "quadrantTitle": "Vùng Phòng Thủ (Defense)",
-        "quadrantIcon": "🛡️",
-        "quadrantBadge": "bg-rose-500/20 text-rose-400 border-rose-400/40",
-        "recommendation": "Vĩ mô bất lợi và định giá không hấp dẫn. Khuyến nghị đứng ngoài hoặc hạ tỷ trọng."
       },
       {
         "code": "VNHEAL",
@@ -1730,20 +1730,20 @@
         "valuationBand": "Rất rẻ",
         "valuationBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
         "valuationColor": "#10b981",
-        "macroScore": -1.5,
-        "macroAction": "THẬN TRỌNG",
-        "actionTag": "Underweight",
+        "macroScore": -0.5,
+        "macroAction": "TRUNG LẬP",
+        "actionTag": "Neutral",
         "rank": 10,
         "decomposition": {
           "interbank": -1.0,
           "sbvRate": 1.0,
           "cpi": 0.0,
           "usdVnd": 0.0,
-          "oil": -1.0,
+          "oil": -0.0,
           "pmi": -0.5
         },
-        "colorClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-        "badgeColor": "bg-amber-500",
+        "colorClass": "text-gray-300 bg-gray-500/10 border-gray-500/20",
+        "badgeColor": "bg-gray-400",
         "quadrantKey": "value_trap",
         "quadrantTitle": "Vùng Bẫy Giá Rẻ (Value Trap)",
         "quadrantIcon": "⚠️",
@@ -1777,7 +1777,7 @@
           "macroScore": 1.0,
           "macroAction": "KHẢ QUAN",
           "actionTag": "Accumulate",
-          "rank": 3,
+          "rank": 1,
           "decomposition": {
             "interbank": -1.0,
             "sbvRate": 2.0,
@@ -1856,20 +1856,20 @@
           "valuationBand": "Rất rẻ",
           "valuationBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
           "valuationColor": "#10b981",
-          "macroScore": 2.5,
-          "macroAction": "TẬP TRUNG MUA",
-          "actionTag": "Overweight",
-          "rank": 2,
+          "macroScore": 1.0,
+          "macroAction": "KHẢ QUAN",
+          "actionTag": "Accumulate",
+          "rank": 5,
           "decomposition": {
             "interbank": 0.0,
             "sbvRate": -0.0,
             "cpi": 0.0,
             "usdVnd": -0.5,
-            "oil": 1.5,
+            "oil": 0.0,
             "pmi": 1.5
           },
-          "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-          "badgeColor": "bg-emerald-500",
+          "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+          "badgeColor": "bg-green-500",
           "quadrantKey": "sweet_spot",
           "quadrantTitle": "Vùng Vàng Gom Mua (Sweet Spot)",
           "quadrantIcon": "💎",
@@ -1897,20 +1897,20 @@
           "valuationBand": "Rẻ",
           "valuationBadge": "bg-teal-500/20 text-teal-400 border-teal-400/40",
           "valuationColor": "#14b8a6",
-          "macroScore": 3.0,
-          "macroAction": "TẬP TRUNG MUA",
-          "actionTag": "Overweight",
-          "rank": 1,
+          "macroScore": 1.0,
+          "macroAction": "KHẢ QUAN",
+          "actionTag": "Accumulate",
+          "rank": 4,
           "decomposition": {
             "interbank": 0.0,
             "sbvRate": -0.0,
             "cpi": 0.0,
             "usdVnd": 0.5,
-            "oil": 2.0,
+            "oil": 0.0,
             "pmi": 0.5
           },
-          "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-          "badgeColor": "bg-emerald-500",
+          "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+          "badgeColor": "bg-green-500",
           "quadrantKey": "sweet_spot",
           "quadrantTitle": "Vùng Vàng Gom Mua (Sweet Spot)",
           "quadrantIcon": "💎",
@@ -1981,20 +1981,20 @@
           "valuationBand": "Rất rẻ",
           "valuationBadge": "bg-emerald-500/20 text-emerald-400 border-emerald-400/40",
           "valuationColor": "#10b981",
-          "macroScore": -1.5,
-          "macroAction": "THẬN TRỌNG",
-          "actionTag": "Underweight",
+          "macroScore": -0.5,
+          "macroAction": "TRUNG LẬP",
+          "actionTag": "Neutral",
           "rank": 10,
           "decomposition": {
             "interbank": -1.0,
             "sbvRate": 1.0,
             "cpi": 0.0,
             "usdVnd": 0.0,
-            "oil": -1.0,
+            "oil": -0.0,
             "pmi": -0.5
           },
-          "colorClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-          "badgeColor": "bg-amber-500",
+          "colorClass": "text-gray-300 bg-gray-500/10 border-gray-500/20",
+          "badgeColor": "bg-gray-400",
           "quadrantKey": "value_trap",
           "quadrantTitle": "Vùng Bẫy Giá Rẻ (Value Trap)",
           "quadrantIcon": "⚠️",
@@ -2027,7 +2027,7 @@
           "macroScore": 1.0,
           "macroAction": "KHẢ QUAN",
           "actionTag": "Accumulate",
-          "rank": 5,
+          "rank": 6,
           "decomposition": {
             "interbank": 0.0,
             "sbvRate": -0.0,
@@ -2067,16 +2067,16 @@
           "valuationBand": "Hợp lý",
           "valuationBadge": "bg-blue-500/20 text-blue-400 border-blue-400/40",
           "valuationColor": "#3b82f6",
-          "macroScore": 0.5,
+          "macroScore": 1.0,
           "macroAction": "KHẢ QUAN",
           "actionTag": "Accumulate",
-          "rank": 6,
+          "rank": 2,
           "decomposition": {
             "interbank": -1.0,
             "sbvRate": 1.0,
             "cpi": -0.0,
             "usdVnd": -0.5,
-            "oil": -0.5,
+            "oil": -0.0,
             "pmi": 1.5
           },
           "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
@@ -2111,7 +2111,7 @@
           "macroScore": 1.0,
           "macroAction": "KHẢ QUAN",
           "actionTag": "Accumulate",
-          "rank": 4,
+          "rank": 3,
           "decomposition": {
             "interbank": -0.5,
             "sbvRate": 0.5,
@@ -2188,7 +2188,7 @@
       {
         "level": "Rất cao",
         "title": "Áp Lực Tỷ Giá USD/VND & Can Thiệp Tiền Tệ",
-        "risk": "Tỷ giá USD/VND neo cao ở mức 26,120 đ/USD, gây áp lực lên thanh khoản tiền đồng và kích hoạt khối ngoại bán ròng.",
+        "risk": "Tỷ giá USD/VND neo cao ở mức 26,100 đ/USD, gây áp lực lên thanh khoản tiền đồng và kích hoạt khối ngoại bán ròng.",
         "color": "text-rose-400 bg-rose-500/10 border-rose-500/30"
       },
       {
@@ -2206,7 +2206,7 @@
       {
         "level": "Cao",
         "title": "Cú Sốc Tỷ Giá Ngoại Vi (External Shock)",
-        "risk": "Tỷ giá USD/VND (26,120) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.56%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
+        "risk": "Tỷ giá USD/VND (26,100) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.53%). SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng.",
         "color": "text-rose-400 bg-rose-500/10 border-rose-500/30"
       }
     ],
@@ -2238,7 +2238,7 @@
     ],
     "keyTakeaways": [
       "⭐ Insight Tổng Hợp: Kinh tế Việt Nam đang trong pha 'Mở Rộng Tăng Trưởng' với điểm rủi ro vĩ mô 45/100. P/E thị trường 10.53x phản ánh vùng định giá hấp dẫn cho chu kỳ đầu tư mới.",
-      "Rủi ro lớn nhất: Căng thẳng tỷ giá USD/VND (26,120) và thanh khoản liên ngân hàng (6.47%) đòi hỏi kiểm soát chặt chẽ tỷ trọng đòn bẩy margin.",
+      "Rủi ro lớn nhất: Căng thẳng tỷ giá USD/VND (26,100) và thanh khoản liên ngân hàng (6.47%) đòi hỏi kiểm soát chặt chẽ tỷ trọng đòn bẩy margin.",
       "Cơ hội lớn nhất: Ưu tiên tích lũy cổ phiếu giá trị, tập trung vào nhóm cổ phiếu hưởng lợi vĩ mô (Ngân hàng, Chứng khoán, Công nghệ) và nhóm định giá rẻ vượt trội (VN Diamond, VN Midcap)."
     ]
   },
@@ -2297,18 +2297,18 @@
     }
   },
   "macro": {
-    "vn10yYield": 4.45,
+    "vn10yYield": 4.48,
     "sbvRefinancingRate": 4.5,
     "us10yYield": 5.01,
-    "usdVndRate": 26120.0,
-    "goldWorld": 3635.9,
-    "oilBrent": 88.58,
+    "usdVndRate": 26100.0,
+    "goldWorld": 3604.4,
+    "oilBrent": 91.26,
     "dxy": 106.17,
-    "sjcGoldBuy": 131.5,
-    "sjcGoldSell": 135.5,
-    "pnjGoldBuy": 126.0,
-    "pnjGoldSell": 130.5,
-    "pnjUpdateDate": "21/12/2026 14:54:12",
+    "sjcGoldBuy": 130.5,
+    "sjcGoldSell": 134.5,
+    "pnjGoldBuy": 124.5,
+    "pnjGoldSell": 129.0,
+    "pnjUpdateDate": "22/12/2026 16:16:37",
     "inflationCpi": 5.08,
     "coreInflation": 4.45,
     "interbankOvernight": 6.47,
@@ -2364,26 +2364,26 @@
     ]
   },
   "yieldCurveAnalysis": {
-    "vn10y": 4.45,
+    "vn10y": 4.48,
     "us10y": 5.01,
     "sbvRefinancingRate": 4.5,
-    "longShortSpread": -0.05,
-    "crossCountrySpread": -0.56,
+    "longShortSpread": -0.02,
+    "crossCountrySpread": -0.53,
     "inversionWarning": true,
     "recessionLead": false,
     "ycRegime": "Stress",
     "ycRegimeVi": "Căng Thẳng / Nguy Cơ Đảo Ngược Kỳ Hạn",
     "regimeBadge": "bg-rose-500/20 text-rose-400 border-rose-500/30",
-    "ycStressIndex": 66.0,
-    "assessment": "Lợi suất TPCP 10Y (4.45%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.05%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.56%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
+    "ycStressIndex": 65.9,
+    "assessment": "Lợi suất TPCP 10Y (4.48%) so với lãi suất tái cấp vốn SBV (4.50%) tạo độ dốc LSS = -0.02%. Chênh lệch TPCP Việt Nam so với Mỹ 10Y là -0.53%. ⚠️ Cảnh báo: Lợi suất dài hạn đang thấp hơn lãi suất điều hành, cần theo dõi thanh khoản hệ thống."
   },
   "scenarioMatrix": {
     "base": {
       "name": "Kịch Bản Cơ Sở (Base Case)",
       "probability": 55,
       "badgeColor": "bg-blue-500/20 text-blue-400 border border-blue-500/30",
-      "currentPoint": 1618.66,
-      "vnIndexRange": "1586 - 1675",
+      "currentPoint": 1619.59,
+      "vnIndexRange": "1587 - 1676",
       "conditions": "CPI duy trì quanh 5.1%, PMI mở rộng trên 51 điểm, SBV giữ lãi suất điều hành 4.5%, tỷ giá ổn định trong biên độ quản lý.",
       "sectorBenefit": [
         "Ngân Hàng",
@@ -2400,8 +2400,8 @@
       "name": "Kịch Bản Tích Cực (Bull Case)",
       "probability": 25,
       "badgeColor": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-      "currentPoint": 1618.66,
-      "vnIndexRange": "1659 - 1756",
+      "currentPoint": 1619.59,
+      "vnIndexRange": "1660 - 1757",
       "conditions": "Fed tiếp tục chu kỳ hạ lãi suất, SBV nới lỏng room tín dụng, dòng vốn FDI & khối ngoại quay lại mua ròng, tỷ giá hạ nhiệt.",
       "sectorBenefit": [
         "Chứng Khoán",
@@ -2419,8 +2419,8 @@
       "name": "Kịch Bản Thận Trọng (Bear Case)",
       "probability": 20,
       "badgeColor": "bg-rose-500/20 text-rose-400 border border-rose-500/30",
-      "currentPoint": 1618.66,
-      "vnIndexRange": "1489 - 1578",
+      "currentPoint": 1619.59,
+      "vnIndexRange": "1490 - 1579",
       "conditions": "Lạm phát thế giới và giá dầu tăng vọt, SBV buộc phải hút ròng thanh khoản tiền đồng hoặc tăng lãi suất, USD/VND vượt đỉnh.",
       "sectorBenefit": [
         "Năng Lượng & Dầu Khí",
@@ -2442,16 +2442,16 @@
       "signal": "CAUTION",
       "badge": "bg-amber-500/20 text-amber-300 border border-amber-500/40",
       "severity": "MEDIUM",
-      "trigger": "Tỷ giá USD/VND (26,120) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.56%).",
+      "trigger": "Tỷ giá USD/VND (26,100) neo cao hoặc chênh lệch lợi suất TPCP VN - Mỹ âm sâu (-0.53%).",
       "impact": "SBV chịu áp lực hút ròng tiền đồng qua tín phiếu hoặc can thiệp ngoại tệ, kích hoạt khối ngoại bán ròng."
     }
   ],
   "hasActiveTailRisk": true,
   "criticalTailRiskCount": 0,
   "leadLagDivergence": {
-    "leadingPct": 59.6,
+    "leadingPct": 59.1,
     "laggingPct": 40.1,
-    "divergence": 19.5,
+    "divergence": 19.0,
     "signal": "⚠️ LEADING WARNS",
     "signalVi": "Chỉ Báo Sớm Báo Động (Leading Warns)",
     "badge": "bg-amber-500/20 text-amber-300 border border-amber-500/40",
@@ -2467,62 +2467,18 @@
     "signalClarity": 70.0
   },
   "riskAssessment": {
-    "riskScore": 45.0,
+    "riskScore": 44.9,
     "riskBucket": "B2",
     "riskBucketLabel": "Trung Bình (Cần theo dõi cẩn trọng)",
     "riskBucketColor": "text-amber-400",
     "layers": {
-      "monetary": 36.5,
-      "growth": 27.4,
+      "monetary": 36.3,
+      "growth": 27.2,
       "price": 64.4,
       "external": 57.5
     }
   },
   "sectorRotation": [
-    {
-      "key": "VNENE",
-      "code": "VNENE",
-      "name": "Năng Lượng",
-      "label": "Năng lượng & Dầu khí",
-      "icon": "⚡",
-      "gicsGroup": "Energy",
-      "netScore": 3.0,
-      "action": "TẬP TRUNG MUA",
-      "actionTag": "Overweight",
-      "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-      "badgeColor": "bg-emerald-500",
-      "decomposition": {
-        "interbank": 0.0,
-        "sbvRate": -0.0,
-        "cpi": 0.0,
-        "usdVnd": 0.5,
-        "oil": 2.0,
-        "pmi": 0.5
-      },
-      "rank": 1
-    },
-    {
-      "key": "VNMAT",
-      "code": "VNMAT",
-      "name": "Nguyên Vật Liệu",
-      "label": "Nguyên vật liệu & Thép",
-      "icon": "🧱",
-      "gicsGroup": "Materials",
-      "netScore": 2.5,
-      "action": "TẬP TRUNG MUA",
-      "actionTag": "Overweight",
-      "colorClass": "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
-      "badgeColor": "bg-emerald-500",
-      "decomposition": {
-        "interbank": 0.0,
-        "sbvRate": -0.0,
-        "cpi": 0.0,
-        "usdVnd": -0.5,
-        "oil": 1.5,
-        "pmi": 1.5
-      },
-      "rank": 2
-    },
     {
       "key": "VNREAL",
       "code": "VNREAL",
@@ -2543,7 +2499,29 @@
         "oil": 0.0,
         "pmi": 1.0
       },
-      "rank": 3
+      "rank": 1
+    },
+    {
+      "key": "VNIND",
+      "code": "VNIND",
+      "name": "Công Nghiệp",
+      "label": "Công nghiệp & Xây dựng",
+      "icon": "🏗️",
+      "gicsGroup": "Industrials",
+      "netScore": 1.0,
+      "action": "KHẢ QUAN",
+      "actionTag": "Accumulate",
+      "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+      "badgeColor": "bg-green-500",
+      "decomposition": {
+        "interbank": -1.0,
+        "sbvRate": 1.0,
+        "cpi": -0.0,
+        "usdVnd": -0.5,
+        "oil": -0.0,
+        "pmi": 1.5
+      },
+      "rank": 2
     },
     {
       "key": "VNDISCR",
@@ -2565,7 +2543,51 @@
         "oil": 0.0,
         "pmi": 1.0
       },
+      "rank": 3
+    },
+    {
+      "key": "VNENE",
+      "code": "VNENE",
+      "name": "Năng Lượng",
+      "label": "Năng lượng & Dầu khí",
+      "icon": "⚡",
+      "gicsGroup": "Energy",
+      "netScore": 1.0,
+      "action": "KHẢ QUAN",
+      "actionTag": "Accumulate",
+      "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+      "badgeColor": "bg-green-500",
+      "decomposition": {
+        "interbank": 0.0,
+        "sbvRate": -0.0,
+        "cpi": 0.0,
+        "usdVnd": 0.5,
+        "oil": 0.0,
+        "pmi": 0.5
+      },
       "rank": 4
+    },
+    {
+      "key": "VNMAT",
+      "code": "VNMAT",
+      "name": "Nguyên Vật Liệu",
+      "label": "Nguyên vật liệu & Thép",
+      "icon": "🧱",
+      "gicsGroup": "Materials",
+      "netScore": 1.0,
+      "action": "KHẢ QUAN",
+      "actionTag": "Accumulate",
+      "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
+      "badgeColor": "bg-green-500",
+      "decomposition": {
+        "interbank": 0.0,
+        "sbvRate": -0.0,
+        "cpi": 0.0,
+        "usdVnd": -0.5,
+        "oil": 0.0,
+        "pmi": 1.5
+      },
+      "rank": 5
     },
     {
       "key": "VNIT",
@@ -2586,28 +2608,6 @@
         "usdVnd": 0.0,
         "oil": 0.0,
         "pmi": 1.0
-      },
-      "rank": 5
-    },
-    {
-      "key": "VNIND",
-      "code": "VNIND",
-      "name": "Công Nghiệp",
-      "label": "Công nghiệp & Xây dựng",
-      "icon": "🏗️",
-      "gicsGroup": "Industrials",
-      "netScore": 0.5,
-      "action": "KHẢ QUAN",
-      "actionTag": "Accumulate",
-      "colorClass": "text-green-400 bg-green-500/10 border-green-500/20",
-      "badgeColor": "bg-green-500",
-      "decomposition": {
-        "interbank": -1.0,
-        "sbvRate": 1.0,
-        "cpi": -0.0,
-        "usdVnd": -0.5,
-        "oil": -0.5,
-        "pmi": 1.5
       },
       "rank": 6
     },
@@ -2684,17 +2684,17 @@
       "label": "Tiện ích (Điện, Nước, Khí)",
       "icon": "🚰",
       "gicsGroup": "Utilities",
-      "netScore": -1.5,
-      "action": "THẬN TRỌNG",
-      "actionTag": "Underweight",
-      "colorClass": "text-amber-400 bg-amber-500/15 border-amber-500/30",
-      "badgeColor": "bg-amber-500",
+      "netScore": -0.5,
+      "action": "TRUNG LẬP",
+      "actionTag": "Neutral",
+      "colorClass": "text-gray-300 bg-gray-500/10 border-gray-500/20",
+      "badgeColor": "bg-gray-400",
       "decomposition": {
         "interbank": -1.0,
         "sbvRate": 1.0,
         "cpi": 0.0,
         "usdVnd": 0.0,
-        "oil": -1.0,
+        "oil": -0.0,
         "pmi": -0.5
       },
       "rank": 10
@@ -2733,14 +2733,14 @@
       {
         "key": "fx",
         "name": "Tỷ Giá USD/VND",
-        "val": "26,120",
+        "val": "26,100",
         "status": "bearish",
         "lead": "Tỷ giá ổn định giảm áp lực can thiệp hút ròng của Ngân hàng Nhà nước."
       },
       {
         "key": "vn10y",
         "name": "Lợi Suất TPCP 10Y",
-        "val": "4.45%",
+        "val": "4.48%",
         "status": "neutral",
         "lead": "Lợi suất thấp giúp duy trì mức P/E chiết khấu hấp dẫn cho thị trường cổ phiếu."
       }
@@ -2818,19 +2818,19 @@
     }
   },
   "goldAdvisor": {
-    "worldConvertedVnd": 114500513,
-    "worldPriceUsd": 3635.9,
-    "spreadPct": 18.34,
-    "sjcSpreadPct": 18.34,
-    "pnjSpreadPct": 13.97,
-    "sjcBuy": 131.5,
-    "sjcSell": 135.5,
-    "pnjBuy": 126.0,
-    "pnjSell": 130.5,
-    "updatedAt": "21/12/2026 14:54:12",
+    "worldConvertedVnd": 113421613,
+    "worldPriceUsd": 3604.4,
+    "spreadPct": 18.58,
+    "sjcSpreadPct": 18.58,
+    "pnjSpreadPct": 13.73,
+    "sjcBuy": 130.5,
+    "sjcSell": 134.5,
+    "pnjBuy": 124.5,
+    "pnjSell": 129.0,
+    "updatedAt": "22/12/2026 16:16:37",
     "action": "MUA PHÒNG THỦ",
     "sizeHint": "5-10% danh mục",
-    "reason": "Chênh lệch SJC vs Thế giới rất lớn (18.34%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
+    "reason": "Chênh lệch SJC vs Thế giới rất lớn (18.58%). Biểu thị lực cầu nội địa phòng thủ tỷ giá gia tăng."
   },
   "tradingEconomics": {
     "_meta": {
@@ -3976,7 +3976,7 @@
   },
   "marketValuationHistory": {
     "_meta": {
-      "updatedAt": "2026-12-21T20:00:28.829060",
+      "updatedAt": "2026-12-22T17:48:05.253705",
       "sheetId": "1TdXzsXN_bMQKHLN0Zqc8t4lS-59us02Btr_SLc0AgpQ",
       "source": "Google Sheets (Simply Wall St Vietnam)",
       "periods": [
