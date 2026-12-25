@@ -18,7 +18,7 @@ import {
 import { addWatchlist, deleteWatchlist, fetchPrices } from '../utils/api.js';
 import { fmtDate, fmtMoney } from '../utils/format.js';
 import { useToast } from '../context/ToastContext.jsx';
-import EmptyState from './common/EmptyState.jsx';
+import { EmptyState } from '../shared/ui/index.js';
 import StockSymbolInput from './common/StockSymbolInput.jsx';
 
 export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, onSelectBuy, onSelectSell, refreshKey }) {
@@ -279,7 +279,7 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
 
         {watchlist.length === 0 ? (
           <EmptyState
-            icon="🔭"
+            icon={Eye}
             title="Chưa có mã nào trong danh sách theo dõi"
             description="Thêm các mã cổ phiếu bạn quan tâm ở khung bên trên để nhận cảnh báo khi thị giá chạm vùng gom mua / chốt lời."
           />

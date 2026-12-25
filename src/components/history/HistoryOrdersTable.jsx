@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { fmtDate, fmtMoney, getDisciplineTagInfo, getStockColor, plBg, plColor, getMatchMethodInfo } from '../../utils/format.js';
 import DisciplineBadge from '../common/DisciplineBadge.jsx';
-import EmptyState from '../common/EmptyState.jsx';
+import { EmptyState } from '../../shared/ui/index.js';
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
 
@@ -60,11 +61,20 @@ export default function HistoryOrdersTable({
   if (sortedOrders.length === 0) {
     return (
       <EmptyState
-        icon="🔍"
+        icon={Search}
         title="Không tìm thấy giao dịch nào phù hợp"
         description="Thử thay đổi từ khóa tìm kiếm, bỏ bớt bộ lọc mã cổ phiếu hoặc mở rộng khoảng ngày giao dịch."
-        actionLabel={hasFilterActive ? '✕ Xóa Tất Cả Bộ Lọc' : undefined}
-        onAction={handleResetFilters}
+        action={
+          hasFilterActive ? (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+            >
+              Xóa Tất Cả Bộ Lọc
+            </button>
+          ) : null
+        }
       />
     );
   }
@@ -77,7 +87,7 @@ export default function HistoryOrdersTable({
   const totalDisplayedRealizedPL = displayedSells.reduce((s, o) => s + (o.profitLoss || 0), 0);
 
   return (
-    <div className="card-base rounded-3xl overflow-hidden">
+    <div className="card-base rounded-2xl overflow-hidden">
       {/* 1. CHẾ ĐỘ XEM THẺ (MOBILE CARD VIEW) */}
       <div className={`p-4 space-y-3 ${mobileViewMode === 'card' ? 'block sm:hidden' : 'hidden'}`}>
         {paginatedOrders.map((tx) => {

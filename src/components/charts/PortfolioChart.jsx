@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Building2, PieChart as PieChartIcon, Tag, TrendingUp } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { fmtMoney, PORTFOLIO_COLORS, getStockSector, SECTOR_COLORS } from '../../utils/format.js';
 
@@ -8,9 +9,9 @@ export default function PortfolioChart({ portfolio = [], fundamentalsMap = {}, m
 
   if (!portfolio || portfolio.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 text-gray-400 dark:text-slate-500">
-        <span className="text-3xl mb-1">🥧</span>
-        <p className="text-sm">Chưa có cổ phiếu nào trong danh mục</p>
+      <div className="flex flex-col items-center justify-center h-64 text-slate-400 dark:text-slate-500">
+        <PieChartIcon className="w-8 h-8 mb-2 opacity-60" />
+        <p className="text-sm font-medium">Chưa có cổ phiếu nào trong danh mục</p>
       </div>
     );
   }
@@ -154,42 +155,42 @@ export default function PortfolioChart({ portfolio = [], fundamentalsMap = {}, m
             ? `Tổng thị giá: ${fmtMoney(totalMarketValAll)}đ (${portfolio.length} mã)`
             : `Tổng vốn gốc: ${fmtMoney(totalCostAll)}đ (${portfolio.length} mã)`}
         </span>
-        <div className="inline-flex bg-gray-100 dark:bg-slate-800 p-0.5 rounded-xl text-xs gap-0.5">
+        <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl text-xs gap-0.5 border border-slate-200/70 dark:border-slate-700">
           <button
             type="button"
             onClick={() => setMode('stock-cost')}
-            className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
               mode === 'stock-cost'
                 ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-2xs'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
             title="Xem tỷ trọng theo vốn đã giải ngân"
           >
-            🏷️ Vốn Gốc
+            <Tag className="w-3 h-3" /> Vốn Gốc
           </button>
           <button
             type="button"
             onClick={() => setMode('stock-market')}
-            className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
               mode === 'stock-market'
                 ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-2xs'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
             title="Xem tỷ trọng theo giá trị thị trường hiện tại"
           >
-            📈 Thị Giá
+            <TrendingUp className="w-3 h-3" /> Thị Giá
           </button>
           <button
             type="button"
             onClick={() => setMode('sector')}
-            className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold text-xs transition-all cursor-pointer ${
               mode === 'sector'
                 ? 'bg-white dark:bg-slate-700 text-purple-700 dark:text-purple-300 shadow-2xs'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
             title="Xem tỷ trọng theo 10 nhóm ngành GICS"
           >
-            🏭 Nhóm Ngành
+            <Building2 className="w-3 h-3" /> Nhóm Ngành
           </button>
         </div>
       </div>

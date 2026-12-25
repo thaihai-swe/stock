@@ -14,7 +14,6 @@ import { TabSkeleton } from '../../components/common/SkeletonLoader.jsx';
 import { evaluatePortfolioProtections } from '../../utils/riskRewardAdvisor.js';
 import { fmtMoney } from '../../utils/format.js';
 
-const StockDetailModal = lazy(() => import('../../components/StockDetailModal.jsx'));
 const SmartProfitProtectionAdvisor = lazy(() => import('../../components/dashboard/SmartProfitProtectionAdvisor.jsx'));
 const PerformanceHubView = lazy(() => import('../../components/dashboard/PerformanceHubView.jsx'));
 const PortfolioChart = lazy(() => import('../../components/charts/PortfolioChart.jsx'));
@@ -32,14 +31,14 @@ export default function PortfolioPage({
   onSubTabChange,
   onOpenResearch,
   onOpenTrade,
-  onSwitchTab,
+  onInspectStock,
 }) {
   const maskMoney = (v, prefix = '') => (privacyMode ? '••••••đ' : `${prefix}${fmtMoney(v)}đ`);
   const [subTab, setSubTab] = useState(initialSubTab); // 'positions' | 'stocks' | 'performance' | 'risk' | 'report'
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'profit' | 'loss'
   const [showFullStops, setShowFullStops] = useState(false);
-  const [detailSymbol, setDetailSymbol] = useState(null);
+  const openStockLedger = (sym) => { if (onInspectStock) onInspectStock(sym); };
 
   useEffect(() => {
     setSubTab(initialSubTab);
@@ -181,7 +180,7 @@ export default function PortfolioPage({
                           <td className="px-4 py-3">
                             <button
                               type="button"
-                              onClick={() => setDetailSymbol(r.symbol)}
+                              onClick={() => openStockLedger(r.symbol)}
                               className="font-extrabold text-sm text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                             >
                               {r.symbol}
@@ -265,7 +264,7 @@ export default function PortfolioPage({
                     marketPrices={pricesMap}
                     fundamentalsMap={fundamentalsMap}
                     watchlist={watchlist}
-                    onSelectSymbolModal={setDetailSymbol}
+                    onSelectSymbolModal={openStockLedger}
                   />
                 </div>
               )}
@@ -281,7 +280,7 @@ export default function PortfolioPage({
             dividends={dividends}
             marketPrices={pricesMap}
             privacyMode={privacyMode}
-            onSelectSymbolModal={setDetailSymbol}
+            onSelectSymbolModal={openStockLedger}
             onOpenResearch={onOpenResearch}
           />
         )}
@@ -296,7 +295,7 @@ export default function PortfolioPage({
             marketPrices={pricesMap}
             fundamentalsMap={fundamentalsMap}
             cashBalance={cashBalance}
-            onSelectSymbolModal={setDetailSymbol}
+            onSelectSymbolModal={openStockLedger}
           />
         )}
 
@@ -307,14 +306,14 @@ export default function PortfolioPage({
               portfolio={portfolio}
               marketPrices={pricesMap}
               fundamentalsMap={fundamentalsMap}
-              onSelectSymbol={setDetailSymbol}
+              onSelectSymbol={openStockLedger}
             />
             <PortfolioCorrelationRebalancer
               portfolio={portfolio}
               marketPrices={pricesMap}
               fundamentalsMap={fundamentalsMap}
               cashBalance={cashBalance}
-              onSelectSymbolModal={setDetailSymbol}
+              onSelectSymbolModal={openStockLedger}
               onNavigateBuy={(s) => onOpenTrade('buy', typeof s === 'string' ? s : s?.symbol)}
               onNavigateSell={(s) => onOpenTrade('sell', typeof s === 'string' ? s : s?.symbol)}
             />
@@ -340,21 +339,6 @@ export default function PortfolioPage({
           />
         )}
       </Suspense>
-
-      {detailSymbol && (
-        <Suspense fallback={null}>
-          <StockDetailModal
-            symbol={detailSymbol}
-            isOpen={Boolean(detailSymbol)}
-            onClose={() => setDetailSymbol(null)}
-            data={data}
-            marketPrices={pricesMap}
-            onNavigateBuy={(s) => onOpenTrade('buy', typeof s === 'string' ? s : s?.symbol)}
-            onNavigateSell={(s) => onOpenTrade('sell', typeof s === 'string' ? s : s?.symbol)}
-            onSwitchTab={onSwitchTab}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { deleteBuy, deleteSell, fetchPrices } from '../utils/api.js';
-import StockDetailModal from './StockDetailModal.jsx';
 import HistoryFilterToolbar from './history/HistoryFilterToolbar.jsx';
 import HistoryHeroHeader from './history/HistoryHeroHeader.jsx';
 import HistoryLotInspectorModal from './history/HistoryLotInspectorModal.jsx';
 import EditOrderModal from './history/EditOrderModal.jsx';
 import HistoryOrdersTable from './history/HistoryOrdersTable.jsx';
-import HistoryPerformanceTab from './history/HistoryPerformanceTab.jsx';
-import { calculateDateRange } from './common/TimeHorizonFilter.jsx';
-import { getTimeframeLabel, TIMEFRAME_IDS } from '../utils/constants.js';
+import { calculateDateRange, getTimeframeLabel, TIMEFRAME_IDS } from '../utils/constants.js';
 import { useToast } from '../context/ToastContext.jsx';
 
 export default function TransactionHistory({
@@ -17,15 +14,12 @@ export default function TransactionHistory({
   onNavigateBuy,
   onNavigateSell,
   onSwitchTab,
+  onInspectStock,
 }) {
   const { showToast } = useToast();
   const { buyOrders = [], sellOrders = [] } = data;
 
-  // Sub-Tab: 'orders' (Nhật Ký Từng Lệnh) | 'performance' (Hiệu Suất Theo Mã)
-  const [subTab, setSubTab] = useState('orders');
-
   // Modals
-  const [selectedSymbolModal, setSelectedSymbolModal] = useState(null);
   const [selectedSellOrderModal, setSelectedSellOrderModal] = useState(null);
   const [editingOrderModal, setEditingOrderModal] = useState(null);
 
@@ -231,22 +225,18 @@ export default function TransactionHistory({
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* 🌟 1. BENTO HERO HEADER (CHỈ HIỂN THỊ KHI Ở SUB-TAB NHẬT KÝ TỪNG LỆNH) */}
-      {subTab === 'orders' && (
-        <HistoryHeroHeader
-          filteredOrders={filtered}
-          allOrdersCount={allTx.length}
-          isFiltered={hasFilterActive}
-          filterLabel={filterLabel}
-        />
-      )}
+      {/* 🌟 1. BENTO HERO HEADER */}
+      <HistoryHeroHeader
+        filteredOrders={filtered}
+        allOrdersCount={allTx.length}
+        isFiltered={hasFilterActive}
+        filterLabel={filterLabel}
+      />
 
       {/* 🌟 2. THANH BỘ LỌC ĐIỀU HƯỚNG 1-CHẠM (FILTER TOOLBAR) */}
       <HistoryFilterToolbar
-        subTab={subTab}
-        setSubTab={setSubTab}
         allTxCount={allTx.length}
-        performanceCount={uniqueSymbols.length}
+        onOpenStockPerformance={onSwitchTab ? () => onSwitchTab('stocks') : null}
         tab={tab}
         setTab={setTab}
         pnlFilter={pnlFilter}
@@ -275,55 +265,26 @@ export default function TransactionHistory({
         setShowAdvancedFilters={setShowAdvancedFilters}
       />
 
-      {/* 🌟 3. NỘI DUNG CHÍNH CỦA SUB-TAB */}
-      {subTab === 'performance' ? (
-        <HistoryPerformanceTab
-          data={data}
-          marketPrices={marketPrices}
-          onSelectSymbol={setSelectedSymbolModal}
-          timePreset={timePreset}
-          setTimePreset={setTimePreset}
-          handleSelectTimePreset={handleSelectTimePreset}
-          startDate={startDate}
-          setStartDate={setStartDate}
-          endDate={endDate}
-          setEndDate={setEndDate}
-          mobileViewMode={mobileViewMode}
-          setMobileViewMode={setMobileViewMode}
-        />
-      ) : (
-        <HistoryOrdersTable
-          sortedOrders={sorted}
-          allTxCount={allTx.length}
-          sortField={sortField}
-          sortDirection={sortDirection}
-          handleSort={handleSort}
-          renderSortIcon={renderSortIcon}
-          mobileViewMode={mobileViewMode}
-          onSelectSymbol={setSelectedSymbolModal}
-          onOpenLotInspector={setSelectedSellOrderModal}
-          onEditOrder={setEditingOrderModal}
-          handleDelete={handleDelete}
-          deletingId={deletingId}
-          setTagFilter={setTagFilter}
-          handleResetFilters={handleResetFilters}
-          hasFilterActive={hasFilterActive}
-        />
-      )}
-
-      {/* 🌟 4. MODAL SỔ CÁI TÍCH LUỸ TỪNG MÃ (FIFO P/L LEDGER) */}
-      <StockDetailModal
-        symbol={selectedSymbolModal}
-        isOpen={!!selectedSymbolModal}
-        onClose={() => setSelectedSymbolModal(null)}
-        data={data}
-        marketPrices={marketPrices}
-        onNavigateBuy={onNavigateBuy}
-        onNavigateSell={onNavigateSell}
-        onSwitchTab={onSwitchTab}
+      {/* 🌟 3. BẢNG NHẬT KÝ TỪNG LỆNH FIFO */}
+      <HistoryOrdersTable
+        sortedOrders={sorted}
+        allTxCount={allTx.length}
+        sortField={sortField}
+        sortDirection={sortDirection}
+        handleSort={handleSort}
+        renderSortIcon={renderSortIcon}
+        mobileViewMode={mobileViewMode}
+        onSelectSymbol={onInspectStock}
+        onOpenLotInspector={setSelectedSellOrderModal}
+        onEditOrder={setEditingOrderModal}
+        handleDelete={handleDelete}
+        deletingId={deletingId}
+        setTagFilter={setTagFilter}
+        handleResetFilters={handleResetFilters}
+        hasFilterActive={hasFilterActive}
       />
 
-      {/* 🌟 5. MODAL GIẢI PHẪU KHỚP LỆNH ĐA CHIẾN LƯỢC CHUYÊN SÂU */}
+      {/* 🌟 4. MODAL GIẢI PHẪU KHỚP LỆNH ĐA CHIẾN LƯỢC CHUYÊN SÂU */}
       <HistoryLotInspectorModal
         selectedSellOrder={selectedSellOrderModal}
         isOpen={!!selectedSellOrderModal}

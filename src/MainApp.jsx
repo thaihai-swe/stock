@@ -120,6 +120,9 @@ function MainAppInner({
       setScreen('market');
     } else if (targetTab === 'watchlist') {
       openResearch('', 'watchlist');
+    } else if (targetTab === 'stocks') {
+      setPortfolioSub('stocks');
+      setScreen('portfolio');
     } else if (targetTab === 'analytics') {
       setPortfolioSub('performance');
       setScreen('portfolio');
@@ -213,7 +216,7 @@ function MainAppInner({
               onSubTabChange={setPortfolioSub}
               onOpenResearch={(sym) => openResearch(sym, 'profile')}
               onOpenTrade={openTrade}
-              onSwitchTab={handleLegacySwitchTab}
+              onInspectStock={setDetailSymbol}
             />
           )}
 
@@ -226,6 +229,7 @@ function MainAppInner({
               initialSymbol={tradeSymbol}
               onSuccess={invalidateAll}
               onSwitchTab={handleLegacySwitchTab}
+              onInspectStock={setDetailSymbol}
             />
           )}
 

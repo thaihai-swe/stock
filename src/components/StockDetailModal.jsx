@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { ArrowUpRight, ShoppingCart, Target } from 'lucide-react';
 import { fmtMoney, fmtDate, plColor, plBg, getStockColor, getMatchMethodInfo } from '../utils/format.js';
 import { computeStockPerformance } from '../utils/stockAnalytics.js';
 import { TimeFilterBar, useTimeRangeFilter, filterByDateRange } from '../shared/ui/index.js';
@@ -134,11 +135,11 @@ export default function StockDetailModal({
           </h3>
           {stockSummary.isHolding ? (
             <span className="badge-gain text-[10px]">
-              🟢 Đang giữ {stockSummary.holdingQty.toLocaleString()} cp
+              Đang giữ {stockSummary.holdingQty.toLocaleString()} cp
             </span>
           ) : (
             <span className="badge-neutral text-[10px]">
-              ⚪ Đã tất toán vị thế
+              Đã tất toán vị thế
             </span>
           )}
         </div>
@@ -159,9 +160,9 @@ export default function StockDetailModal({
               onClose();
               onNavigateBuy({ symbol: stockSummary.symbol, quantity: '100', price: stockSummary.livePrice ? String(stockSummary.livePrice / 1000) : '' });
             }}
-            className="btn-primary !text-xs !px-3.5 !py-1.5 flex items-center gap-1 shadow-2xs"
+            className="btn-primary !text-xs !px-3.5 !py-1.5 inline-flex items-center gap-1.5 shadow-2xs"
           >
-            <span>🛒</span> Mua thêm
+            <ShoppingCart className="w-3.5 h-3.5" /> Mua thêm
           </button>
         )}
 
@@ -177,9 +178,9 @@ export default function StockDetailModal({
                 price: sellPrice,
               });
             }}
-            className="btn-danger !text-xs !px-3.5 !py-1.5 flex items-center gap-1 shadow-2xs"
+            className="btn-danger !text-xs !px-3.5 !py-1.5 inline-flex items-center gap-1.5 shadow-2xs"
           >
-            <span>💸</span> Bán bớt
+            <ArrowUpRight className="w-3.5 h-3.5" /> Bán bớt
           </button>
         )}
 
@@ -190,9 +191,9 @@ export default function StockDetailModal({
               onClose();
               onSwitchTab('valuation', stockSummary.symbol);
             }}
-            className="btn-secondary !text-xs !px-3.5 !py-1.5 !bg-indigo-50 dark:!bg-indigo-950/60 !text-indigo-700 dark:!text-indigo-300 !border-indigo-200 dark:!border-indigo-800 hover:!bg-indigo-100 flex items-center gap-1"
+            className="btn-secondary !text-xs !px-3.5 !py-1.5 !bg-indigo-50 dark:!bg-indigo-950/60 !text-indigo-700 dark:!text-indigo-300 !border-indigo-200 dark:!border-indigo-800 hover:!bg-indigo-100 inline-flex items-center gap-1.5"
           >
-            <span>🎯</span> Sang Tab Định Giá
+            <Target className="w-3.5 h-3.5" /> Sang Tab Định Giá
           </button>
         )}
       </div>
@@ -356,7 +357,7 @@ export default function StockDetailModal({
                   onClick={() => setFilterType('all')}
                   className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     filterType === 'all'
-                      ? 'bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs'
                       : 'text-gray-500 dark:text-gray-400'
                   }`}
                 >
@@ -367,7 +368,7 @@ export default function StockDetailModal({
                   onClick={() => setFilterType('BUY')}
                   className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     filterType === 'BUY'
-                      ? 'bg-white dark:bg-gray-800 text-emerald-600 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-900 text-emerald-600 shadow-2xs'
                       : 'text-gray-500 dark:text-gray-400'
                   }`}
                 >
@@ -378,7 +379,7 @@ export default function StockDetailModal({
                   onClick={() => setFilterType('SELL')}
                   className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     filterType === 'SELL'
-                      ? 'bg-white dark:bg-gray-800 text-rose-600 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-900 text-rose-600 shadow-2xs'
                       : 'text-gray-500 dark:text-gray-400'
                   }`}
                 >
@@ -389,7 +390,7 @@ export default function StockDetailModal({
                   onClick={() => setFilterType('DIVIDEND')}
                   className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     filterType === 'DIVIDEND'
-                      ? 'bg-white dark:bg-gray-800 text-indigo-600 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
                       : 'text-gray-500 dark:text-gray-400'
                   }`}
                 >
@@ -407,7 +408,7 @@ export default function StockDetailModal({
                 {filteredTimeline.map((item, idx) => {
                   if (item.type === 'BUY') {
                     return (
-                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-gray-800 flex items-center justify-between text-xs">
+                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-slate-900 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-3">
                           <span className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-extrabold flex items-center justify-center text-[10px]">
                             M
@@ -439,7 +440,7 @@ export default function StockDetailModal({
                     const isSellProfit = (item.profitLoss || 0) >= 0;
                     const methodInfo = item.matchedLots?.length > 0 ? getMatchMethodInfo(item.matchMethod, item.matchedLots) : null;
                     return (
-                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-gray-800 flex items-center justify-between text-xs">
+                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-slate-900 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-3">
                           <span className="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-extrabold flex items-center justify-center text-[10px]">
                             B
@@ -484,7 +485,7 @@ export default function StockDetailModal({
 
                   if (item.type === 'DIVIDEND') {
                     return (
-                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-gray-800 flex items-center justify-between text-xs">
+                      <div key={item.id || idx} className="p-3.5 bg-white dark:bg-slate-900 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-3">
                           <span className="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center text-[10px]">
                             T

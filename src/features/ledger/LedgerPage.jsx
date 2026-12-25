@@ -22,6 +22,7 @@ export default function LedgerPage({
   initialSymbol = '',
   onSuccess,
   onSwitchTab,
+  onInspectStock,
 }) {
   const [subTab, setSubTab] = useState(initialTab);
   const [orderSide, setOrderSide] = useState(initialOrderSide);
@@ -131,6 +132,7 @@ export default function LedgerPage({
             onNavigateBuy={(s) => openOrder('buy', typeof s === 'string' ? s : s?.symbol)}
             onNavigateSell={(s) => openOrder('sell', typeof s === 'string' ? s : s?.symbol)}
             onSwitchTab={onSwitchTab}
+            onInspectStock={onInspectStock}
           />
         )}
 

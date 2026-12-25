@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Layers, Zap } from 'lucide-react';
 import { fetchPrices } from '../utils/api.js';
 import {
   DCA_DEFAULT_DROP_PCT,
@@ -204,55 +205,58 @@ export default function DcaPlannerView({
 
   return (
     <div className="w-full space-y-6 animate-in fade-in duration-200">
-      {/* --- Header Banner & Tab Selector --- */}
-      <div className="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+      {/* --- Header Banner & Tab Selector (V2) --- */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="text-4xl p-3 bg-white/10 rounded-2xl backdrop-blur-md shadow-xs shrink-0">🪜</span>
+          <div className="flex items-center gap-3.5">
+            <span className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <Layers className="w-5 h-5" />
+            </span>
             <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                  Kế Hoạch Mua Gom Cổ Phiếu & Mô Phỏng Bình Quân Giá (DCA)
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Kế Hoạch Mua Gom Cổ Phiếu &amp; Bình Quân Giá (DCA)
                 </h2>
-                <span className="text-xs uppercase font-extrabold bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-full shadow-xs">
-                  PRO GRID DCA
+                <span className="text-[10px] uppercase font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800 px-2 py-0.5 rounded-full">
+                  Grid DCA
                 </span>
               </div>
-              <p className="text-blue-100 text-xs sm:text-sm mt-1">
-                Lập chiến lược mua gom đa tầng theo mô hình Kim tự tháp ngược Martingale, tính toán chi tiết vị thế và điểm hòa vốn tại từng bước
+              <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
+                Lập lộ trình mua gom đa tầng, tính toán vị thế và điểm hòa vốn tại từng bước giá
               </p>
             </div>
           </div>
 
           {/* Tab Selector */}
-          <div className="flex items-center gap-2 bg-black/20 p-1.5 rounded-2xl w-fit self-start md:self-auto shrink-0">
+          <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700 w-fit self-start md:self-auto shrink-0">
             <button
+              type="button"
               onClick={() => setTabMode('grid')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${tabMode === 'grid'
-                ? 'bg-white text-indigo-700 shadow-md scale-102'
-                : 'text-blue-100 hover:text-white hover:bg-white/10'
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer ${tabMode === 'grid'
+                ? 'bg-indigo-600 text-white shadow-2xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
             >
-              <span>🪜 Kế Hoạch Mua Gom Đa Tầng</span>
-              <span className="text-[10px] bg-indigo-100 text-indigo-800 font-extrabold px-1.5 py-0.5 rounded-md">
-                Khuyên dùng
-              </span>
+              <Layers className="w-3.5 h-3.5" />
+              <span>Mua Gom Đa Tầng</span>
             </button>
             <button
+              type="button"
               onClick={() => setTabMode('single')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${tabMode === 'single'
-                ? 'bg-white text-indigo-700 shadow-md scale-102'
-                : 'text-blue-100 hover:text-white hover:bg-white/10'
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer ${tabMode === 'single'
+                ? 'bg-indigo-600 text-white shadow-2xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
             >
-              <span>⚡ Mua Nhanh 1 Lần</span>
+              <Zap className="w-3.5 h-3.5" />
+              <span>Mua Nhanh 1 Lần</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* --- Thanh chọn cổ phiếu & Thông tin Live --- */}
-      <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3 flex-wrap">
           <div>
             <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5">
