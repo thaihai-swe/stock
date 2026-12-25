@@ -12,6 +12,7 @@ const BuyForm = lazy(() => import('../../components/BuyForm.jsx'));
 const SellForm = lazy(() => import('../../components/SellForm.jsx'));
 const TransactionHistory = lazy(() => import('../../components/TransactionHistory.jsx'));
 const CorporateActionsManager = lazy(() => import('../../components/CorporateActionsManager.jsx'));
+const ManualDividendsV2Panel = lazy(() => import('../../components/ManualDividendsV2Panel.jsx'));
 const DcaPlannerView = lazy(() => import('../../components/DcaPlannerView.jsx'));
 
 export default function LedgerPage({
@@ -25,6 +26,7 @@ export default function LedgerPage({
   onInspectStock,
 }) {
   const [subTab, setSubTab] = useState(initialTab);
+  const [rightsMode, setRightsMode] = useState('corporate_actions'); // 'corporate_actions' | 'manual_dividends'
   const [orderSide, setOrderSide] = useState(initialOrderSide);
   const [symbol, setSymbol] = useState(initialSymbol);
 
@@ -43,6 +45,7 @@ export default function LedgerPage({
   const {
     buyOrders = [],
     sellOrders = [],
+    dividends = [],
     portfolio = [],
     corporateActions = [],
     watchlist = [],
@@ -70,7 +73,7 @@ export default function LedgerPage({
           items={[
             { id: 'order', label: 'Đặt Lệnh', icon: ArrowLeftRight },
             { id: 'history', label: 'Sổ Lệnh FIFO', icon: History, count: buyOrders.length + sellOrders.length },
-            { id: 'rights', label: 'Quyền & Cổ Tức', icon: Gift, count: corporateActions.length },
+            { id: 'rights', label: 'Quyền & Cổ Tức', icon: Gift, count: corporateActions.length + dividends.length },
             { id: 'dca', label: 'Kế Hoạch DCA', icon: Layers },
           ]}
         />
@@ -136,15 +139,50 @@ export default function LedgerPage({
           />
         )}
 
-        {/* TAB 3: QUYỀN & CỔ TỨC (HỢP NHẤT) */}
+        {/* TAB 3: QUYỀN & CỔ TỨC (SỰ KIỆN QUYỀN TỰ ĐỘNG + SỔ CỔ TỨC THỦ CÔNG) */}
         {subTab === 'rights' && (
-          <CorporateActionsManager
-            corporateActions={corporateActions}
-            portfolio={portfolio}
-            buyOrders={buyOrders}
-            sellOrders={sellOrders}
-            onSuccess={onSuccess}
-          />
+          <div className="space-y-4">
+            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setRightsMode('corporate_actions')}
+                className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  rightsMode === 'corporate_actions'
+                    ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                Sự Kiện Quyền Tự Động ({corporateActions.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightsMode('manual_dividends')}
+                className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  rightsMode === 'manual_dividends'
+                    ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                Sổ Cổ Tức Thủ Công ({dividends.length})
+              </button>
+            </div>
+
+            {rightsMode === 'corporate_actions' ? (
+              <CorporateActionsManager
+                corporateActions={corporateActions}
+                portfolio={portfolio}
+                buyOrders={buyOrders}
+                sellOrders={sellOrders}
+                onSuccess={onSuccess}
+              />
+            ) : (
+              <ManualDividendsV2Panel
+                dividends={dividends}
+                portfolio={portfolio}
+                onSuccess={onSuccess}
+              />
+            )}
+          </div>
         )}
 
         {/* TAB 4: KẾ HOẠCH DCA */}

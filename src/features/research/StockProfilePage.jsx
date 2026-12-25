@@ -19,6 +19,8 @@ import { formatVND } from '../../utils/format.js';
 const ValuationSevenZonesCard = lazy(() => import('../../components/valuation/ValuationSevenZonesCard.jsx'));
 const ValuationModelsAndTrapsCard = lazy(() => import('../../components/valuation/ValuationModelsAndTrapsCard.jsx'));
 const SelfValuationPercentileGauge = lazy(() => import('../../components/valuation/SelfValuationPercentileGauge.jsx'));
+const HistoricalValuationBandV2Card = lazy(() => import('../../components/valuation/HistoricalValuationBandV2Card.jsx'));
+const StockRiskMetricsV2Card = lazy(() => import('../../components/valuation/StockRiskMetricsV2Card.jsx'));
 const PriceVsFairValueDriftCard = lazy(() => import('../../components/valuation/PriceVsFairValueDriftCard.jsx'));
 const QuarterlyEarningsDeltaCard = lazy(() => import('../../components/valuation/QuarterlyEarningsDeltaCard.jsx'));
 const BusinessInflectionCard = lazy(() => import('../../components/valuation/BusinessInflectionCard.jsx'));
@@ -270,7 +272,15 @@ export default function StockProfilePage({
 
               <SelfValuationPercentileGauge
                 financials={financials}
-                historicalBands={val.historicalBands}
+                historicalBands={val.historicalBands || financials?.valuationMultiples?.historicalBands}
+                currentPrice={closePrice}
+                symbol={symbol}
+                eps={val.eps || currentStock.eps}
+                bvps={val.bvps || currentStock.bvps}
+              />
+
+              <HistoricalValuationBandV2Card
+                historicalBands={val.historicalBands || financials?.valuationMultiples?.historicalBands}
                 currentPrice={closePrice}
                 symbol={symbol}
                 eps={val.eps || currentStock.eps}
@@ -375,6 +385,13 @@ export default function StockProfilePage({
 
                 {financials.industrySpecific && (
                   <IndustrySpecificV2Card industrySpecific={financials.industrySpecific} />
+                )}
+
+                {(financials.riskMetrics || currentStock.riskMetrics) && (
+                  <StockRiskMetricsV2Card
+                    riskMetrics={financials.riskMetrics || currentStock.riskMetrics}
+                    symbol={symbol}
+                  />
                 )}
 
                 <ClassicPhilosophiesV2Card

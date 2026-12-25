@@ -23,6 +23,7 @@ const PortfolioCorrelationRebalancer = lazy(() => import('../../components/dashb
 const PortfolioStressTestCard = lazy(() => import('../../components/dashboard/PortfolioStressTestCard.jsx'));
 const PortfolioXRayV2Card = lazy(() => import('../../components/dashboard/PortfolioXRayV2Card.jsx'));
 const PortfolioWhatIfV2Card = lazy(() => import('../../components/dashboard/PortfolioWhatIfV2Card.jsx'));
+const MacroPortfolioAlignmentV2Card = lazy(() => import('../../components/dashboard/MacroPortfolioAlignmentV2Card.jsx'));
 const PeriodicReportView = lazy(() => import('../../components/dashboard/PeriodicReportView.jsx'));
 const PerStockPerformanceView = lazy(() => import('../../components/dashboard/PerStockPerformanceView.jsx'));
 
@@ -339,9 +340,16 @@ export default function PortfolioPage({
           />
         )}
 
-        {/* TAB 4: RỦI RO & PHÂN BỔ (X-RAY · WHAT-IF · TÁI CÂN BẰNG · STRESS TEST) */}
+        {/* TAB 4: RỦI RO & PHÂN BỔ (VĨ MÔ 5 PHA · X-RAY · WHAT-IF · TÁI CÂN BẰNG · STRESS TEST) */}
         {subTab === 'risk' && (
           <div className="space-y-6">
+            <MacroPortfolioAlignmentV2Card
+              portfolio={portfolio}
+              marketPrices={pricesMap}
+              fundamentalsMap={fundamentalsMap}
+              privacyMode={privacyMode}
+              onSelectSymbolModal={openStockLedger}
+            />
             <PortfolioXRayV2Card
               portfolio={portfolio}
               marketPrices={pricesMap}

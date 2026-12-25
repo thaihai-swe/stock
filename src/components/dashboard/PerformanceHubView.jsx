@@ -1,9 +1,10 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
-import { BarChart3, Dices, FileBarChart2, Landmark, Trophy } from 'lucide-react';
+import { Activity, BarChart3, Dices, FileBarChart2, Landmark, Trophy } from 'lucide-react';
 import { TabSkeleton } from '../common/SkeletonLoader.jsx';
 import { TimeFilterBar, useTimeRangeFilter, filterByDateRange } from '../../shared/ui/index.js';
 
 const PerformanceReportView = lazy(() => import('./performance-report/PerformanceReportView.jsx'));
+const BenchmarkComparisonV2Chart = lazy(() => import('../charts/BenchmarkComparisonV2Chart.jsx'));
 const FundBenchmarkDuelCard = lazy(() => import('./FundBenchmarkDuelCard.jsx'));
 const MonthlyPLChart = lazy(() => import('../charts/MonthlyPLChart.jsx'));
 const WaterfallReturnChart = lazy(() => import('../charts/WaterfallReturnChart.jsx'));
@@ -17,6 +18,13 @@ const PERF_TABS = [
     shortLabel: 'Factsheet',
     icon: Landmark,
     desc: 'TWR vs XIRR, tăng trưởng 100tr & Drawdown vs VN-Index/VN30, bảng nhiệt theo tháng, Up/Down Capture & Attribution',
+  },
+  {
+    id: 'nav_vs_vni',
+    label: 'Biểu Đồ Đường NAV vs VN-Index / VN30',
+    shortLabel: 'NAV vs VN-Index',
+    icon: Activity,
+    desc: 'Đường cong tăng trưởng % tích lũy của Danh mục so với VN-Index & VN30, kèm Alpha, Beta, Tương quan & Max Drawdown',
   },
   {
     id: 'benchmark_duel',
@@ -126,6 +134,17 @@ export default function PerformanceHubView({
             fundamentalsMap={fundamentalsMap}
             cashBalance={cashBalance}
             onSelectSymbolModal={onSelectSymbolModal}
+          />
+        )}
+
+        {activeTab === 'nav_vs_vni' && (
+          <BenchmarkComparisonV2Chart
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            portfolio={portfolio}
+            marketPrices={marketPrices}
+            fundamentalsMap={fundamentalsMap}
           />
         )}
 
