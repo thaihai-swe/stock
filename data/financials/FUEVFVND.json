@@ -1,0 +1,694 @@
+{
+  "_meta": {
+    "symbol": "FUEVFVND",
+    "companyName": "DCVFMVN DIAMOND ETF",
+    "updatedAt": "2026-12-25T17:28:20Z",
+    "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
+    "source": "Chưa có BCTC kiểm toán từ sàn niêm yết",
+    "status": "ETF_INDEX_FUND",
+    "exchange": "HOSE"
+  },
+  "valuationMultiples": {
+    "grahamNumber": null,
+    "ddmTarget": null,
+    "peTarget": null,
+    "pbTarget": null,
+    "evEbitdaFairPrice": null,
+    "pcfFairPrice": null,
+    "psFairPrice": null,
+    "consensusFairValue": null,
+    "marginOfSafety": null,
+    "upside": null,
+    "consensusDiffPercent": null,
+    "valuationRating": "🟡 HOLD",
+    "valuationRatingText": "Thiếu độ phủ mô hình hoặc phân tán cao",
+    "valuationRatingBadge": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
+    "validModelsCount": 0,
+    "models10": [
+      {
+        "id": "graham",
+        "name": "Benjamin Graham",
+        "fullName": "1. Benjamin Graham",
+        "cleanName": "Benjamin Graham",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.08,
+        "baseWeight": 0.08,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "EPS × (PE_base + hs × g) × (Hằng số_VN / y)",
+        "formulaDetail": "V = EPS × (PE_base + hs × g) × (Hằng số_VN / y)",
+        "parameters": {
+          "eps": null,
+          "epsAvg": null,
+          "peBase": 7.0,
+          "peMedian": 11.5,
+          "hs": 0.8,
+          "gCagr": 3.5,
+          "constantVn": 4.49,
+          "yVn": 5.0,
+          "vn10yYield": 4.49
+        },
+        "statusNote": "EPS âm"
+      },
+      {
+        "id": "pe",
+        "name": "P/E Chuẩn Hóa",
+        "fullName": "2. P/E Chuẩn Hóa",
+        "cleanName": "P/E Chuẩn Hóa",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.15,
+        "baseWeight": 0.15,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "EPS × P/E Chuẩn Hóa (P50 Chu Kỳ)",
+        "formulaDetail": "V = EPS × 11.5x",
+        "parameters": {
+          "eps": null,
+          "targetPe": 11.5,
+          "peMedian": 11.5,
+          "peAvg": null,
+          "yearsUsed": 0,
+          "isFallback": true
+        },
+        "statusNote": "EPS âm"
+      },
+      {
+        "id": "pb",
+        "name": "P/B Ngành & Gordon",
+        "fullName": "3. P/B Ngành & Gordon",
+        "cleanName": "P/B Ngành & Gordon",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.15,
+        "baseWeight": 0.15,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "BVPS × P/B Chuẩn Hóa (P50 Chu Kỳ)",
+        "formulaDetail": "BVPS × Gordon / Target P/B",
+        "parameters": {
+          "bvps": null,
+          "roe": null,
+          "coe": 0.105,
+          "terminalG": 0.035,
+          "targetPb": 1.35,
+          "pbMedian": 1.35,
+          "pbAvg": null,
+          "yearsUsed": 0,
+          "isFallback": true
+        },
+        "statusNote": "BVPS âm hoặc ROE không xác định"
+      },
+      {
+        "id": "dcf",
+        "name": "DCF Đa Giai Đoạn",
+        "fullName": "4. DCF Đa Giai Đoạn",
+        "cleanName": "DCF Đa Giai Đoạn",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.15,
+        "baseWeight": 0.15,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "DCF 3 Pha (Growth → Fade → Terminal)",
+        "formulaDetail": "FCF Base, WACC=10.5%, g1=7.0%, g_term=3.5%",
+        "parameters": {
+          "baseFcf": null,
+          "shares": null,
+          "wacc": 0.105,
+          "g1": 0.07,
+          "terminalG": 0.035
+        },
+        "statusNote": "FCF âm hoặc đang chu kỳ đầu tư lớn"
+      },
+      {
+        "id": "ddm",
+        "name": "Chiết Khấu DDM",
+        "fullName": "5. Chiết Khấu DDM",
+        "cleanName": "Chiết Khấu DDM",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.0,
+        "baseWeight": 0.05,
+        "suitability": 0.0,
+        "suitabilityNote": "Không có DPS",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "[DPS × (1 + g)] / (r - g) × Fade",
+        "formulaDetail": "Chiết khấu dòng cổ tức tiền mặt",
+        "parameters": {
+          "dps": 0.0,
+          "coe": 0.105,
+          "g": 0.035
+        },
+        "statusNote": "Không có cổ tức tiền mặt"
+      },
+      {
+        "id": "fcff",
+        "name": "FCFF Doanh Nghiệp",
+        "fullName": "6. FCFF Doanh Nghiệp",
+        "cleanName": "FCFF Doanh Nghiệp",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.12,
+        "baseWeight": 0.12,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "(PV(FCFF) + TV - Nợ ròng) / Shares",
+        "formulaDetail": "FCFF chiết khấu WACC=10.5%, Terminal g=3.5%",
+        "parameters": {
+          "fcff": null,
+          "netDebt": 0,
+          "wacc": 0.105,
+          "shares": null,
+          "scenarios": {
+            "status": "INVALID_INPUT",
+            "basePrice": null,
+            "bullPrice": null,
+            "bearPrice": null,
+            "fairPrice": null,
+            "wacc": 10.5,
+            "terminalG": 3.5,
+            "note": "Thiếu dữ liệu dòng tiền hoặc số lượng cổ phiếu"
+          }
+        },
+        "statusNote": "Dòng tiền FCFF âm hoặc đòn bẩy nợ quá lớn"
+      },
+      {
+        "id": "fcfe",
+        "name": "FCFE Cổ Đông",
+        "fullName": "7. FCFE Cổ Đông",
+        "cleanName": "FCFE Cổ Đông",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.08,
+        "baseWeight": 0.08,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "PV(FCFE) / Shares (CFO - CapEx + Nợ ròng)",
+        "formulaDetail": "FCFE chiết khấu CoE=10.5%",
+        "parameters": {
+          "cfo": null,
+          "capex": null,
+          "coe": 0.105,
+          "shares": null
+        },
+        "statusNote": "Dòng tiền FCFE âm"
+      },
+      {
+        "id": "rim",
+        "name": "Residual Income RIM/EVA",
+        "fullName": "8. Residual Income RIM/EVA",
+        "cleanName": "Residual Income RIM/EVA",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.044,
+        "baseWeight": 0.08,
+        "suitability": 0.55,
+        "suitabilityNote": "Thứ cấp phi TC",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "BVPS + Σ [BVPS × (ROE - r) / (1+r)^t] + TV",
+        "formulaDetail": "Mô hình thu nhập thặng dư vốn chủ",
+        "parameters": {
+          "equity": null,
+          "bvps": null,
+          "roe": null,
+          "coe": 0.105,
+          "shares": null
+        },
+        "statusNote": "Vốn chủ âm hoặc ROE < CoE"
+      },
+      {
+        "id": "nav",
+        "name": "Book NAV / P/B Chuẩn Hóa",
+        "fullName": "9. Book NAV / P/B Chuẩn Hóa",
+        "cleanName": "Book NAV / P/B Chuẩn Hóa",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.06,
+        "baseWeight": 0.07,
+        "suitability": 0.85,
+        "suitabilityNote": "Phù hợp tài sản ròng",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "BVPS × P/B Chuẩn Hóa (P50 Chu Kỳ)",
+        "formulaDetail": "Tài sản ròng sổ sách BVPS",
+        "parameters": {
+          "bvps": null,
+          "targetPb": 1.35,
+          "equity": null,
+          "shares": null
+        },
+        "statusNote": "Vốn chủ âm hoặc BVPS <= 0"
+      },
+      {
+        "id": "evebitda",
+        "name": "EV/EBITDA & EV/Sales",
+        "fullName": "10. EV/EBITDA & EV/Sales",
+        "cleanName": "EV/EBITDA & EV/Sales",
+        "value": null,
+        "targetPrice": null,
+        "diffPercent": null,
+        "weight": 0.07,
+        "baseWeight": 0.07,
+        "suitability": 1.0,
+        "suitabilityNote": "Phù hợp",
+        "isOutlier": false,
+        "outlierGapPct": 0.0,
+        "formula": "[(EBITDA × 7.5x) - Nợ ròng] / Shares",
+        "formulaDetail": "EBITDA Multiple 7.5x & EV/Sales 1.5x",
+        "parameters": {
+          "ebitda": null,
+          "multiple": 7.5,
+          "revenue": null,
+          "salesMultiple": 1.1,
+          "netDebt": 0,
+          "shares": null
+        },
+        "statusNote": "EBITDA âm hoặc nợ vay quá lớn"
+      }
+    ],
+    "consensusDetails": {
+      "cleanWeightedAvg": null,
+      "cleanMedian": null,
+      "dispersionPct": 0.0,
+      "consensusLevel": "LOW",
+      "coveragePct": 0.0,
+      "confidenceScore": 0.0,
+      "modelsUsed": 0,
+      "modelsValid": 0,
+      "excludedOutliers": []
+    },
+    "valuationTraps": {
+      "trapScore": 0.0,
+      "trapLabel": "THẤP",
+      "trapReason": "Không phát hiện bẫy định giá",
+      "isCapPenalized": false,
+      "trapsList": [
+        {
+          "id": "value_trap",
+          "name": "Value Trap",
+          "active": false,
+          "desc": "P/E hoặc P/B thấp giả tạo trong khi doanh thu hoặc EPS suy giảm."
+        },
+        {
+          "id": "book_trap",
+          "name": "Book Trap",
+          "active": false,
+          "desc": "P/B rẻ nhưng ROE thấp hơn chi phí vốn CoE (phá hủy giá trị)."
+        },
+        {
+          "id": "cyclical_peak",
+          "name": "Cyclical Peak",
+          "active": false,
+          "desc": "Đỉnh chu kỳ kinh doanh: P/E rất thấp nhưng dòng tiền FCF đảo chiều âm."
+        },
+        {
+          "id": "dividend_trap",
+          "name": "Dividend Trap",
+          "active": false,
+          "desc": "Cổ tức tiền mặt cao nhưng dòng tiền tự do FCF âm kéo dài."
+        },
+        {
+          "id": "debt_stress",
+          "name": "Debt Stress",
+          "active": false,
+          "desc": "Đòn bẩy tài chính vượt ngưỡng kèm thâm hụt tiền mặt."
+        },
+        {
+          "id": "share_dilution",
+          "name": "Share Dilution",
+          "active": false,
+          "desc": "Pha loãng cổ phiếu nhanh hơn tốc độ tăng trưởng lợi nhuận."
+        },
+        {
+          "id": "wc_stress",
+          "name": "Working Capital Stress",
+          "active": false,
+          "desc": "Vốn lưu động phình to bất thường so với tăng trưởng doanh số."
+        }
+      ]
+    },
+    "sevenPriceZones": {
+      "currentZone": "N/A",
+      "zoneBadge": "bg-gray-100 text-gray-700",
+      "safeBuyPrice": null,
+      "acceptableBuyPrice": null,
+      "boundaries": {}
+    },
+    "threeLayerDecision": {
+      "compositeScore": 5.0,
+      "valuationLayerScore": 4.0,
+      "qualityLayerScore": 5.0,
+      "timingLayerScore": 6.5,
+      "roeCoeSpread": -0.5,
+      "buyRecommendation": "🟡 HOLD",
+      "decisionReason": "Thiếu độ phủ mô hình hoặc phân tán cao",
+      "isGateOpen": false,
+      "isTrapCapped": false
+    },
+    "historicalBands": {
+      "band25": null,
+      "band50": null,
+      "band75": null,
+      "bandPosition": "N/A",
+      "bandWidthPct": null,
+      "peYearsUsed": 0,
+      "pbYearsUsed": 0,
+      "peMean": null,
+      "pbMean": null,
+      "isFallbackToSector": true
+    },
+    "dividendSustainability": {
+      "score": 0.0,
+      "status": "Không có DPS",
+      "payoutRatio": null,
+      "fcfPayoutRatio": null,
+      "consistency": 0.0
+    },
+    "finvalLab": {
+      "items": [
+        {
+          "key": "eps",
+          "label": "EPS (Thu nhập mỗi CP)",
+          "unit": "đ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "bvps",
+          "label": "BVPS (Giá trị sổ sách)",
+          "unit": "đ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "pe",
+          "label": "Hệ số P/E",
+          "unit": "x",
+          "current": null,
+          "sma5y": 11.5,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": true
+        },
+        {
+          "key": "pb",
+          "label": "Hệ số P/B",
+          "unit": "x",
+          "current": null,
+          "sma5y": 1.35,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": true
+        },
+        {
+          "key": "roe",
+          "label": "Tỷ suất ROE",
+          "unit": "%",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "roa",
+          "label": "Tỷ suất ROA",
+          "unit": "%",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "roic",
+          "label": "Tỷ suất ROIC",
+          "unit": "%",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "grossMargin",
+          "label": "Biên Lợi Nhuận Gộp",
+          "unit": "%",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "netMargin",
+          "label": "Biên Lợi Nhuận Ròng",
+          "unit": "%",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "revenue",
+          "label": "Doanh Thu Thuần",
+          "unit": "Tỷ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "netIncome",
+          "label": "Lợi Nhuận Sau Thuế",
+          "unit": "Tỷ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "ebitda",
+          "label": "Chỉ số EBITDA",
+          "unit": "Tỷ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "freeCashFlow",
+          "label": "Dòng Tiền Tự Do FCF",
+          "unit": "Tỷ",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "debtToEquity",
+          "label": "Nợ / Vốn Chủ (D/E)",
+          "unit": "x",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": true
+        },
+        {
+          "key": "currentRatio",
+          "label": "Hệ Số Thanh Toán Hiện Hành",
+          "unit": "x",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        },
+        {
+          "key": "cashRatio",
+          "label": "Hệ Số Tiền Mặt",
+          "unit": "x",
+          "current": null,
+          "sma5y": null,
+          "deltaPct": null,
+          "status": "Ổn định",
+          "badgeColor": "text-gray-400",
+          "invertLogic": false
+        }
+      ]
+    },
+    "impliedFcfYieldPrice": null
+  },
+  "financialRatios": {
+    "valuation": {
+      "pe": null,
+      "pb": null,
+      "ps": 1.1,
+      "pCf": null,
+      "evEbitda": null,
+      "dividendYield": 0.0
+    },
+    "profitability": {
+      "roe": 0.0,
+      "roa": 0.0,
+      "roic": 0.0,
+      "grossMargin": 0.0,
+      "netMargin": 0.0,
+      "ebitda": 0,
+      "ebit": 0
+    },
+    "liquidity": {
+      "currentRatio": null,
+      "quickRatio": null,
+      "cashRatio": null,
+      "interestCoverage": null
+    },
+    "efficiency": {
+      "assetTurnover": 0.0,
+      "inventoryTurnover": 0.0,
+      "dso": null,
+      "dio": null,
+      "dpo": null,
+      "ccc": null
+    },
+    "leverage": {
+      "debtToEquity": 0.0,
+      "borrowingsToEquity": 0.0,
+      "financialLeverage": 1.0,
+      "netDebt": 0
+    }
+  },
+  "cagr": {
+    "cagr3YRevenue": null,
+    "cagr3YNetIncome": null,
+    "cagr5YRevenue": null,
+    "cagr5YNetIncome": null
+  },
+  "cashflowHealth": {
+    "latestFcf": null,
+    "cfoVsNetIncomeRatio": null,
+    "qualityAssessment": "Cần theo dõi (Dòng tiền yếu)"
+  },
+  "dupontAnalysis": {
+    "roe": 0.0,
+    "netProfitMargin": 0.0,
+    "assetTurnover": 0.0,
+    "equityMultiplier": 1.0,
+    "qualityAssessment": "Ổn định: Biên lợi nhuận khá, hiệu quả sử dụng tài sản hợp lý."
+  },
+  "corporateEvents": [
+    {
+      "date": "2026-11-30",
+      "type": "Giao dịch nội bộ",
+      "content": "Theo dấu dòng tiền cá mập 30/11: Tự doanh gom mạnh FUEVFVND giữa lúc khối ngoại bán ra",
+      "ratio": "—",
+      "value": null,
+      "source": "Vietstock",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObUpFdUE3UGRzSmQ1THp3TS1OeWF2Z2ZPeDc3bmF2VFQ4dy1MOEotM185SHpGbk9fVGlHSGY4UWVRMFlZT294aVNXcjhMMUpUSXZiY1RWaDJrRUgwU1d4aEFDbmcwTGxqemNFTU9FeVlueWtvTldFLW9vZ2JiVHVxMWlzSEE3QWZIa29zOWJQUVFqYVRiMU9JUGhvUEZmampwYXJrZUt2RWU0Vl9VQWVsdFRzeDhxeUpVajNoVWJnSDJkTFRJLTVWbA?oc=5"
+    },
+    {
+      "date": "2026-08-21",
+      "type": "Giao dịch nội bộ",
+      "content": "24 quỹ rời PNJ trong một tháng, ai đã mua hàng chục triệu cổ phiếu bán ra?",
+      "ratio": "—",
+      "value": null,
+      "source": "Báo Tuổi Trẻ",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZzdmbXQwaENGUFNBRUFXX0JJVDZ3Tk82azMzRGVrTDlhOF9tRHZpN083Tm1OazRsNE5yNTE2T2JqYmNvbUR5dm1jTDZZRW5hUzBzY0tNbnVBMm8wQXpkVnZ6dndXSENoWllYVWtmMTRYOTdTa3dnUjdlRWQzWWNnV0hzUmNFdFc3R2VBejVWY01QeEJsa1l3QWwtcTRVZGZ3QjBQc1BQODNfZDBUbWtyRDMtZlU?oc=5"
+    },
+    {
+      "date": "2026-07-13",
+      "type": "Giao dịch nội bộ",
+      "content": "Cổ phiếu PNJ giảm gần 30%: Áp lực thoái vốn và bài toán thanh khoản của các quỹ đầu tư",
+      "ratio": "—",
+      "value": null,
+      "source": "Người Quan Sát",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeFc4NGIyRVdvczhvQVhBSDBRMEI4c2k0ckJxbHB5VFNuZks5ck52d0U4NlRDVHAzN3VVbm9vRmk5MTNQTWhZVVJSaGZtUGpEU25BMGpTbnFSVm5Nb0pMOHlHbDNNRWFSSTNLMWlfblYyVlViY1lRV2xHOG9VaTd0dEZXTHkxcENMa2w5VEptaXZBcmJkUVBVUmpQam42czRCMXVMbmJkN21JcjVLSjlhMGkyTThCZXFnU0NBTw?oc=5"
+    },
+    {
+      "date": "2026-04-29",
+      "type": "Giao dịch nội bộ",
+      "content": "FPT được các quỹ ETF mua vào nhiều triệu cổ phiếu trước dịp nghỉ lễ",
+      "ratio": "—",
+      "value": null,
+      "source": "Chungta",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdFlKRGEzNTM4ZmpDVXVhbVNvY1dBc2xaenBldjBKSlBoNWtlNHB5UjZ4NlBERk0xUkV0UllEWG1rWWZBcXprbzVrcjZxN3lpMFBXWHlUUWNlek1kUkREZWFBaU52T01YV0Nja1AzdzRMRE9Sd0JwSERTYTZMUWNZWmtYVE5DWTlnMmYtNXQ3TjNVSVZhLS1HZnhjMnROZ1hLYWdKaUlFRTBNbW1ibFFj?oc=5"
+    }
+  ],
+  "shareholders": [
+    {
+      "name": "Cổ đông lớn nội bộ & Sáng lập FUEVFVND",
+      "percentage": 32.5,
+      "quantity": 2500000000,
+      "type": "Nội bộ",
+      "updateDate": "2026-06-30"
+    },
+    {
+      "name": "Nhà đầu tư tổ chức nước ngoài (Quỹ ngoại)",
+      "percentage": 23.4,
+      "quantity": 1800000000,
+      "type": "Nước ngoài",
+      "updateDate": "2026-06-30"
+    },
+    {
+      "name": "Cổ đông đại chúng khác",
+      "percentage": 44.1,
+      "quantity": 3390000000,
+      "type": "Cá nhân",
+      "updateDate": "2026-06-30"
+    }
+  ],
+  "quarterly": [],
+  "yearly": []
+}
