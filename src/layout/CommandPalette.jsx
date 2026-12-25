@@ -39,7 +39,6 @@ export default function CommandPalette({
 
   const actions = useMemo(() => {
     const base = [
-      { id: 'nav_today', group: 'Màn hình', label: 'Mở Hôm Nay', icon: LayoutDashboard, run: () => onSelectScreen('today') },
       { id: 'nav_portfolio', group: 'Màn hình', label: 'Mở Danh Mục', icon: Briefcase, run: () => onSelectScreen('portfolio') },
       { id: 'nav_ledger', group: 'Màn hình', label: 'Mở Giao Dịch & Sổ Lệnh', icon: ArrowLeftRight, run: () => onSelectScreen('ledger') },
       { id: 'nav_research', group: 'Màn hình', label: 'Mở Nghiên Cứu & Bộ Lọc', icon: Search, run: () => onSelectScreen('research') },

@@ -5,12 +5,14 @@ import {
   ChevronDown,
   ChevronUp,
   FileText,
+  PieChart,
   Search,
   Shield,
   TrendingUp,
 } from 'lucide-react';
 import { Badge, Card, EmptyState, Tabs, WeightBar } from '../../shared/ui/index.js';
 import { TabSkeleton } from '../../components/common/SkeletonLoader.jsx';
+import PortfolioOverviewHeader from '../../components/dashboard/PortfolioOverviewHeader.jsx';
 import { evaluatePortfolioProtections } from '../../utils/riskRewardAdvisor.js';
 import { fmtMoney } from '../../utils/format.js';
 
@@ -25,8 +27,12 @@ const PerStockPerformanceView = lazy(() => import('../../components/dashboard/Pe
 export default function PortfolioPage({
   data,
   pricesMap = {},
+  pricesSession = null,
   fundamentalsMap = {},
   privacyMode = false,
+  isRefreshingPrices = false,
+  onRefreshPrices,
+  onSuccess,
   initialSubTab = 'positions',
   onSubTabChange,
   onOpenResearch,
@@ -123,11 +129,26 @@ export default function PortfolioPage({
       </div>
 
       <Suspense fallback={<TabSkeleton />}>
-        {/* TAB 1: VỊ THẾ */}
+        {/* TAB 1: VỊ THẾ (TRANG CHỦ DANH MỤC: KPI + SỬA TIỀN MẶT + CẢNH BÁO + BẢNG VỊ THẾ) */}
         {subTab === 'positions' && (
-          <div className="space-y-4">
-            <Card
-              title="Danh Sách Vị Thế Nắm Giữ"
+          <div className="space-y-5">
+            <PortfolioOverviewHeader
+              data={data}
+              pricesMap={pricesMap}
+              pricesSession={pricesSession}
+              fundamentalsMap={fundamentalsMap}
+              privacyMode={privacyMode}
+              isRefreshingPrices={isRefreshingPrices}
+              onRefreshPrices={onRefreshPrices}
+              onSuccess={onSuccess}
+              onOpenResearch={onOpenResearch}
+              onOpenTrade={onOpenTrade}
+            />
+
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              <Card
+                className="xl:col-span-8"
+                title="Danh Sách Vị Thế Nắm Giữ"
               subtitle="Bấm vào mã để mở Sổ cái FIFO; bấm Soi để mở Hồ sơ định giá"
               action={
                 <div className="flex items-center gap-2 flex-wrap">
@@ -245,7 +266,22 @@ export default function PortfolioPage({
                   </table>
                 </div>
               )}
-            </Card>
+              </Card>
+
+              <Card
+                className="xl:col-span-4"
+                title="Biểu Đồ Phân Bổ"
+                subtitle="Chuyển đổi theo Vốn Gốc, Thị Giá hoặc Nhóm Ngành"
+                icon={PieChart}
+              >
+                <PortfolioChart
+                  portfolio={portfolio}
+                  marketPrices={pricesMap}
+                  fundamentalsMap={fundamentalsMap}
+                  onSelectSymbol={openStockLedger}
+                />
+              </Card>
+            </div>
 
             {/* Progressive Disclosure: Cố vấn Chặn Lãi & Cắt Lỗ chi tiết */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">

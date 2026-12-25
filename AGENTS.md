@@ -48,7 +48,7 @@ Dự án là nền tảng quản trị danh mục đầu tư chứng khoán cá 
 * Quản lý gói: `npm install`, `npm run dev`, `npm test` (chạy toàn bộ 12+ bộ test JS tại `scripts/run_all_js_tests.mjs`).
 * **Kiến trúc giao diện chuẩn (`src/MainApp.jsx`, `src/layout/`, `src/features/`, `src/shared/` — đã loại bỏ hoàn toàn V1 cũ)**:
   * Sử dụng `lucide-react` (icon thống nhất), `@tanstack/react-query` (data layer tập trung tại `src/shared/data/`), và thư viện component chuẩn tại `src/shared/ui/` (`Card`, `Metric`, `Badge`, `Tabs`, `EmptyState`).
-  * Điều hướng **5 màn hình chính (tối đa 2 tầng)** qua `src/layout/AppShell.jsx`: `Hôm Nay` (`TodayPage`), `Danh Mục` (`PortfolioPage`), `Giao Dịch` (`LedgerPage`), `Nghiên Cứu` (`ResearchPage` + `StockProfilePage` theo nguyên tắc Progressive Disclosure), `Thị Trường` (`MarketPage`) + `Cài Đặt`, hỗ trợ `Cmd/Ctrl + K` Command Palette & Privacy Mode.
+  * Điều hướng **4 màn hình chính (tối đa 2 tầng)** qua `src/layout/AppShell.jsx`: `Danh Mục` (`PortfolioPage` — trang mặc định kèm sửa tiền mặt, cảnh báo & báo cáo hiệu quả), `Giao Dịch` (`LedgerPage`), `Nghiên Cứu` (`ResearchPage` + `StockProfilePage`), `Thị Trường` (`MarketPage`) + `Cài Đặt`, hỗ trợ `Cmd/Ctrl + K` Command Palette & Privacy Mode.
   * Quy tắc file: giữ mỗi component mới ≤ 300 dòng, tách logic tính toán ra `src/utils/`.
 * **Quy tắc nghiệm thu bắt buộc (Verification Gate)**:
   Mỗi khi sửa đổi bất kỳ component hoặc tiện ích nào trong thư mục `src/`, Agent **bắt buộc phải chạy `npm test && npm run build`** để đảm bảo không có lỗi cú pháp, thiếu biến hoặc gãy logic.

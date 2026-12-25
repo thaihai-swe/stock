@@ -26,7 +26,6 @@ import {
 import UserNav from '../components/UserNav.jsx';
 
 export const NAV_ITEMS = [
-  { id: 'today', label: 'Hôm Nay', icon: LayoutDashboard },
   {
     id: 'portfolio',
     label: 'Danh Mục',
@@ -135,7 +134,7 @@ export default function AppShell({
           <div className="flex items-center gap-5 min-w-0">
             <button
               type="button"
-              onClick={() => navigateDirect('today')}
+              onClick={() => navigateDirect('portfolio', 'positions')}
               className="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white cursor-pointer shrink-0"
             >
               <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
@@ -313,9 +312,9 @@ export default function AppShell({
         {children}
       </main>
 
-      {/* MOBILE BOTTOM NAV (5 MÀN HÌNH CHÍNH) */}
+      {/* MOBILE BOTTOM NAV (4 MÀN HÌNH CHÍNH) */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 grid grid-cols-5"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 grid grid-cols-4"
         aria-label="Điều hướng di động"
       >
         {NAV_ITEMS.map(item => {

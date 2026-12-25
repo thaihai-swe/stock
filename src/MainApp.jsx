@@ -9,11 +9,10 @@ import {
 } from './shared/data/useAppData.js';
 import AppShell from './layout/AppShell.jsx';
 import CommandPalette from './layout/CommandPalette.jsx';
-import TodayPage from './features/today/TodayPage.jsx';
+import PortfolioPage from './features/portfolio/PortfolioPage.jsx';
 import { DashboardSkeleton, TabSkeleton } from './components/common/SkeletonLoader.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
 
-const PortfolioPage = lazy(() => import('./features/portfolio/PortfolioPage.jsx'));
 const LedgerPage = lazy(() => import('./features/ledger/LedgerPage.jsx'));
 const ResearchPage = lazy(() => import('./features/research/ResearchPage.jsx'));
 const MarketPage = lazy(() => import('./features/market/MarketPage.jsx'));
@@ -22,7 +21,6 @@ const StockDetailModal = lazy(() => import('./components/StockDetailModal.jsx'))
 
 const prefetchScreen = (id) => {
   switch (id) {
-    case 'portfolio': import('./features/portfolio/PortfolioPage.jsx'); break;
     case 'ledger': import('./features/ledger/LedgerPage.jsx'); break;
     case 'research': import('./features/research/ResearchPage.jsx'); break;
     case 'market': import('./features/market/MarketPage.jsx'); break;
@@ -40,7 +38,7 @@ function MainAppInner({
   isCloning,
 }) {
   const { isDark, toggleTheme } = useTheme();
-  const [screen, setScreen] = useState('today'); // 'today' | 'portfolio' | 'ledger' | 'research' | 'market' | 'settings'
+  const [screen, setScreen] = useState('portfolio'); // 'portfolio' | 'ledger' | 'research' | 'market' | 'settings'
   const [portfolioSub, setPortfolioSub] = useState('positions');
   const [ledgerTab, setLedgerTab] = useState('order');
   const [orderSide, setOrderSide] = useState('buy');
@@ -86,7 +84,7 @@ function MainAppInner({
     return Array.from(new Set([...portSyms, ...watchSyms].filter(Boolean)));
   }, [data]);
 
-  const { data: pricesRes } = useMarketPricesQuery(symbols);
+  const { data: pricesRes, isFetching: isFetchingPrices, refetch: refetchPrices } = useMarketPricesQuery(symbols);
   const { data: fundamentalsMap } = useFundamentalsQuery(symbols);
 
   const openResearch = (sym = '', sub = 'profile') => {
@@ -127,7 +125,8 @@ function MainAppInner({
       setPortfolioSub('performance');
       setScreen('portfolio');
     } else {
-      setScreen('today');
+      setPortfolioSub('positions');
+      setScreen('portfolio');
     }
   };
 
@@ -191,27 +190,16 @@ function MainAppInner({
         </div>
       ) : (
         <Suspense fallback={<TabSkeleton />}>
-          {screen === 'today' && (
-            <TodayPage
-              data={data}
-              pricesMap={pricesRes?.prices || {}}
-              fundamentalsMap={fundamentalsMap || {}}
-              privacyMode={privacyMode}
-              onOpenResearch={(sym) => openResearch(sym, 'profile')}
-              onOpenTrade={openTrade}
-              onOpenMarket={() => handleNavigate('market', 'equities')}
-              onOpenPortfolio={() => handleNavigate('portfolio', 'performance')}
-              onOpenStockPerformance={() => handleNavigate('portfolio', 'stocks')}
-              onInspectStock={setDetailSymbol}
-            />
-          )}
-
           {screen === 'portfolio' && (
             <PortfolioPage
               data={data}
               pricesMap={pricesRes?.prices || {}}
+              pricesSession={pricesRes?.session || null}
               fundamentalsMap={fundamentalsMap || {}}
               privacyMode={privacyMode}
+              isRefreshingPrices={isFetchingPrices}
+              onRefreshPrices={() => refetchPrices()}
+              onSuccess={invalidateAll}
               initialSubTab={portfolioSub}
               onSubTabChange={setPortfolioSub}
               onOpenResearch={(sym) => openResearch(sym, 'profile')}
