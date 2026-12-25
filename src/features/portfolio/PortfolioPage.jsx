@@ -21,6 +21,8 @@ const PerformanceHubView = lazy(() => import('../../components/dashboard/Perform
 const PortfolioChart = lazy(() => import('../../components/charts/PortfolioChart.jsx'));
 const PortfolioCorrelationRebalancer = lazy(() => import('../../components/dashboard/PortfolioCorrelationRebalancer.jsx'));
 const PortfolioStressTestCard = lazy(() => import('../../components/dashboard/PortfolioStressTestCard.jsx'));
+const PortfolioXRayV2Card = lazy(() => import('../../components/dashboard/PortfolioXRayV2Card.jsx'));
+const PortfolioWhatIfV2Card = lazy(() => import('../../components/dashboard/PortfolioWhatIfV2Card.jsx'));
 const PeriodicReportView = lazy(() => import('../../components/dashboard/PeriodicReportView.jsx'));
 const PerStockPerformanceView = lazy(() => import('../../components/dashboard/PerStockPerformanceView.jsx'));
 
@@ -321,27 +323,37 @@ export default function PortfolioPage({
           />
         )}
 
-        {/* TAB 3: BÁO CÁO HIỆU QUẢ HOẠT ĐỘNG (CHUẨN V1: FACTSHEET · ETF · THÁC NƯỚC · EXPECTANCY) */}
+        {/* TAB 3: BÁO CÁO HIỆU QUẢ HOẠT ĐỘNG (FACTSHEET · ETF · THÁC NƯỚC · EXPECTANCY · RADAR BCTC) */}
         {subTab === 'performance' && (
           <PerformanceHubView
             buyOrders={buyOrders}
             sellOrders={sellOrders}
             dividends={dividends}
             portfolio={portfolio}
+            watchlist={watchlist}
             marketPrices={pricesMap}
             fundamentalsMap={fundamentalsMap}
             cashBalance={cashBalance}
             onSelectSymbolModal={openStockLedger}
+            onOpenResearch={onOpenResearch}
           />
         )}
 
-        {/* TAB 3: RỦI RO & PHÂN BỔ */}
+        {/* TAB 4: RỦI RO & PHÂN BỔ (X-RAY · WHAT-IF · TÁI CÂN BẰNG · STRESS TEST) */}
         {subTab === 'risk' && (
           <div className="space-y-6">
-            <PortfolioChart
+            <PortfolioXRayV2Card
               portfolio={portfolio}
               marketPrices={pricesMap}
               fundamentalsMap={fundamentalsMap}
+              onSelectSymbol={onOpenResearch}
+            />
+            <PortfolioWhatIfV2Card
+              portfolio={portfolio}
+              marketPrices={pricesMap}
+              fundamentalsMap={fundamentalsMap}
+              cashBalance={cashBalance}
+              privacyMode={privacyMode}
               onSelectSymbol={openStockLedger}
             />
             <PortfolioCorrelationRebalancer

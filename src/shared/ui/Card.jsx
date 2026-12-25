@@ -14,7 +14,7 @@ export default function Card({
       className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs transition-colors ${className}`}
     >
       {hasHeader && (
-        <header className="px-5 py-4 border-b border-slate-100 dark:border-slate-800/80 flex items-start justify-between gap-3">
+        <header className="px-5 py-4 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               {Icon && (
@@ -23,7 +23,7 @@ export default function Card({
                 </span>
               )}
               {title && (
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   {title}
                 </h2>
               )}
@@ -36,7 +36,7 @@ export default function Card({
           {action && <div className="shrink-0">{action}</div>}
         </header>
       )}
-      <div className={`p-5 ${bodyClassName}`}>{children}</div>
+      <div className={bodyClassName ? bodyClassName : 'p-5'}>{children}</div>
     </section>
   );
 }

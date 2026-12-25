@@ -17,6 +17,7 @@ import { formatVND } from '../../utils/format.js';
 
 // Core high-signal cards
 const ValuationSevenZonesCard = lazy(() => import('../../components/valuation/ValuationSevenZonesCard.jsx'));
+const ValuationModelsAndTrapsCard = lazy(() => import('../../components/valuation/ValuationModelsAndTrapsCard.jsx'));
 const SelfValuationPercentileGauge = lazy(() => import('../../components/valuation/SelfValuationPercentileGauge.jsx'));
 const PriceVsFairValueDriftCard = lazy(() => import('../../components/valuation/PriceVsFairValueDriftCard.jsx'));
 const QuarterlyEarningsDeltaCard = lazy(() => import('../../components/valuation/QuarterlyEarningsDeltaCard.jsx'));
@@ -25,6 +26,8 @@ const FinancialStatementsView = lazy(() => import('../../components/valuation/Fi
 const CoreEarningsAndOwnerEarningsCard = lazy(() => import('../../components/valuation/CoreEarningsAndOwnerEarningsCard.jsx'));
 const FinancialHealthCard = lazy(() => import('../../components/valuation/FinancialHealthCard.jsx'));
 const DividendSustainabilityCard = lazy(() => import('../../components/valuation/DividendSustainabilityCard.jsx'));
+const IndustrySpecificV2Card = lazy(() => import('../../components/valuation/IndustrySpecificV2Card.jsx'));
+const ClassicPhilosophiesV2Card = lazy(() => import('../../components/valuation/ClassicPhilosophiesV2Card.jsx'));
 const AiExecutiveSummaryCard = lazy(() => import('../../components/valuation/AiExecutiveSummaryCard.jsx'));
 const NewsSentimentCard = lazy(() => import('../../components/valuation/NewsSentimentCard.jsx'));
 const ShareholdersAndEventsView = lazy(() => import('../../components/valuation/ShareholdersAndEventsView.jsx'));
@@ -259,6 +262,12 @@ export default function StockProfilePage({
                 />
               )}
 
+              <ValuationModelsAndTrapsCard
+                valuation={val}
+                currentPrice={closePrice}
+                symbol={symbol}
+              />
+
               <SelfValuationPercentileGauge
                 financials={financials}
                 historicalBands={val.historicalBands}
@@ -363,6 +372,17 @@ export default function StockProfilePage({
                     />
                   )}
                 </div>
+
+                {financials.industrySpecific && (
+                  <IndustrySpecificV2Card industrySpecific={financials.industrySpecific} />
+                )}
+
+                <ClassicPhilosophiesV2Card
+                  currentStock={currentStock}
+                  financials={financials}
+                  valuation={val}
+                  symbol={symbol}
+                />
 
                 <AdvancedDrawer
                   label="Pháp y BCTC nâng cao (Beneish M-Score & Magic Formula)"

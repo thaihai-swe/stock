@@ -1,5 +1,5 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
-import { BarChart3, Dices, Landmark, Trophy } from 'lucide-react';
+import { BarChart3, Dices, FileBarChart2, Landmark, Trophy } from 'lucide-react';
 import { TabSkeleton } from '../common/SkeletonLoader.jsx';
 import { TimeFilterBar, useTimeRangeFilter, filterByDateRange } from '../../shared/ui/index.js';
 
@@ -8,6 +8,7 @@ const FundBenchmarkDuelCard = lazy(() => import('./FundBenchmarkDuelCard.jsx'));
 const MonthlyPLChart = lazy(() => import('../charts/MonthlyPLChart.jsx'));
 const WaterfallReturnChart = lazy(() => import('../charts/WaterfallReturnChart.jsx'));
 const TradeExpectancyCard = lazy(() => import('./TradeExpectancyCard.jsx'));
+const EarningsSeasonRadarV2Card = lazy(() => import('./EarningsSeasonRadarV2Card.jsx'));
 
 const PERF_TABS = [
   {
@@ -38,6 +39,13 @@ const PERF_TABS = [
     icon: Dices,
     desc: 'Win Rate, Profit Factor, Payoff Ratio và Kỳ vọng mỗi lệnh theo Chiến lược, Ngành và Tháng',
   },
+  {
+    id: 'earnings_radar',
+    label: 'Radar Mùa BCTC',
+    shortLabel: 'Radar Mùa BCTC',
+    icon: FileBarChart2,
+    desc: 'Quét nhanh Doanh thu YoY, LNST YoY, Biên ròng và CFO/LNST quý mới nhất cho toàn bộ Danh mục & Watchlist',
+  },
 ];
 
 export default function PerformanceHubView({
@@ -45,10 +53,12 @@ export default function PerformanceHubView({
   sellOrders = [],
   dividends = [],
   portfolio = [],
+  watchlist = [],
   marketPrices = {},
   fundamentalsMap = {},
   cashBalance = 0,
   onSelectSymbolModal,
+  onOpenResearch,
 }) {
   const [activeTab, setActiveTab] = useState('factsheet');
   const tf = useTimeRangeFilter();
@@ -158,6 +168,14 @@ export default function PerformanceHubView({
             buyOrders={periodBuys}
             sellOrders={periodSells}
             fundamentalsMap={fundamentalsMap}
+          />
+        )}
+
+        {activeTab === 'earnings_radar' && (
+          <EarningsSeasonRadarV2Card
+            portfolio={portfolio}
+            watchlist={watchlist}
+            onOpenResearch={onOpenResearch}
           />
         )}
       </Suspense>
