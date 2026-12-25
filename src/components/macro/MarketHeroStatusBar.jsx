@@ -75,8 +75,8 @@ export default function MarketHeroStatusBar({
           Nhiệt Kế Định Giá P/E Chu Kỳ
         </div>
 
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1.5 shrink-0">
             <span className="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
               {currentPE > 0 ? `${currentPE}x` : '—'}
             </span>
@@ -84,7 +84,9 @@ export default function MarketHeroStatusBar({
               (Median: {medianPE}x)
             </span>
           </div>
-          <span className={`px-2 py-0.5 rounded-xl text-[11px] font-black shrink-0 ${
+          <span
+            title={peZone}
+            className={`px-2 py-0.5 rounded-xl text-[11px] font-black max-w-full truncate ${
             currentPE <= 11.5
               ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/50'
               : currentPE <= 13.5

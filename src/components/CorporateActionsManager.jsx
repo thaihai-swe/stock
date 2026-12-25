@@ -1,5 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  TrendingUp,
+  Ticket,
+  Banknote,
+  Scissors,
+  Sparkles,
+  SlidersHorizontal,
+  Search,
+  AlertCircle,
+  Zap,
+  History,
+  RotateCcw,
+  Loader2,
+} from 'lucide-react';
+import {
   applyCorporateActionApi,
   deleteCorporateActionApi,
   fetchCorporateActionSuggestions,
@@ -12,7 +26,7 @@ const ACTION_META = {
   STOCK_DIVIDEND: {
     label: 'Cổ tức CP / Thưởng',
     shortLabel: 'Cổ tức CP',
-    icon: '📈',
+    Icon: TrendingUp,
     color: 'indigo',
     badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
     desc: 'Tự động tính số CP thưởng, tách phần lẻ VSD & tạo lô 0đ hạ giá vốn.',
@@ -20,7 +34,7 @@ const ACTION_META = {
   RIGHTS_ISSUE: {
     label: 'Quyền mua ưu đãi',
     shortLabel: 'Quyền mua',
-    icon: '🎫',
+    Icon: Ticket,
     color: 'violet',
     badgeClass: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
     desc: 'Phát hành thêm giá ưu đãi (VD: 10.000đ/cp), trừ tiền mặt & tính giá vốn TB mới.',
@@ -28,7 +42,7 @@ const ACTION_META = {
   CASH_DIVIDEND: {
     label: 'Cổ tức tiền mặt',
     shortLabel: 'Tiền mặt',
-    icon: '💵',
+    Icon: Banknote,
     color: 'emerald',
     badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
     desc: 'Tự động khấu trừ 5% thuế TNCN và cộng tiền thực nhận vào số dư tiền mặt.',
@@ -36,7 +50,7 @@ const ACTION_META = {
   SPLIT: {
     label: 'Chia tách CP',
     shortLabel: 'Chia tách',
-    icon: '✂️',
+    Icon: Scissors,
     color: 'amber',
     badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
     desc: 'Chia tách cổ phiếu (VD: 2:1, 3:2) giữ nguyên tổng vốn, điều chỉnh giá vốn TB.',
@@ -372,8 +386,10 @@ export default function CorporateActionsManager({
       {(loadingSuggestions || suggestions.length > 0) && (
         <div className="bg-gradient-to-br from-indigo-50 via-white to-amber-50/70 dark:from-indigo-950/40 dark:via-slate-900 dark:to-amber-950/20 rounded-3xl p-4 sm:p-5 border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">✨</span>
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </span>
               <div>
                 <h3 className="font-extrabold text-sm text-indigo-950 dark:text-indigo-200">
                   Phát Hiện Sự Kiện Quyền Chưa Hạch Toán ({suggestions.length})
@@ -403,8 +419,8 @@ export default function CorporateActionsManager({
                         <span className="font-extrabold text-xs px-2 py-0.5 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300">
                           {s.symbol}
                         </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badgeClass}`}>
-                          {meta.icon} {meta.shortLabel}
+                        <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badgeClass}`}>
+                          <meta.Icon className="w-3 h-3" /> {meta.shortLabel}
                         </span>
                         <span className="text-[11px] text-gray-500 dark:text-slate-400 font-semibold">
                           {fmtDate(s.exDate)}
@@ -436,7 +452,9 @@ export default function CorporateActionsManager({
         <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-amber-600 px-6 py-5 text-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-2xl p-2 rounded-2xl bg-white/15 backdrop-blur-xs">⚙️</span>
+              <span className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+                <SlidersHorizontal className="w-5 h-5" />
+              </span>
               <div>
                 <h2 className="font-extrabold text-lg sm:text-xl tracking-tight">
                   Trình Xử Lý Sự Kiện Quyền Tự Động
@@ -468,15 +486,16 @@ export default function CorporateActionsManager({
                       : 'text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
-                  <span>{meta.icon}</span>
+                  <meta.Icon className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">{meta.shortLabel}</span>
                 </button>
               );
             })}
           </div>
 
-          <p className="text-xs text-gray-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 px-3.5 py-2.5 rounded-2xl border border-gray-100 dark:border-slate-800">
-            <b className="text-gray-800 dark:text-slate-200">{currentMeta.icon} {currentMeta.label}:</b> {currentMeta.desc}
+          <p className="text-xs text-gray-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 px-3.5 py-2.5 rounded-2xl border border-gray-100 dark:border-slate-800 flex items-center gap-1.5 flex-wrap">
+            <currentMeta.Icon className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+            <b className="text-gray-800 dark:text-slate-200">{currentMeta.label}:</b> {currentMeta.desc}
           </p>
 
           {/* HÀNG 1: MÃ CP, NGÀY GDKHQ, SL HƯỞNG QUYỀN */}
@@ -738,7 +757,7 @@ export default function CorporateActionsManager({
             <div className="p-4 sm:p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                  <span>🔍</span> Xem Trước Tác Động Danh Mục ({symbol.toUpperCase()})
+                  <Search className="w-3.5 h-3.5 text-indigo-500" /> Xem Trước Tác Động Danh Mục ({symbol.toUpperCase()})
                 </span>
                 {preview.fractionalShares > 0 && (
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
@@ -828,7 +847,7 @@ export default function CorporateActionsManager({
 
           {error && (
             <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2">
-              <span>❌</span> {error}
+              <AlertCircle className="w-4 h-4 shrink-0" /> {error}
             </div>
           )}
 
@@ -836,9 +855,17 @@ export default function CorporateActionsManager({
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] disabled:opacity-50 text-white font-extrabold px-8 py-3.5 rounded-2xl transition-all shadow-md shadow-indigo-600/20 text-sm cursor-pointer"
+              className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] disabled:opacity-50 text-white font-extrabold px-8 py-3.5 rounded-2xl transition-all shadow-md shadow-indigo-600/20 text-sm cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              {loading ? 'Đang hạch toán...' : '⚡ Áp Dụng Sự Kiện Quyền'}
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" /> Đang hạch toán...
+                </>
+              ) : (
+                <>
+                  <Zap className="w-4 h-4" /> Áp Dụng Sự Kiện Quyền
+                </>
+              )}
             </button>
           </div>
         </form>
@@ -848,13 +875,13 @@ export default function CorporateActionsManager({
       <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
           <h3 className="font-extrabold text-gray-900 dark:text-slate-100 text-sm sm:text-base flex items-center gap-2">
-            <span>📜</span> Lịch Sử Sự Kiện Quyền Tự Động ({corporateActions.length})
+            <History className="w-4 h-4 text-indigo-500" /> Lịch Sử Sự Kiện Quyền Tự Động ({corporateActions.length})
           </h3>
         </div>
 
         {corporateActions.length === 0 ? (
           <div className="py-10 text-center text-gray-400 dark:text-slate-500">
-            <p className="text-3xl mb-2">⚙️</p>
+            <SlidersHorizontal className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
             <p className="font-bold text-gray-700 dark:text-slate-300 text-sm">Chưa có sự kiện quyền nào được áp dụng</p>
             <p className="text-xs mt-1">Áp dụng cổ tức cổ phiếu, quyền mua ưu đãi hoặc chia tách ở biểu mẫu phía trên</p>
           </div>
@@ -884,7 +911,7 @@ export default function CorporateActionsManager({
                       </td>
                       <td className="px-4 py-3.5">
                         <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full font-bold ${meta.badgeClass}`}>
-                          {meta.icon} {meta.shortLabel}
+                          <meta.Icon className="w-3 h-3" /> {meta.shortLabel}
                         </span>
                         <div className="text-[11px] text-gray-400 dark:text-slate-500 mt-0.5">
                           {ca.actionType === 'CASH_DIVIDEND'
@@ -935,10 +962,10 @@ export default function CorporateActionsManager({
                           type="button"
                           onClick={() => handleRevert(ca)}
                           disabled={deletingId === ca.id}
-                          className="text-rose-600 hover:text-rose-800 dark:text-rose-400 text-xs font-bold px-2.5 py-1.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-rose-600 hover:text-rose-800 dark:text-rose-400 text-xs font-bold px-2.5 py-1.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                           title="Hoàn tác sự kiện quyền này"
                         >
-                          {deletingId === ca.id ? '...' : '↩️ Hoàn tác'}
+                          {deletingId === ca.id ? '...' : <><RotateCcw className="w-3.5 h-3.5" /> Hoàn tác</>}
                         </button>
                       </td>
                     </tr>

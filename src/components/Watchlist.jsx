@@ -1,4 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
+import {
+  Eye,
+  ClipboardList,
+  LayoutGrid,
+  Table2,
+  RefreshCw,
+  Target,
+  Rocket,
+  Clock,
+  MessageSquare,
+  ShoppingCart,
+  ArrowUpRight,
+  Trash2,
+  AlertCircle,
+  Plus,
+} from 'lucide-react';
 import { addWatchlist, deleteWatchlist, fetchPrices } from '../utils/api.js';
 import { fmtDate, fmtMoney } from '../utils/format.js';
 import { useToast } from '../context/ToastContext.jsx';
@@ -94,8 +110,11 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
       {/* Form thêm mã mới */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
         <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-5 text-white">
-          <h2 className="font-semibold text-lg flex items-center gap-2">
-            <span>👁️</span> Danh Sách Theo Dõi (Mua & Bán Kỳ Vọng)
+          <h2 className="font-semibold text-lg flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <Eye className="w-4 h-4" />
+            </span>
+            <span>Danh Sách Theo Dõi (Mua & Bán Kỳ Vọng)</span>
           </h2>
           <p className="text-blue-100 text-sm mt-0.5">
             Thiết lập điểm mua kỳ vọng (canh giải ngân) và điểm bán kỳ vọng (canh chốt lời/cắt lỗ) để đối chiếu trực tiếp với giá thị trường
@@ -184,8 +203,8 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs rounded-lg px-3 py-2 mt-3">
-              ❌ {error}
+            <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs rounded-lg px-3 py-2 mt-3 flex items-center gap-1.5">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {error}
             </div>
           )}
 
@@ -193,9 +212,10 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
             <button
               type="submit"
               disabled={loading}
-              className="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors shadow-xs cursor-pointer"
+              className="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium px-5 py-2 rounded-lg text-sm transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5"
             >
-              {loading ? 'Đang thêm...' : '+ Thêm Vào Watchlist'}
+              <Plus className="w-4 h-4" />
+              {loading ? 'Đang thêm...' : 'Thêm Vào Watchlist'}
             </button>
           </div>
         </form>
@@ -205,7 +225,10 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-semibold text-gray-800 dark:text-slate-100">📋 Cổ Phiếu Đang Quan Tâm ({watchlist.length})</h3>
+            <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <ClipboardList className="w-4 h-4 text-indigo-500" />
+              <span>Cổ Phiếu Đang Quan Tâm ({watchlist.length})</span>
+            </h3>
             {pricesData?.session && (
               <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${pricesData.session.isOpen ? 'bg-green-100 dark:bg-emerald-950/60 text-green-800 dark:text-emerald-300 border border-green-200 dark:border-emerald-800/50' : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border border-gray-200 dark:border-slate-700'
                 }`}>
@@ -220,22 +243,22 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
               <button
                 type="button"
                 onClick={() => setMobileViewMode('card')}
-                className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${mobileViewMode === 'card'
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-all ${mobileViewMode === 'card'
                   ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-2xs'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
                   }`}
               >
-                📱 Thẻ
+                <LayoutGrid className="w-3 h-3" /> Thẻ
               </button>
               <button
                 type="button"
                 onClick={() => setMobileViewMode('table')}
-                className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${mobileViewMode === 'table'
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-all ${mobileViewMode === 'table'
                   ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-2xs'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
                   }`}
               >
-                📊 Bảng
+                <Table2 className="w-3 h-3" /> Bảng
               </button>
             </div>
 
@@ -248,7 +271,7 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-200 font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-2xs text-xs"
               title="Lấy thị giá khớp lệnh thời gian thực từ sàn HOSE (Bỏ qua bộ đệm 1h)"
             >
-              <span>{loadingPrices ? '⏳' : '⚡'}</span>
+              <RefreshCw className={`w-3.5 h-3.5 ${loadingPrices ? 'animate-spin' : ''}`} />
               <span>{loadingPrices ? 'Đang tải giá...' : 'Cập nhật giá sàn'}</span>
             </button>
           </div>
@@ -341,8 +364,8 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                       {/* Cột Mua kỳ vọng */}
                       <div className="bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-800/60 p-2.5 rounded-xl flex flex-col justify-between">
                         <div>
-                          <span className="text-[10px] uppercase font-bold text-emerald-800/80 dark:text-emerald-400 block mb-0.5">
-                            🎯 Mua kỳ vọng
+                          <span className="text-[10px] uppercase font-bold text-emerald-800/80 dark:text-emerald-400 flex items-center gap-1 mb-0.5">
+                            <Target className="w-3 h-3" /> Mua kỳ vọng
                           </span>
                           {buyTarget ? (
                             <div className="font-extrabold text-emerald-700 dark:text-emerald-300 text-sm">
@@ -356,11 +379,11 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                           {curPrice && buyTarget ? (
                             isBuyReached ? (
                               <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md font-extrabold bg-emerald-600 text-white shadow-2xs animate-pulse">
-                                🎯 VÀO VÙNG MUA (-{gapBuyPct}%)
+                                <Target className="w-3 h-3" /> VÀO VÙNG MUA (-{gapBuyPct}%)
                               </span>
                             ) : gapBuyPct <= 3 ? (
-                              <span className="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800">
-                                ⏳ Sắp chạm (còn -{gapBuyPct}%)
+                              <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800">
+                                <Clock className="w-3 h-3" /> Sắp chạm (còn -{gapBuyPct}%)
                               </span>
                             ) : (
                               <span className="text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
@@ -374,8 +397,8 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                       {/* Cột Bán kỳ vọng */}
                       <div className="bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-800/60 p-2.5 rounded-xl flex flex-col justify-between">
                         <div>
-                          <span className="text-[10px] uppercase font-bold text-purple-800/80 dark:text-purple-400 block mb-0.5">
-                            🚀 Bán kỳ vọng
+                          <span className="text-[10px] uppercase font-bold text-purple-800/80 dark:text-purple-400 flex items-center gap-1 mb-0.5">
+                            <Rocket className="w-3 h-3" /> Bán kỳ vọng
                           </span>
                           {sellTarget ? (
                             <div className="font-extrabold text-purple-700 dark:text-purple-300 text-sm">
@@ -389,11 +412,11 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                           {curPrice && sellTarget ? (
                             isSellReached ? (
                               <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md font-extrabold bg-purple-600 text-white shadow-2xs animate-pulse">
-                                🚀 CHẠM VÙNG BÁN (+{gapSellPct}%)
+                                <Rocket className="w-3 h-3" /> CHẠM VÙNG BÁN (+{gapSellPct}%)
                               </span>
                             ) : gapSellPct <= 3 ? (
-                              <span className="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-200 border border-purple-300 dark:border-purple-800">
-                                ⏳ Sắp đạt (còn +{gapSellPct}%)
+                              <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-200 border border-purple-300 dark:border-purple-800">
+                                <Clock className="w-3 h-3" /> Sắp đạt (còn +{gapSellPct}%)
                               </span>
                             ) : (
                               <span className="text-[10px] font-semibold text-purple-800 dark:text-purple-300">
@@ -407,8 +430,9 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
 
                     {/* Ghi chú */}
                     {item.note && (
-                      <p className="text-[11px] text-gray-500 dark:text-slate-400 bg-white/80 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-gray-100 dark:border-slate-700">
-                        💬 {item.note}
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 bg-white/80 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-gray-100 dark:border-slate-700 flex items-start gap-1.5">
+                        <MessageSquare className="w-3 h-3 shrink-0 mt-0.5 text-slate-400" />
+                        <span>{item.note}</span>
                       </p>
                     )}
 
@@ -421,12 +445,12 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                             const buyPrice = (item.currentPrice || item.targetBuyPrice) ? String((item.currentPrice || item.targetBuyPrice) / 1000) : '';
                             onSelectBuy(item.symbol, '', buyPrice);
                           }}
-                          className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${isBuyReached
+                          className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${isBuyReached
                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
                             : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 dark:hover:bg-emerald-900'
                             }`}
                         >
-                          🛒 Mua
+                          <ShoppingCart className="w-3 h-3" /> Mua
                         </button>
                         {onSelectSell && (
                           <button
@@ -438,23 +462,23 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                                 price: sellPrice,
                               });
                             }}
-                            className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${isSellReached
+                            className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${isSellReached
                               ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-xs'
                               : holding
                                 ? 'bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200 hover:bg-orange-200 dark:hover:bg-orange-900'
                                 : 'bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-300'
                               }`}
                           >
-                            💸 Bán
+                            <ArrowUpRight className="w-3 h-3" /> Bán
                           </button>
                         )}
                         <button
                           onClick={() => handleDelete(item.id, item.symbol)}
                           disabled={deletingId === item.id}
-                          className="text-red-400 hover:text-red-600 dark:hover:text-red-300 text-xs p-1 rounded-lg cursor-pointer"
+                          className="text-red-400 hover:text-red-600 dark:hover:text-red-300 text-xs p-1 rounded-lg cursor-pointer inline-flex items-center"
                           title="Xóa khỏi watchlist"
                         >
-                          {deletingId === item.id ? '...' : '🗑️'}
+                          {deletingId === item.id ? '...' : <Trash2 className="w-3.5 h-3.5" />}
                         </button>
                       </div>
                     </div>
@@ -567,11 +591,11 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                                 {curPrice ? (
                                   isBuyReached ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-emerald-600 text-white shadow-2xs animate-pulse">
-                                      <span>🎯</span> VÀO VÙNG MUA (-{gapBuyPct}%)
+                                      <Target className="w-3 h-3" /> VÀO VÙNG MUA (-{gapBuyPct}%)
                                     </span>
                                   ) : gapBuyPct <= 3 ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shadow-2xs">
-                                      <span>⏳</span> Sắp chạm (-{gapBuyPct}%)
+                                      <Clock className="w-3 h-3" /> Sắp chạm (-{gapBuyPct}%)
                                     </span>
                                   ) : (
                                     <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
@@ -600,11 +624,11 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                                 {curPrice ? (
                                   isSellReached ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-purple-600 text-white shadow-2xs animate-pulse">
-                                      <span>🚀</span> CHẠM VÙNG BÁN (+{gapSellPct}%)
+                                      <Rocket className="w-3 h-3" /> CHẠM VÙNG BÁN (+{gapSellPct}%)
                                     </span>
                                   ) : gapSellPct <= 3 ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 shadow-2xs">
-                                      <span>⏳</span> Sắp đạt (+{gapSellPct}%)
+                                      <Clock className="w-3 h-3" /> Sắp đạt (+{gapSellPct}%)
                                     </span>
                                   ) : (
                                     <span className="text-[11px] font-semibold text-purple-800 dark:text-purple-300">
@@ -634,13 +658,13 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                               const buyPrice = (item.currentPrice || item.targetBuyPrice) ? String((item.currentPrice || item.targetBuyPrice) / 1000) : '';
                               onSelectBuy(item.symbol, '', buyPrice);
                             }}
-                            className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${isBuyReached
+                            className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${isBuyReached
                               ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
                               : 'bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'
                               }`}
                             title="Tạo lệnh mua ngay với mã này"
                           >
-                            🛒 Mua
+                            <ShoppingCart className="w-3.5 h-3.5" /> Mua
                           </button>
                           {onSelectSell && (
                             <button
@@ -652,7 +676,7 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                                   price: sellPrice,
                                 });
                               }}
-                              className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${isSellReached
+                              className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${isSellReached
                                 ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-xs'
                                 : holding
                                   ? 'bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/50'
@@ -660,16 +684,16 @@ export default function Watchlist({ watchlist = [], portfolio = [], onSuccess, o
                                 }`}
                               title={holding ? `Bán mã này (Có sẵn ${holding.totalQty} cp)` : 'Chuyển sang màn hình Bán'}
                             >
-                              💸 Bán
+                              <ArrowUpRight className="w-3.5 h-3.5" /> Bán
                             </button>
                           )}
                           <button
                             onClick={() => handleDelete(item.id, item.symbol)}
                             disabled={deletingId === item.id}
-                            className="text-red-400 hover:text-red-600 dark:hover:text-red-300 text-xs p-1.5 rounded-lg transition-colors cursor-pointer"
+                            className="inline-flex items-center text-red-400 hover:text-red-600 dark:hover:text-red-300 text-xs p-1.5 rounded-lg transition-colors cursor-pointer align-middle"
                             title="Xóa khỏi watchlist"
                           >
-                            {deletingId === item.id ? '...' : '🗑️'}
+                            {deletingId === item.id ? '...' : <Trash2 className="w-3.5 h-3.5" />}
                           </button>
                         </td>
                       </tr>

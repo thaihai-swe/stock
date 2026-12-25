@@ -1,4 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowUpRight,
+  Zap,
+  Briefcase,
+  Scale,
+  AlertTriangle,
+  Target,
+  TrendingDown,
+  TrendingUp,
+  Clock,
+  Search,
+  Brain,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
 import { addSellOrder } from '../utils/api.js';
 import { DEFAULT_TAGS, DISCIPLINE_TAGS, fmtDate, fmtMoney, getTodayDate, plBg, plColor } from '../utils/format.js';
 import { DEFAULT_SELL_FEE_PCT, DEFAULT_TRADE_FEE_PCT, PRESET_FEE_PCTS } from '../utils/constants.js';
@@ -244,8 +259,10 @@ export default function SellForm({
         {/* Header Form Bán */}
         <div className="bg-gradient-to-r from-rose-600 to-rose-700 px-6 py-5 text-white">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="text-2xl p-2 rounded-2xl bg-white/10 backdrop-blur-xs">💸</span>
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+                <ArrowUpRight className="w-5 h-5" />
+              </span>
               <div>
                 <h2 className="font-extrabold text-lg sm:text-xl tracking-tight">
                   Nhập Lệnh Bán Cổ Phiếu
@@ -265,8 +282,8 @@ export default function SellForm({
           {/* Quick chips chọn mã nếu có portfolio */}
           {portfolio.filter(p => p.totalQty > 0).length > 0 && (
             <div className="lg:hidden p-3 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800 space-y-2">
-              <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 block">
-                ⚡ Chọn nhanh mã trong tài khoản:
+              <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 flex items-center gap-1">
+                <Zap className="w-3.5 h-3.5 text-rose-500" /> Chọn nhanh mã trong tài khoản:
               </span>
               <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
                 {portfolio.filter(p => p.totalQty > 0).map(p => {
@@ -438,7 +455,7 @@ export default function SellForm({
                       }`}
                       title="Điền giá theo thị giá sàn hiện tại"
                     >
-                      <span>⚡ Thị giá:</span>
+                      <span className="inline-flex items-center gap-1"><Zap className="w-3 h-3" /> Thị giá:</span>
                       <span>{currentSellRefPrices.marketPrice} (= {fmtMoney(currentSellRefPrices.marketPrice * 1000)}đ)</span>
                     </button>
                   )}
@@ -453,7 +470,7 @@ export default function SellForm({
                       }`}
                       title="Điền giá theo giá vốn bình quân"
                     >
-                      <span>💼 Vốn TB:</span>
+                      <span className="inline-flex items-center gap-1"><Briefcase className="w-3 h-3" /> Vốn TB:</span>
                       <span>{currentSellRefPrices.avgCost} (= {fmtMoney(currentSellRefPrices.avgCost * 1000)}đ)</span>
                     </button>
                   )}
@@ -468,7 +485,7 @@ export default function SellForm({
                       }`}
                       title="Điền giá hòa vốn sau khi trừ phí"
                     >
-                      <span>⚖️ Hòa vốn:</span>
+                      <span className="inline-flex items-center gap-1"><Scale className="w-3 h-3" /> Hòa vốn:</span>
                       <span>{currentSellRefPrices.breakEven} (= {fmtMoney(currentSellRefPrices.breakEven * 1000)}đ)</span>
                     </button>
                   )}
@@ -478,8 +495,9 @@ export default function SellForm({
               {/* Cảnh báo nhập giá nhầm */}
               {form.price && Number(form.price) >= 1000 && (
                 <div className="mt-2 text-xs bg-amber-50 dark:bg-amber-950/40 p-3 rounded-2xl border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2">
-                  <div>
-                    ⚠️ Bạn đang nhập <b>{form.price}</b> (Hệ thống sẽ nhân thành <b>{fmtMoney(Number(form.price) * 1000)}đ</b>).
+                  <div className="flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <span>Bạn đang nhập <b>{form.price}</b> (Hệ thống sẽ nhân thành <b>{fmtMoney(Number(form.price) * 1000)}đ</b>).</span>
                   </div>
                   <button
                     type="button"
@@ -572,8 +590,8 @@ export default function SellForm({
           {/* 4 PHƯƠNG THỨC ƯU TIÊN KHỚP LÔ MUA */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
-                🎯 Phương Thức Khớp Lô Mua Gốc
+              <label className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5 text-rose-500" /> Phương Thức Khớp Lô Mua Gốc
               </label>
               <span className="text-[11px] text-gray-400 dark:text-slate-500">
                 Tự động đối chiếu sổ lệnh
@@ -593,7 +611,7 @@ export default function SellForm({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold flex items-center gap-1.5">
-                    <span>📉</span> Giá thấp nhất
+                    <TrendingDown className="w-3.5 h-3.5" /> Giá thấp nhất
                   </span>
                   {(form.matchMethod || 'lowest') === 'lowest' && (
                     <span className="text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded-full font-bold">
@@ -618,7 +636,7 @@ export default function SellForm({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold flex items-center gap-1.5">
-                    <span>📈</span> Giá cao nhất
+                    <TrendingUp className="w-3.5 h-3.5" /> Giá cao nhất
                   </span>
                   {form.matchMethod === 'highest' && (
                     <span className="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-full font-bold">
@@ -643,7 +661,7 @@ export default function SellForm({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold flex items-center gap-1.5">
-                    <span>⏱️</span> Theo ngày (FIFO)
+                    <Clock className="w-3.5 h-3.5" /> Theo ngày (FIFO)
                   </span>
                   {form.matchMethod === 'fifo' && (
                     <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded-full font-bold">
@@ -668,7 +686,7 @@ export default function SellForm({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold flex items-center gap-1.5">
-                    <span>⚖️</span> Giá trung bình
+                    <Scale className="w-3.5 h-3.5" /> Giá trung bình
                   </span>
                   {form.matchMethod === 'average' && (
                     <span className="text-[10px] bg-amber-600 text-white px-1.5 py-0.5 rounded-full font-bold">
@@ -688,13 +706,13 @@ export default function SellForm({
             <div className="p-4 sm:p-5 rounded-3xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 space-y-3.5 transition-all">
               <div className="flex items-center justify-between border-b border-amber-200/80 dark:border-amber-900/50 pb-2.5">
                 <span className="font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5 text-xs sm:text-sm">
-                  <span>🔍</span> Bóc Tách Giá Vốn Gốc Sẽ Khớp
+                  <Search className="w-4 h-4" /> Bóc Tách Giá Vốn Gốc Sẽ Khớp
                 </span>
                 <span className="text-[11px] bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-full font-bold">
                   {costPreview.matched.length} lô ({
-                    form.matchMethod === 'highest' ? '📈 Giá cao nhất' :
-                    form.matchMethod === 'fifo' ? '⏱️ FIFO Mua sớm nhất' :
-                    form.matchMethod === 'average' ? '⚖️ Giá trung bình' : '📉 Giá thấp nhất'
+                    form.matchMethod === 'highest' ? 'Giá cao nhất' :
+                    form.matchMethod === 'fifo' ? 'FIFO Mua sớm nhất' :
+                    form.matchMethod === 'average' ? 'Giá trung bình' : 'Giá thấp nhất'
                   })
                 </span>
               </div>
@@ -791,7 +809,7 @@ export default function SellForm({
             selectedTag={selectedTag}
             onSelect={setSelectedTag}
             onClear={() => setSelectedTag('')}
-            label="🏷️ Lý Do Bán / Chiến Lược"
+            label="Lý Do Bán / Chiến Lược"
             labelHint="(Chọn 1 thẻ)"
             placeholder="Nhập lý do khác..."
             colorTheme="rose"
@@ -800,8 +818,8 @@ export default function SellForm({
           {/* ĐÁNH GIÁ TÂM LÝ & KỶ LUẬT (TRADE REVIEW JOURNAL) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
-                🧠 Đánh Giá Tâm Lý & Kỷ Luật <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">(Tự soi xét)</span>
+              <label className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 flex items-center gap-1.5">
+                <Brain className="w-3.5 h-3.5 text-indigo-500" /> Đánh Giá Tâm Lý & Kỷ Luật <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold normal-case">(Tự soi xét)</span>
               </label>
               {selectedDiscipline && (
                 <button
@@ -857,7 +875,7 @@ export default function SellForm({
           {/* THÔNG BÁO LỖI */}
           {error && (
             <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2 animate-shake">
-              <span>❌</span> {error}
+              <AlertCircle className="w-4 h-4 shrink-0" /> {error}
             </div>
           )}
 
@@ -882,11 +900,11 @@ export default function SellForm({
           >
             {loading ? (
               <>
-                <span className="animate-spin">⏳</span> Đang xử lý lệnh bán...
+                <Loader2 className="w-4 h-4 animate-spin" /> Đang xử lý lệnh bán...
               </>
             ) : (
               <>
-                <span>💸</span>{' '}
+                <ArrowUpRight className="w-4 h-4" />
                 {form.symbol && Number(form.quantity) > 0
                   ? `Xác Nhận Bán ${Number(form.quantity).toLocaleString()} ${form.symbol}`
                   : 'Xác Nhận Bán'}

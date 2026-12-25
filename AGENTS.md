@@ -1,6 +1,5 @@
 # 🤖 AGENTS.md — Cẩm Nang Vận Hành Dành Cho AI Agent
 
-Dont run git add and git push
 Always upate data_catalog.md when you add new data source or new field.
 All real-time AI Copilot calls MUST go exclusively through the centralized `server/services/aiCopilotService.js` (`POST /api/ai/copilot`) with OpenRouter fallback chain & 0ms Heuristic fallback; heavy deep-dive AI reports MUST run offline via scheduled GitHub Actions (`scripts/generate_ai_insights.py`).
 
@@ -46,9 +45,13 @@ Dự án là nền tảng quản trị danh mục đầu tư chứng khoán cá 
   `pandas`, `requests`, `beautifulsoup4`, `yfinance`, `curl_cffi`, `lxml`, `numpy`.
 
 ### ⚛️ Node.js & Frontend:
-* Quản lý gói: `npm install`, `npm run dev`.
+* Quản lý gói: `npm install`, `npm run dev`, `npm test` (chạy toàn bộ 12+ bộ test JS tại `scripts/run_all_js_tests.mjs`).
+* **Kiến trúc giao diện chuẩn (`src/MainApp.jsx`, `src/layout/`, `src/features/`, `src/shared/` — đã loại bỏ hoàn toàn V1 cũ)**:
+  * Sử dụng `lucide-react` (icon thống nhất), `@tanstack/react-query` (data layer tập trung tại `src/shared/data/`), và thư viện component chuẩn tại `src/shared/ui/` (`Card`, `Metric`, `Badge`, `Tabs`, `EmptyState`).
+  * Điều hướng **5 màn hình chính (tối đa 2 tầng)** qua `src/layout/AppShell.jsx`: `Hôm Nay` (`TodayPage`), `Danh Mục` (`PortfolioPage`), `Giao Dịch` (`LedgerPage`), `Nghiên Cứu` (`ResearchPage` + `StockProfilePage` theo nguyên tắc Progressive Disclosure), `Thị Trường` (`MarketPage`) + `Cài Đặt`, hỗ trợ `Cmd/Ctrl + K` Command Palette & Privacy Mode.
+  * Quy tắc file: giữ mỗi component mới ≤ 300 dòng, tách logic tính toán ra `src/utils/`.
 * **Quy tắc nghiệm thu bắt buộc (Verification Gate)**:
-  Mỗi khi sửa đổi bất kỳ component hoặc tiện ích nào trong thư mục `src/`, Agent **bắt buộc phải chạy `npm run build`** để đảm bảo không có lỗi cú pháp, thiếu biến hoặc gãy import.
+  Mỗi khi sửa đổi bất kỳ component hoặc tiện ích nào trong thư mục `src/`, Agent **bắt buộc phải chạy `npm test && npm run build`** để đảm bảo không có lỗi cú pháp, thiếu biến hoặc gãy logic.
 
 ---
 

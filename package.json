@@ -8,6 +8,7 @@
     "dev:turso": "DB_MODE=turso concurrently \"node server.js\" \"vite\"",
     "build": "vite build",
     "start": "node server.js",
+    "test": "node scripts/run_all_js_tests.mjs",
     "db:test": "node scripts/test-db.js",
     "db:sync": "node scripts/sync-to-turso.js",
     "sync:fundamentals": "python3 scripts/sync_fundamentals.py"
@@ -15,10 +16,12 @@
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "@react-oauth/google": "^0.13.5",
+    "@tanstack/react-query": "^5.108.9",
     "cors": "^2.8.5",
     "dotenv": "^18.0.6",
     "express": "^4.18.2",
     "google-auth-library": "^11.2.0",
+    "lucide-react": "^1.95.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "recharts": "^3.10.1",

@@ -414,7 +414,7 @@ export default function DcaPlannerView({
                   </label>
                   <span className="text-[11px] text-red-600 dark:text-rose-400 font-extrabold">-{gridDropPct}%</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {DCA_PRESET_DROP_PCTS.map(val => (
                     <button
                       key={val}
@@ -450,7 +450,7 @@ export default function DcaPlannerView({
                   </label>
                   <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-extrabold">{totalSteps} lần</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {DCA_PRESET_STEPS.map(val => (
                     <button
                       key={val}
@@ -793,7 +793,7 @@ export default function DcaPlannerView({
                             <button
                               type="button"
                               onClick={() => handleGoBuyStep(row)}
-                              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition-all shadow-xs hover:shadow-md active:scale-95 inline-flex items-center gap-1.5"
+                              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1.5 rounded-xl text-[11px] whitespace-nowrap transition-all shadow-xs hover:shadow-md active:scale-95 inline-flex items-center gap-1 cursor-pointer"
                               title={`Đặt mua ngay ${row.vol} cp @ ${fmtMoney(row.price)}đ`}
                             >
                               <span>🛒</span>

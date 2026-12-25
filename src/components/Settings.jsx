@@ -1,5 +1,26 @@
 import { useState, useRef, useEffect } from 'react';
 import {
+  Palette,
+  Sun,
+  Moon,
+  Monitor,
+  HardDrive,
+  Download,
+  Upload,
+  Zap,
+  RefreshCw,
+  Cloud,
+  Terminal,
+  Lock,
+  Shield,
+  AlertTriangle,
+  Trash2,
+  Search,
+  Plug,
+  Loader2,
+  Code2,
+} from 'lucide-react';
+import {
   fetchBackup,
   restoreData,
   clearUserData,
@@ -192,18 +213,18 @@ export default function Settings({ data, currentUser, onSuccess }) {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* 0. Thiết Lập Giao Diện (Theme & Appearance) */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <span>🎨</span> Thiết Lập Giao Diện (Theme & Appearance)
+            <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <Palette className="w-4 h-4 text-indigo-500" /> Thiết Lập Giao Diện (Theme & Appearance)
             </h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Chuyển đổi giao diện Sáng / Tối hoặc Tự động đồng bộ theo hệ thống. Phím tắt: <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-mono text-[10px] border border-gray-200 dark:border-gray-600">Ctrl + J</kbd>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+              Chuyển đổi giao diện Sáng / Tối hoặc Tự động đồng bộ theo hệ thống. Phím tắt: <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-mono text-[10px] border border-gray-200 dark:border-slate-700">Ctrl + J</kbd>
             </p>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800 self-start sm:self-auto">
-            {effectiveTheme === 'dark' ? '🌙 Chế độ Tối đang bật' : '☀️ Chế độ Sáng đang bật'}
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800 self-start sm:self-auto">
+            {effectiveTheme === 'dark' ? <><Moon className="w-3.5 h-3.5" /> Chế độ Tối đang bật</> : <><Sun className="w-3.5 h-3.5" /> Chế độ Sáng đang bật</>}
           </span>
         </div>
 
@@ -216,10 +237,12 @@ export default function Settings({ data, currentUser, onSuccess }) {
               className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                 themeMode === 'light'
                   ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-400/30 text-indigo-900 dark:text-indigo-200 font-bold shadow-xs'
-                  : 'bg-gray-50 dark:bg-gray-900/40 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300'
+                  : 'bg-gray-50 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 text-gray-700 dark:text-slate-300'
               }`}
             >
-              <span className="text-2xl p-2 rounded-lg bg-amber-100/70 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">☀️</span>
+              <span className="w-10 h-10 rounded-lg bg-amber-100/70 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <Sun className="w-5 h-5" />
+              </span>
               <div>
                 <div className="text-sm font-bold">Chế độ Sáng</div>
                 <div className="text-[11px] opacity-75">Nền sáng dịu mắt, độ tương phản cao</div>
@@ -233,10 +256,12 @@ export default function Settings({ data, currentUser, onSuccess }) {
               className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                 themeMode === 'dark'
                   ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-400/30 text-indigo-900 dark:text-indigo-200 font-bold shadow-xs'
-                  : 'bg-gray-50 dark:bg-gray-900/40 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300'
+                  : 'bg-gray-50 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 text-gray-700 dark:text-slate-300'
               }`}
             >
-              <span className="text-2xl p-2 rounded-lg bg-indigo-100/70 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">🌙</span>
+              <span className="w-10 h-10 rounded-lg bg-indigo-100/70 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <Moon className="w-5 h-5" />
+              </span>
               <div>
                 <div className="text-sm font-bold">Chế độ Tối</div>
                 <div className="text-[11px] opacity-75">Nền trầm chuyên sâu phong cách Bloomberg</div>
@@ -250,10 +275,12 @@ export default function Settings({ data, currentUser, onSuccess }) {
               className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                 themeMode === 'system'
                   ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-400/30 text-indigo-900 dark:text-indigo-200 font-bold shadow-xs'
-                  : 'bg-gray-50 dark:bg-gray-900/40 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300'
+                  : 'bg-gray-50 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 text-gray-700 dark:text-slate-300'
               }`}
             >
-              <span className="text-2xl p-2 rounded-lg bg-cyan-100/70 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300">💻</span>
+              <span className="w-10 h-10 rounded-lg bg-cyan-100/70 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300 flex items-center justify-center shrink-0">
+                <Monitor className="w-5 h-5" />
+              </span>
               <div>
                 <div className="text-sm font-bold">Hệ Thống (Auto)</div>
                 <div className="text-[11px] opacity-75">Tự đổi theo cài đặt macOS / Windows</div>
@@ -264,12 +291,12 @@ export default function Settings({ data, currentUser, onSuccess }) {
       </div>
 
       {/* 1. Sao Lưu & Khôi Phục Dữ Liệu */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700">
-          <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-            <span>💾</span> Sao Lưu & Khôi Phục Dữ Liệu (Backup & Restore)
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800">
+          <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+            <HardDrive className="w-4 h-4 text-indigo-500" /> Sao Lưu & Khôi Phục Dữ Liệu (Backup & Restore)
           </h3>
-          <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
+          <p className="text-xs text-gray-400 dark:text-slate-400 mt-0.5">
             Lưu trữ an toàn toàn bộ dữ liệu giao dịch dưới dạng file JSON về máy tính của bạn
           </p>
         </div>
@@ -281,7 +308,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
               onClick={handleDownloadBackup}
               className="w-full sm:w-auto bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>⬇️</span> Tải Về File Sao Lưu (.json)
+              <Download className="w-4 h-4" /> Tải Về File Sao Lưu (.json)
             </button>
 
             {/* Khôi phục */}
@@ -301,9 +328,9 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 fileInputRef.current?.click();
               }}
               disabled={restoreLoading}
-              className="w-full sm:w-auto bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
-              <span>⬆️</span> {restoreLoading ? 'Đang khôi phục...' : 'Khôi Phục Từ File JSON'}
+              <Upload className="w-4 h-4" /> {restoreLoading ? 'Đang khôi phục...' : 'Khôi Phục Từ File JSON'}
             </button>
           </div>
 
@@ -316,13 +343,13 @@ export default function Settings({ data, currentUser, onSuccess }) {
       </div>
 
       {/* 3. Đồng Bộ Dữ Liệu Định Giá Cơ Bản Chạy Nền (Background Sync & GitHub Actions) */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 bg-gradient-to-r from-indigo-50/70 dark:from-indigo-950/30 via-blue-50/40 dark:via-gray-800 to-white dark:to-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 bg-gradient-to-r from-indigo-50/70 dark:from-indigo-950/30 via-blue-50/40 dark:via-slate-900 to-white dark:to-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <span>⚡</span> Đồng Bộ Dữ Liệu Định Giá Chạy Nền (Background Sync & GitHub Actions)
+            <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <Zap className="w-4 h-4 text-indigo-500" /> Đồng Bộ Dữ Liệu Định Giá Chạy Nền (Background Sync & GitHub Actions)
             </h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
               Tải trước 50+ chỉ số định giá (P/E, ROE, Yield, 52w) vào bộ nhớ cache để ứng dụng mở tức thì (0ms) mà không tốn tài nguyên
             </p>
           </div>
@@ -334,13 +361,13 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 value={selectedCadence}
                 onChange={(e) => setSelectedCadence(e.target.value)}
                 disabled={isSyncing}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-gray-800 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-900 dark:text-indigo-200 shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-900 dark:text-indigo-200 shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 title="Chọn chu kỳ đồng bộ dữ liệu"
               >
-                <option value="all">🚀 Toàn Bộ (All - Khuyến nghị)</option>
-                <option value="daily">☀️ Hằng Ngày (Daily EOD)</option>
-                <option value="weekly">📅 Hàng Tuần (Weekly Macro & AI)</option>
-                <option value="quarterly">📑 Hàng Quý (Quarterly BCTC & DCF)</option>
+                <option value="all">Toàn Bộ (All - Khuyến nghị)</option>
+                <option value="daily">Hằng Ngày (Daily EOD)</option>
+                <option value="weekly">Hàng Tuần (Weekly Macro & AI)</option>
+                <option value="quarterly">Hàng Quý (Quarterly BCTC & DCF)</option>
               </select>
 
               {/* Nút bấm ĐỒNG BỘ DỮ LIỆU ĐỊNH GIÁ CHẠY NỀN */}
@@ -351,7 +378,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Kích hoạt bộ điều phối run_pipeline.py chạy toàn bộ dữ liệu nền và AI local"
               >
-                <span className={isSyncing ? 'animate-spin' : ''}>{isSyncing ? '🔄' : '⚡'}</span>
+                {isSyncing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
                 <span>
                   {isSyncing
                     ? `Đang đồng bộ [${selectedCadence.toUpperCase()}] (${syncElapsedSeconds}s)...`
@@ -362,7 +389,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
           ) : (
             <div className="flex items-center gap-2">
               <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5" title="Chạy script Python nền chỉ khả dụng trên máy Local">
-                <span>☁️</span> Chế Độ Cloud (Auto Sync GitHub Actions)
+                <Cloud className="w-3.5 h-3.5" /> Chế Độ Cloud (Auto Sync GitHub Actions)
               </span>
             </div>
           )}
@@ -390,8 +417,8 @@ export default function Settings({ data, currentUser, onSuccess }) {
             </div>
             <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700">
               <span className="text-[10px] font-bold text-gray-400 uppercase block">Trạng thái môi trường</span>
-              <span className={`text-base font-bold block mt-0.5 ${isLocalEnvironment ? 'text-indigo-600 dark:text-indigo-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
-                {isLocalEnvironment ? '💻 Local (Python .venv Sẵn Sàng)' : '☁️ 18:00 T2 - T6 (GitHub Actions)'}
+              <span className={`text-base font-bold flex items-center gap-1.5 mt-0.5 ${isLocalEnvironment ? 'text-indigo-600 dark:text-indigo-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+                {isLocalEnvironment ? <><Monitor className="w-4 h-4 shrink-0" /> Local (Python .venv Sẵn Sàng)</> : <><Cloud className="w-4 h-4 shrink-0" /> 18:00 T2 - T6 (GitHub Actions)</>}
               </span>
             </div>
           </div>
@@ -412,7 +439,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 className="px-4 py-2.5 bg-gray-900/90 flex items-center justify-between cursor-pointer hover:bg-gray-900 transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400">
-                  <span>📟</span>
+                  <Terminal className="w-3.5 h-3.5" />
                   <span>Nhật Ký Thực Thi Pipeline ({selectedCadence.toUpperCase()})</span>
                   <span className="text-gray-400 text-[10px] font-normal">
                     {syncElapsedSeconds > 0 ? `(${syncElapsedSeconds}s)` : '(Hoàn tất)'}
@@ -432,8 +459,8 @@ export default function Settings({ data, currentUser, onSuccess }) {
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <label className="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wide flex items-center gap-1.5">
-                  <span>🔒</span> Danh sách mã cổ phiếu hỗ trợ ({syncConfig.symbols?.length || 0} mã)
+                <label className="text-xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-wide flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 text-slate-500" /> Danh sách mã cổ phiếu hỗ trợ ({syncConfig.symbols?.length || 0} mã)
                 </label>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600">
                   Chỉ đọc (Read-only)
@@ -446,7 +473,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
 
             {/* Thông báo phân quyền quản trị */}
             <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/40 rounded-2xl text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
-              <span className="shrink-0 text-base">🛡️</span>
+              <Shield className="w-4 h-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
               <div>
                 <p className="font-semibold text-blue-950 dark:text-blue-100">Quản lý tập trung trong source code:</p>
                 <p className="text-blue-800 dark:text-blue-300 text-[11px] mt-0.5">
@@ -475,7 +502,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
           {/* Hướng dẫn cấu hình GitHub Actions & Terminal */}
           <div className="bg-indigo-50/50 dark:bg-indigo-950/20 rounded-2xl p-4 border border-indigo-100/70 dark:border-indigo-900/30 text-xs space-y-2">
             <div className="font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
-              <span>🐍</span> Tự Động Hóa Với Python & Bộ Điều Phối Pipeline:
+              <Code2 className="w-4 h-4 text-indigo-500" /> Tự Động Hóa Với Python & Bộ Điều Phối Pipeline:
             </div>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
               Hệ thống sử dụng bộ điều phối thống nhất <b>Python 3</b> (<code className="px-1.5 py-0.5 rounded bg-white dark:bg-gray-800 text-indigo-700 dark:text-indigo-400 font-mono text-[11px] border border-gray-200 dark:border-gray-700">scripts/run_pipeline.py</code>) để tải và chuẩn hóa 50+ chỉ số, 122+ chỉ tiêu BCTC và sinh toàn bộ dữ liệu phân tích AI local.
@@ -491,19 +518,19 @@ export default function Settings({ data, currentUser, onSuccess }) {
       </div>
 
       {/* 4. Vùng Nguy Hiểm (Danger Zone) - Xoá Toàn Bộ Dữ Liệu */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-red-100 dark:border-rose-900/40 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-red-100 dark:border-rose-900/40 overflow-hidden">
         <div className="px-6 py-4 border-b border-red-100 dark:border-rose-900/40 bg-red-50/40 dark:bg-rose-950/20 flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-red-800 dark:text-rose-300 flex items-center gap-2">
-              <span>⚠️</span> Vùng Nguy Hiểm (Danger Zone)
+              <AlertTriangle className="w-4 h-4" /> Vùng Nguy Hiểm (Danger Zone)
             </h3>
             <p className="text-xs text-red-600/80 dark:text-rose-400 mt-0.5">
               Khởi tạo lại danh mục đầu tư về trạng thái ban đầu (Reset to zero)
             </p>
           </div>
           {currentUser?.isDemo && (
-            <span className="px-2.5 py-1 bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold rounded-lg border border-amber-200 dark:border-amber-800">
-              🛡️ Tài khoản Demo (Được bảo vệ)
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold rounded-lg border border-amber-200 dark:border-amber-800">
+              <Shield className="w-3.5 h-3.5" /> Tài khoản Demo (Được bảo vệ)
             </span>
           )}
         </div>
@@ -511,7 +538,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
         <div className="p-6">
           {currentUser?.isDemo ? (
             <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl p-4 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-3">
-              <span className="text-2xl shrink-0">🛡️</span>
+              <Shield className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
               <div>
                 <h4 className="font-bold text-amber-950 dark:text-amber-100 text-sm mb-1">
                   Tài khoản Demo mặc định được bảo vệ
@@ -525,9 +552,9 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 <div className="mt-3">
                   <button
                     disabled
-                    className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 font-bold rounded-xl text-xs cursor-not-allowed border border-gray-200 dark:border-gray-700 flex items-center gap-2"
+                    className="px-4 py-2 bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed border border-gray-200 dark:border-slate-700 flex items-center gap-2"
                   >
-                    <span>🗑️</span> Xoá toàn bộ dữ liệu (Đã khoá trên Demo)
+                    <Trash2 className="w-3.5 h-3.5" /> Xoá toàn bộ dữ liệu (Đã khoá trên Demo)
                   </button>
                 </div>
               </div>
@@ -535,8 +562,8 @@ export default function Settings({ data, currentUser, onSuccess }) {
           ) : (
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-gray-800 dark:text-gray-100">Xoá toàn bộ dữ liệu danh mục cá nhân</h4>
-                <p className="text-xs text-gray-500 dark:text-gray-400 max-w-xl leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-800 dark:text-slate-100">Xoá toàn bộ dữ liệu danh mục cá nhân</h4>
+                <p className="text-xs text-gray-500 dark:text-slate-400 max-w-xl leading-relaxed">
                   Thao tác này sẽ xoá vĩnh viễn toàn bộ lệnh mua, bán, cổ tức, danh sách theo dõi và mục tiêu cá nhân của bạn. Dữ liệu sau khi xoá <b>không thể khôi phục</b> (khuyến nghị bạn nên tải về file sao lưu JSON trước khi xoá).
                 </p>
               </div>
@@ -550,7 +577,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 }}
                 className="w-full sm:w-auto shrink-0 bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
-                <span>🗑️</span> Xoá Toàn Bộ Dữ Liệu
+                <Trash2 className="w-3.5 h-3.5" /> Xoá Toàn Bộ Dữ Liệu
               </button>
             </div>
           )}
@@ -564,8 +591,8 @@ export default function Settings({ data, currentUser, onSuccess }) {
         size="md"
       >
         <div className="p-6">
-          <div className="w-12 h-12 bg-red-100 dark:bg-rose-950/60 text-red-600 dark:text-rose-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
-            ⚠️
+          <div className="w-12 h-12 bg-red-100 dark:bg-rose-950/60 text-red-600 dark:text-rose-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <AlertTriangle className="w-6 h-6" />
           </div>
 
           <h3 className="text-lg font-extrabold text-gray-900 dark:text-gray-100 text-center mb-1">
@@ -634,13 +661,13 @@ export default function Settings({ data, currentUser, onSuccess }) {
       </Modal>
 
       {/* 3b. Kiểm Tra Tính Nhất Quán Dữ Liệu Sổ Lệnh (Data Integrity Checker) */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <span>🛡️</span> Kiểm Tra Tính Nhất Quán Sổ Lệnh (Data Integrity)
+            <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <Shield className="w-4 h-4 text-indigo-500" /> Kiểm Tra Tính Nhất Quán Sổ Lệnh (Data Integrity)
             </h3>
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-400 dark:text-slate-400 mt-0.5">
               Quét đối chiếu tồn kho (remainingQty), lô khớp bán (matchedLots) và tổng giá vốn theo từng mã
             </p>
           </div>
@@ -648,9 +675,9 @@ export default function Settings({ data, currentUser, onSuccess }) {
             type="button"
             onClick={handleCheckIntegrity}
             disabled={checkingIntegrity}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50 self-start sm:self-auto"
           >
-            {checkingIntegrity ? '⏳ Đang quét...' : '🔍 Quét Kiểm Tra Ngay'}
+            {checkingIntegrity ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Đang quét...</> : <><Search className="w-3.5 h-3.5" /> Quét Kiểm Tra Ngay</>}
           </button>
         </div>
 
@@ -693,22 +720,22 @@ export default function Settings({ data, currentUser, onSuccess }) {
       </div>
 
       {/* 4. Thông Tin Môi Trường & Hạ Tầng (Environment & Connection Status) */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <span>🔌</span> Môi Trường Kết Nối (Environment & Data Source)
+            <h3 className="font-semibold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <Plug className="w-4 h-4 text-indigo-500" /> Môi Trường Kết Nối (Environment & Data Source)
             </h3>
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-400 dark:text-slate-400 mt-0.5">
               Phân biệt kết nối API và cơ sở dữ liệu giữa máy cục bộ (Local) và máy chủ (Vercel)
             </p>
           </div>
-          <span className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-lg border ${
             sysInfo?.environment === 'production'
               ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800'
               : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
           }`}>
-            {sysInfo?.environment === 'production' ? '☁️ Vercel Cloud' : '💻 Local Development'}
+            {sysInfo?.environment === 'production' ? <><Cloud className="w-3.5 h-3.5" /> Vercel Cloud</> : <><Monitor className="w-3.5 h-3.5" /> Local Development</>}
           </span>
         </div>
 

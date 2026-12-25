@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api': {
-          target: 'http://localhost:3001',
+          target: process.env.VITE_API_TARGET || 'http://localhost:3001',
           changeOrigin: true,
         },
       },
@@ -31,6 +31,12 @@ export default defineConfig(({ mode }) => {
               }
               if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-vendor')) {
                 return 'vendor-charts';
+              }
+              if (id.includes('@tanstack/react-query') || id.includes('@tanstack/query-core')) {
+                return 'vendor-query';
+              }
+              if (id.includes('lucide-react')) {
+                return 'vendor-icons';
               }
               if (id.includes('@react-oauth/google') || id.includes('google-auth-library')) {
                 return 'vendor-auth';

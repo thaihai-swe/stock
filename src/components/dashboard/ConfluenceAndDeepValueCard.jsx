@@ -44,8 +44,8 @@ function ConfluenceTooltip({ active, payload }) {
       </div>
       <div className="flex justify-between">
         <span className="text-gray-500">Biên an toàn (MoS):</span>
-        <b className={s.marginOfSafety >= 10 ? 'text-emerald-600' : 'text-rose-500'}>
-          {s.marginOfSafety >= 0 ? `+${s.marginOfSafety}%` : `${s.marginOfSafety}%`}
+        <b className={s.marginOfSafety != null && s.marginOfSafety >= 10 ? 'text-emerald-600' : 'text-rose-500'}>
+          {s.marginOfSafety != null ? (s.marginOfSafety >= 0 ? `+${s.marginOfSafety}%` : `${s.marginOfSafety}%`) : '—'}
         </b>
       </div>
       <div className="flex justify-between">
@@ -339,11 +339,11 @@ export default function ConfluenceAndDeepValueCard({
                           type="button"
                           onClick={() => openValuation(s.symbol)}
                           className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-gray-200/80 dark:border-slate-700 text-gray-800 dark:text-slate-100 hover:border-indigo-400 hover:text-indigo-600 transition-all cursor-pointer shadow-2xs"
-                          title={`Mở định giá ${s.symbol} · MoS: ${s.marginOfSafety}% · Tech: ${s.techScore}`}
+                          title={`Mở định giá ${s.symbol} · MoS: ${s.marginOfSafety != null ? `${s.marginOfSafety}%` : 'N/A'} · Tech: ${s.techScore}`}
                         >
                           <span>{s.symbol}{s.inPortfolio ? ' ★' : ''}</span>
                           <span className="text-[10px] font-bold text-gray-400">
-                            {s.marginOfSafety >= 0 ? `+${s.marginOfSafety}%` : `${s.marginOfSafety}%`}
+                            {s.marginOfSafety != null ? (s.marginOfSafety >= 0 ? `+${s.marginOfSafety}%` : `${s.marginOfSafety}%`) : '—'}
                           </span>
                         </button>
                       ))
