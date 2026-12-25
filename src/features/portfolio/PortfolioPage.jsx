@@ -1,24 +1,27 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
+  BarChart2,
   Briefcase,
   ChevronDown,
   ChevronUp,
+  FileText,
   Search,
   Shield,
   TrendingUp,
 } from 'lucide-react';
-import { Badge, Card, EmptyState, Tabs } from '../../shared/ui/index.js';
+import { Badge, Card, EmptyState, Tabs, WeightBar } from '../../shared/ui/index.js';
 import { TabSkeleton } from '../../components/common/SkeletonLoader.jsx';
 import { evaluatePortfolioProtections } from '../../utils/riskRewardAdvisor.js';
 import { fmtMoney } from '../../utils/format.js';
 
 const StockDetailModal = lazy(() => import('../../components/StockDetailModal.jsx'));
 const SmartProfitProtectionAdvisor = lazy(() => import('../../components/dashboard/SmartProfitProtectionAdvisor.jsx'));
-const PerformanceReportView = lazy(() => import('../../components/dashboard/performance-report/PerformanceReportView.jsx'));
-const FundBenchmarkDuelCard = lazy(() => import('../../components/dashboard/FundBenchmarkDuelCard.jsx'));
+const PerformanceHubView = lazy(() => import('../../components/dashboard/PerformanceHubView.jsx'));
 const PortfolioChart = lazy(() => import('../../components/charts/PortfolioChart.jsx'));
 const PortfolioCorrelationRebalancer = lazy(() => import('../../components/dashboard/PortfolioCorrelationRebalancer.jsx'));
 const PortfolioStressTestCard = lazy(() => import('../../components/dashboard/PortfolioStressTestCard.jsx'));
+const PeriodicReportView = lazy(() => import('../../components/dashboard/PeriodicReportView.jsx'));
+const PerStockPerformanceView = lazy(() => import('../../components/dashboard/PerStockPerformanceView.jsx'));
 
 export default function PortfolioPage({
   data,
@@ -26,12 +29,13 @@ export default function PortfolioPage({
   fundamentalsMap = {},
   privacyMode = false,
   initialSubTab = 'positions',
+  onSubTabChange,
   onOpenResearch,
   onOpenTrade,
   onSwitchTab,
 }) {
   const maskMoney = (v, prefix = '') => (privacyMode ? '••••••đ' : `${prefix}${fmtMoney(v)}đ`);
-  const [subTab, setSubTab] = useState(initialSubTab); // 'positions' | 'performance' | 'risk'
+  const [subTab, setSubTab] = useState(initialSubTab); // 'positions' | 'stocks' | 'performance' | 'risk' | 'report'
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'profit' | 'loss'
   const [showFullStops, setShowFullStops] = useState(false);
@@ -41,11 +45,17 @@ export default function PortfolioPage({
     setSubTab(initialSubTab);
   }, [initialSubTab]);
 
+  const handleChangeSubTab = (next) => {
+    setSubTab(next);
+    if (onSubTabChange) onSubTabChange(next);
+  };
+
   const {
     buyOrders = [],
     sellOrders = [],
     portfolio = [],
     dividends = [],
+    corporateActions = [],
     watchlist = [],
     settings = {},
   } = data || {};
@@ -92,21 +102,23 @@ export default function PortfolioPage({
 
   return (
     <div className="space-y-5">
-      {/* Header + 3 Tabs (Max 2 levels) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Header + 4 Tabs (Max 2 levels) */}
+      <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Danh Mục</h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Quản trị vị thế nắm giữ, đối chiếu hiệu quả với quỹ ETF và kiểm soát rủi ro phân bổ
+            Quản trị vị thế nắm giữ, đối chiếu hiệu quả với quỹ ETF, kiểm soát rủi ro và xuất báo cáo định kỳ
           </p>
         </div>
         <Tabs
           activeId={subTab}
-          onChange={setSubTab}
+          onChange={handleChangeSubTab}
           items={[
             { id: 'positions', label: 'Vị Thế', icon: Briefcase, count: portfolio.length },
-            { id: 'performance', label: 'Hiệu Quả & ETF', icon: TrendingUp },
+            { id: 'stocks', label: 'Hiệu Quả Từng Mã', icon: BarChart2 },
+            { id: 'performance', label: 'Báo Cáo Hiệu Quả', icon: TrendingUp },
             { id: 'risk', label: 'Rủi Ro & Phân Bổ', icon: Shield },
+            { id: 'report', label: 'Xuất Báo Cáo', icon: FileText },
           ]}
         />
       </div>
@@ -188,7 +200,9 @@ export default function PortfolioPage({
                               {r.plPct >= 0 ? '+' : ''}{r.plPct.toFixed(1)}%
                             </div>
                           </td>
-                          <td className="px-3 py-3 text-right font-semibold">{r.weightPct.toFixed(1)}%</td>
+                          <td className="px-3 py-3 text-right">
+                            <WeightBar weightPct={r.weightPct} />
+                          </td>
                           <td className="px-3 py-3 text-right font-bold">
                             {r.mos !== null ? (
                               <span className={r.mos >= 10 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}>
@@ -259,29 +273,31 @@ export default function PortfolioPage({
           </div>
         )}
 
-        {/* TAB 2: HIỆU QUẢ & ĐẤU TRƯỜNG ETF */}
+        {/* TAB 2: HIỆU QUẢ TỪNG MÃ (ENGINE V1 XOAY VỐN & ROI · DESIGN V2) */}
+        {subTab === 'stocks' && (
+          <PerStockPerformanceView
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            marketPrices={pricesMap}
+            privacyMode={privacyMode}
+            onSelectSymbolModal={setDetailSymbol}
+            onOpenResearch={onOpenResearch}
+          />
+        )}
+
+        {/* TAB 3: BÁO CÁO HIỆU QUẢ HOẠT ĐỘNG (CHUẨN V1: FACTSHEET · ETF · THÁC NƯỚC · EXPECTANCY) */}
         {subTab === 'performance' && (
-          <div className="space-y-6">
-            <FundBenchmarkDuelCard
-              buyOrders={buyOrders}
-              sellOrders={sellOrders}
-              dividends={dividends}
-              portfolio={portfolio}
-              marketPrices={pricesMap}
-              fundamentalsMap={fundamentalsMap}
-              cashBalance={cashBalance}
-            />
-            <PerformanceReportView
-              buyOrders={buyOrders}
-              sellOrders={sellOrders}
-              dividends={dividends}
-              portfolio={portfolio}
-              marketPrices={pricesMap}
-              fundamentalsMap={fundamentalsMap}
-              cashBalance={cashBalance}
-              onSelectSymbolModal={setDetailSymbol}
-            />
-          </div>
+          <PerformanceHubView
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            portfolio={portfolio}
+            marketPrices={pricesMap}
+            fundamentalsMap={fundamentalsMap}
+            cashBalance={cashBalance}
+            onSelectSymbolModal={setDetailSymbol}
+          />
         )}
 
         {/* TAB 3: RỦI RO & PHÂN BỔ */}
@@ -307,6 +323,21 @@ export default function PortfolioPage({
               cashBalance={cashBalance}
             />
           </div>
+        )}
+
+        {/* TAB 4: BÁO CÁO TỔNG KẾT THÁNG / QUÝ / NĂM */}
+        {subTab === 'report' && (
+          <PeriodicReportView
+            buyOrders={buyOrders}
+            sellOrders={sellOrders}
+            dividends={dividends}
+            corporateActions={corporateActions}
+            portfolio={portfolio}
+            marketPrices={pricesMap}
+            fundamentalsMap={fundamentalsMap}
+            cashBalance={cashBalance}
+            privacyMode={privacyMode}
+          />
         )}
       </Suspense>
 

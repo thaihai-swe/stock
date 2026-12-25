@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Activity, Globe } from 'lucide-react';
 import { Tabs } from '../../shared/ui/index.js';
 import { TabSkeleton } from '../../components/common/SkeletonLoader.jsx';
@@ -6,8 +6,17 @@ import { TabSkeleton } from '../../components/common/SkeletonLoader.jsx';
 const MarketDashboard = lazy(() => import('../../components/MarketDashboard.jsx'));
 const MacroDashboard = lazy(() => import('../../components/MacroDashboard.jsx'));
 
-export default function MarketPage({ initialSubTab = 'equities' }) {
+export default function MarketPage({ initialSubTab = 'equities', onSubTabChange }) {
   const [subTab, setSubTab] = useState(initialSubTab); // 'equities' | 'macro'
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
+
+  const handleChangeSub = (next) => {
+    setSubTab(next);
+    if (onSubTabChange) onSubTabChange(next);
+  };
 
   return (
     <div className="space-y-5">
@@ -22,7 +31,7 @@ export default function MarketPage({ initialSubTab = 'equities' }) {
         </div>
         <Tabs
           activeId={subTab}
-          onChange={setSubTab}
+          onChange={handleChangeSub}
           items={[
             { id: 'equities', label: 'VN-Index & Ngành', icon: Activity },
             { id: 'macro', label: 'Kinh Tế Vĩ Mô', icon: Globe },

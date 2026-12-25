@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
+  BarChart2,
   Briefcase,
   EyeOff,
+  FileText,
   Gift,
   Globe,
   LayoutDashboard,
@@ -20,6 +22,8 @@ export default function CommandPalette({
   onSelectScreen,
   onOpenResearch,
   onOpenTrade,
+  onOpenStockPerformance,
+  onOpenReport,
   onToggleTheme,
   onTogglePrivacy,
 }) {
@@ -43,6 +47,8 @@ export default function CommandPalette({
       { id: 'nav_settings', group: 'Màn hình', label: 'Mở Cài Đặt', icon: Settings, run: () => onSelectScreen('settings') },
       { id: 'act_buy', group: 'Thao tác nhanh', label: 'Ghi lệnh Mua mới', icon: Plus, run: () => onOpenTrade('buy') },
       { id: 'act_rights', group: 'Thao tác nhanh', label: 'Xử lý Sự kiện Quyền & Cổ tức', icon: Gift, run: () => onOpenTrade('rights') },
+      ...(onOpenStockPerformance ? [{ id: 'act_stock_perf', group: 'Thao tác nhanh', label: 'Xem Hiệu Quả Đầu Tư Từng Cổ Phiếu', icon: BarChart2, run: onOpenStockPerformance }] : []),
+      ...(onOpenReport ? [{ id: 'act_report', group: 'Thao tác nhanh', label: 'Xuất Báo Cáo Tổng Kết Tháng / Quý / Năm', icon: FileText, run: onOpenReport }] : []),
       { id: 'act_privacy', group: 'Tiện ích', label: 'Bật / Tắt Chế độ Ẩn Số Tiền (Privacy Mode)', icon: EyeOff, run: onTogglePrivacy },
       { id: 'act_theme', group: 'Tiện ích', label: 'Chuyển giao diện Sáng / Tối', icon: Moon, run: onToggleTheme },
     ];
@@ -57,7 +63,7 @@ export default function CommandPalette({
     }));
 
     return [...stockItems, ...base];
-  }, [symbols, onSelectScreen, onOpenResearch, onOpenTrade, onToggleTheme, onTogglePrivacy]);
+  }, [symbols, onSelectScreen, onOpenResearch, onOpenTrade, onOpenStockPerformance, onOpenReport, onToggleTheme, onTogglePrivacy]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

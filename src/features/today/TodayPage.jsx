@@ -13,7 +13,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
-import { Badge, Card, EmptyState, Metric } from '../../shared/ui/index.js';
+import { Badge, Card, EmptyState, Metric, TimeFilterBar, useTimeRangeFilter, filterByDateRange, WeightBar } from '../../shared/ui/index.js';
 import {
   useCorporateActionSuggestionsQuery,
   useMacroSummaryQuery,
@@ -31,6 +31,8 @@ export default function TodayPage({
   onOpenTrade,
   onOpenMarket,
   onOpenPortfolio,
+  onOpenStockPerformance,
+  onInspectStock,
 }) {
   const maskMoney = (v, prefix = '') => (privacyMode ? '••••••đ' : `${prefix}${fmtMoney(v)}đ`);
   const {
@@ -46,8 +48,9 @@ export default function TodayPage({
   const { data: macroData } = useMacroSummaryQuery();
   const { data: caSugRes } = useCorporateActionSuggestionsQuery(buyOrders.length > 0);
   const caSuggestions = caSugRes?.suggestions || [];
+  const tf = useTimeRangeFilter();
 
-  // 1. Tính các KPI cốt lõi (khớp 100% với Domain Core)
+  // 1. Tính các KPI cốt lõi (khớp 100% với Domain Core, hỗ trợ lọc theo chu kỳ thời gian)
   const summary = useMemo(() => {
     const holdingCost = computeTotalHoldingCost(buyOrders, sellOrders);
     let marketValue = 0;
@@ -65,11 +68,14 @@ export default function TodayPage({
       return { ...p, curPrice, marketValue: val, cost, pl, plPct };
     });
 
+    const periodSells = filterByDateRange(sellOrders, tf.startDate, tf.endDate);
+    const periodDivs = filterByDateRange(dividends, tf.startDate, tf.endDate);
+
     const nav = marketValue + cashBalance;
     const unrealizedPL = marketValue - holdingCost;
     const unrealizedPct = holdingCost > 0 ? (unrealizedPL / holdingCost) * 100 : 0;
-    const realizedPL = sellOrders.reduce((s, o) => s + (o.profitLoss || 0), 0);
-    const cashDividends = dividends
+    const realizedPL = periodSells.reduce((s, o) => s + (o.profitLoss || 0), 0);
+    const cashDividends = periodDivs
       .filter(d => d.type === 'CASH')
       .reduce((s, d) => s + (d.netAmount || 0), 0);
     const totalCumulativePL = realizedPL + unrealizedPL + cashDividends;
@@ -91,7 +97,7 @@ export default function TodayPage({
       cashPct,
       holdings: sortedHoldings,
     };
-  }, [buyOrders, sellOrders, portfolio, dividends, pricesMap, cashBalance]);
+  }, [buyOrders, sellOrders, portfolio, dividends, pricesMap, cashBalance, tf.startDate, tf.endDate]);
 
   // 2. Gom toàn bộ cảnh báo cần hành động hôm nay (Trailing Stop + Watchlist + Sự kiện quyền)
   const actionAlerts = useMemo(() => {
@@ -204,6 +210,17 @@ export default function TodayPage({
         </div>
       </div>
 
+      {/* 1b. BỘ LỌC THỜI GIAN NHANH */}
+      <TimeFilterBar
+        preset={tf.preset}
+        startDate={tf.startDate}
+        endDate={tf.endDate}
+        onSelectPreset={tf.selectPreset}
+        onChangeDates={tf.updateCustomDates}
+        onReset={tf.reset}
+        compact
+      />
+
       {/* 2. 4 CHỈ SỐ TÀI SẢN CỐT LÕI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <Metric
@@ -221,7 +238,7 @@ export default function TodayPage({
           icon={summary.unrealizedPL >= 0 ? TrendingUp : TrendingDown}
         />
         <Metric
-          label="Lãi / Lỗ Tích Lũy Toàn Thời Gian"
+          label={tf.isFiltered ? `Lãi / Lỗ (${tf.label})` : 'Lãi / Lỗ Tích Lũy Toàn Thời Gian'}
           value={maskMoney(summary.totalCumulativePL, summary.totalCumulativePL >= 0 ? '+' : '')}
           deltaTone={summary.totalCumulativePL >= 0 ? 'positive' : 'negative'}
           subtext={`Đã chốt: ${maskMoney(summary.realizedPL)} · Cổ tức: ${maskMoney(summary.cashDividends)}`}
@@ -317,15 +334,26 @@ export default function TodayPage({
         <Card
           className="lg:col-span-7"
           title="Danh Mục Đang Nắm Giữ"
-          subtitle="Tỷ trọng tính theo tổng vốn gốc đã bỏ ra mua cổ phiếu"
+          subtitle="Bấm vào mã CP để xem Sổ cái Lãi/Lỗ FIFO · Tỷ trọng tính theo tổng vốn gốc mua cổ phiếu"
           action={
-            <button
-              type="button"
-              onClick={onOpenPortfolio}
-              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-            >
-              Xem phân tích sâu →
-            </button>
+            <div className="flex items-center gap-3">
+              {onOpenStockPerformance && (
+                <button
+                  type="button"
+                  onClick={onOpenStockPerformance}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  Hiệu quả từng mã →
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onOpenPortfolio}
+                className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:underline cursor-pointer"
+              >
+                Phân tích ETF →
+              </button>
+            </div>
           }
           bodyClassName="p-0"
         >
@@ -363,8 +391,9 @@ export default function TodayPage({
                       <td className="px-4 py-3">
                         <button
                           type="button"
-                          onClick={() => onOpenResearch(h.symbol)}
+                          onClick={() => (onInspectStock ? onInspectStock(h.symbol) : onOpenResearch(h.symbol))}
                           className="font-extrabold text-sm text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                          title={`Xem sổ cái lãi/lỗ FIFO của ${h.symbol}`}
                         >
                           {h.symbol}
                         </button>
@@ -388,8 +417,8 @@ export default function TodayPage({
                           {h.plPct >= 0 ? '+' : ''}{h.plPct.toFixed(1)}%
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-right font-semibold text-slate-600 dark:text-slate-300">
-                        {h.weightPct.toFixed(1)}%
+                      <td className="px-3 py-3 text-right">
+                        <WeightBar weightPct={h.weightPct} />
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
                         <button

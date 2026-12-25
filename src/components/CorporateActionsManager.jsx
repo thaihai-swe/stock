@@ -21,6 +21,7 @@ import {
 import { fmtDate, fmtMoney, getTodayDate } from '../utils/format.js';
 import { DIVIDEND_CASH_TAX_PCT } from '../utils/constants.js';
 import { useToast } from '../context/ToastContext.jsx';
+import { TimeFilterBar, useTimeRangeFilter, filterByDateRange } from '../shared/ui/index.js';
 
 const ACTION_META = {
   STOCK_DIVIDEND: {
@@ -133,6 +134,12 @@ export default function CorporateActionsManager({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [deletingId, setDeletingId] = useState(null);
+  const historyTf = useTimeRangeFilter();
+
+  const filteredActions = useMemo(
+    () => filterByDateRange(corporateActions, historyTf.startDate, historyTf.endDate, ca => ca.exDate || ca.createdAt),
+    [corporateActions, historyTf.startDate, historyTf.endDate]
+  );
 
   // Gợi ý sự kiện quyền tự động từ data/financials/<MÃ>.json
   const [suggestions, setSuggestions] = useState([]);
@@ -873,13 +880,24 @@ export default function CorporateActionsManager({
 
       {/* 3. LỊCH SỬ SỰ KIỆN QUYỀN ĐÃ ÁP DỤNG (CÓ HOÀN TÁC 1 CHẠM) */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h3 className="font-extrabold text-gray-900 dark:text-slate-100 text-sm sm:text-base flex items-center gap-2">
-            <History className="w-4 h-4 text-indigo-500" /> Lịch Sử Sự Kiện Quyền Tự Động ({corporateActions.length})
+            <History className="w-4 h-4 text-indigo-500" /> Lịch Sử Sự Kiện Quyền Tự Động ({filteredActions.length})
           </h3>
+          {corporateActions.length > 0 && (
+            <TimeFilterBar
+              preset={historyTf.preset}
+              startDate={historyTf.startDate}
+              endDate={historyTf.endDate}
+              onSelectPreset={historyTf.selectPreset}
+              onChangeDates={historyTf.updateCustomDates}
+              onReset={historyTf.reset}
+              compact
+            />
+          )}
         </div>
 
-        {corporateActions.length === 0 ? (
+        {filteredActions.length === 0 ? (
           <div className="py-10 text-center text-gray-400 dark:text-slate-500">
             <SlidersHorizontal className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
             <p className="font-bold text-gray-700 dark:text-slate-300 text-sm">Chưa có sự kiện quyền nào được áp dụng</p>
@@ -900,7 +918,7 @@ export default function CorporateActionsManager({
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
-                {corporateActions.map(ca => {
+                {filteredActions.map(ca => {
                   const meta = ACTION_META[ca.actionType] || ACTION_META.STOCK_DIVIDEND;
                   return (
                     <tr key={ca.id} className="hover:bg-gray-50/80 dark:hover:bg-slate-800/40 transition-colors">

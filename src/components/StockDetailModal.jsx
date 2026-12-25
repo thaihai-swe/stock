@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { fmtMoney, fmtDate, plColor, plBg, getStockColor, getMatchMethodInfo } from '../utils/format.js';
 import { computeStockPerformance } from '../utils/stockAnalytics.js';
+import { TimeFilterBar, useTimeRangeFilter, filterByDateRange } from '../shared/ui/index.js';
 import Modal from './common/Modal.jsx';
 
 export default function StockDetailModal({
@@ -15,13 +16,19 @@ export default function StockDetailModal({
 }) {
   const { buyOrders = [], sellOrders = [], dividends = [] } = data;
   const [filterType, setFilterType] = useState('all'); // 'all' | 'BUY' | 'SELL' | 'DIVIDEND'
+  const tf = useTimeRangeFilter();
 
-  // Tính toán chỉ số tích luỹ của mã này
+  // Tính toán chỉ số tích luỹ của mã này (theo bộ lọc thời gian)
   const stockSummary = useMemo(() => {
     if (!symbol) return null;
-    const res = computeStockPerformance(buyOrders, sellOrders, dividends, marketPrices);
-    return res.stockList.find(s => s.symbol === symbol.toUpperCase()) || null;
-  }, [symbol, buyOrders, sellOrders, dividends, marketPrices]);
+    const res = computeStockPerformance(buyOrders, sellOrders, dividends, marketPrices, {
+      startDate: tf.startDate,
+      endDate: tf.endDate,
+    });
+    return res.stockList.find(s => s.symbol === symbol.toUpperCase())
+      || computeStockPerformance(buyOrders, sellOrders, dividends, marketPrices).stockList.find(s => s.symbol === symbol.toUpperCase())
+      || null;
+  }, [symbol, buyOrders, sellOrders, dividends, marketPrices, tf.startDate, tf.endDate]);
 
   // Gom toàn bộ dòng thời gian giao dịch của riêng mã này
   const timeline = useMemo(() => {
@@ -93,9 +100,10 @@ export default function StockDetailModal({
   }, [symbol, buyOrders, sellOrders, dividends]);
 
   const filteredTimeline = useMemo(() => {
-    if (filterType === 'all') return timeline;
-    return timeline.filter(t => t.type === filterType);
-  }, [timeline, filterType]);
+    const byPeriod = filterByDateRange(timeline, tf.startDate, tf.endDate);
+    if (filterType === 'all') return byPeriod;
+    return byPeriod.filter(t => t.type === filterType);
+  }, [timeline, filterType, tf.startDate, tf.endDate]);
 
   if (!isOpen || !symbol || !stockSummary) return null;
 
@@ -208,6 +216,17 @@ export default function StockDetailModal({
       footer={footer}
     >
       <div className="p-5 sm:p-6 space-y-5">
+        {/* Bộ lọc thời gian cho Sổ Cái FIFO */}
+        <TimeFilterBar
+          preset={tf.preset}
+          startDate={tf.startDate}
+          endDate={tf.endDate}
+          onSelectPreset={tf.selectPreset}
+          onChangeDates={tf.updateCustomDates}
+          onReset={tf.reset}
+          compact
+        />
+
         {/* Hero Card: Lãi / Lỗ Tích Luỹ Toàn Thời Gian */}
           <div className={`p-4 sm:p-5 rounded-2xl border ${
             isProfit
@@ -217,7 +236,7 @@ export default function StockDetailModal({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 block mb-1">
-                  🎯 Tổng Lãi / Lỗ Tích Luỹ Toàn Thời Gian
+                  {tf.isFiltered ? `Tổng Lãi / Lỗ (${tf.label})` : 'Tổng Lãi / Lỗ Tích Luỹ Toàn Thời Gian'}
                 </span>
                 <div className="flex items-baseline gap-2.5">
                   <span className={`text-2xl sm:text-3xl font-extrabold ${plColor(stockSummary.cumulativePL)}`}>

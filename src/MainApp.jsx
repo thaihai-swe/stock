@@ -18,6 +18,7 @@ const LedgerPage = lazy(() => import('./features/ledger/LedgerPage.jsx'));
 const ResearchPage = lazy(() => import('./features/research/ResearchPage.jsx'));
 const MarketPage = lazy(() => import('./features/market/MarketPage.jsx'));
 const Settings = lazy(() => import('./components/Settings.jsx'));
+const StockDetailModal = lazy(() => import('./components/StockDetailModal.jsx'));
 
 const prefetchScreen = (id) => {
   switch (id) {
@@ -46,6 +47,8 @@ function MainAppInner({
   const [tradeSymbol, setTradeSymbol] = useState('');
   const [researchSub, setResearchSub] = useState('profile');
   const [researchSymbol, setResearchSymbol] = useState('');
+  const [marketSub, setMarketSub] = useState('equities');
+  const [detailSymbol, setDetailSymbol] = useState(null);
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [privacyMode, setPrivacyMode] = useState(() => {
     try {
@@ -125,15 +128,31 @@ function MainAppInner({
     }
   };
 
-  const handleSelectScreen = (nextScreen) => {
-    if (nextScreen === 'portfolio') setPortfolioSub('positions');
+  const handleNavigate = (nextScreen, nextSub = '') => {
+    if (nextScreen === 'portfolio') {
+      setPortfolioSub(nextSub || 'positions');
+    } else if (nextScreen === 'ledger') {
+      setLedgerTab(nextSub || 'order');
+    } else if (nextScreen === 'research') {
+      setResearchSub(nextSub || 'profile');
+    } else if (nextScreen === 'market') {
+      setMarketSub(nextSub || 'equities');
+    }
     setScreen(nextScreen);
   };
+
+  const activeSubTab =
+    screen === 'portfolio' ? portfolioSub :
+    screen === 'ledger' ? ledgerTab :
+    screen === 'research' ? researchSub :
+    screen === 'market' ? marketSub : '';
 
   return (
     <AppShell
       activeScreen={screen}
-      onSelectScreen={handleSelectScreen}
+      activeSubTab={activeSubTab}
+      onSelectScreen={(s) => handleNavigate(s)}
+      onNavigate={handleNavigate}
       onPrefetchScreen={prefetchScreen}
       currentUser={currentUser}
       onOpenLogin={onOpenLogin}
@@ -177,11 +196,10 @@ function MainAppInner({
               privacyMode={privacyMode}
               onOpenResearch={(sym) => openResearch(sym, 'profile')}
               onOpenTrade={openTrade}
-              onOpenMarket={() => setScreen('market')}
-              onOpenPortfolio={() => {
-                setPortfolioSub('performance');
-                setScreen('portfolio');
-              }}
+              onOpenMarket={() => handleNavigate('market', 'equities')}
+              onOpenPortfolio={() => handleNavigate('portfolio', 'performance')}
+              onOpenStockPerformance={() => handleNavigate('portfolio', 'stocks')}
+              onInspectStock={setDetailSymbol}
             />
           )}
 
@@ -192,6 +210,7 @@ function MainAppInner({
               fundamentalsMap={fundamentalsMap || {}}
               privacyMode={privacyMode}
               initialSubTab={portfolioSub}
+              onSubTabChange={setPortfolioSub}
               onOpenResearch={(sym) => openResearch(sym, 'profile')}
               onOpenTrade={openTrade}
               onSwitchTab={handleLegacySwitchTab}
@@ -220,7 +239,12 @@ function MainAppInner({
             />
           )}
 
-          {screen === 'market' && <MarketPage initialSubTab="equities" />}
+          {screen === 'market' && (
+            <MarketPage
+              initialSubTab={marketSub}
+              onSubTabChange={setMarketSub}
+            />
+          )}
 
           {screen === 'settings' && (
             <Settings
@@ -236,12 +260,29 @@ function MainAppInner({
         isOpen={isCmdOpen}
         onClose={() => setIsCmdOpen(false)}
         symbols={symbols}
-        onSelectScreen={setScreen}
+        onSelectScreen={(s) => handleNavigate(s)}
         onOpenResearch={(sym) => openResearch(sym, 'profile')}
         onOpenTrade={openTrade}
+        onOpenStockPerformance={() => handleNavigate('portfolio', 'stocks')}
+        onOpenReport={() => handleNavigate('portfolio', 'report')}
         onToggleTheme={toggleTheme}
         onTogglePrivacy={togglePrivacy}
       />
+
+      {detailSymbol && (
+        <Suspense fallback={null}>
+          <StockDetailModal
+            symbol={detailSymbol}
+            isOpen={Boolean(detailSymbol)}
+            onClose={() => setDetailSymbol(null)}
+            data={data}
+            marketPrices={pricesRes?.prices || {}}
+            onNavigateBuy={(s) => openTrade('buy', typeof s === 'string' ? s : s?.symbol)}
+            onNavigateSell={(s) => openTrade('sell', typeof s === 'string' ? s : s?.symbol)}
+            onSwitchTab={handleLegacySwitchTab}
+          />
+        </Suspense>
+      )}
     </AppShell>
   );
 }
