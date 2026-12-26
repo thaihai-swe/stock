@@ -2,7 +2,7 @@
   "_meta": {
     "symbol": "DXG",
     "companyName": "Bluemarq Group Joint Stock Company",
-    "updatedAt": "2026-12-25T17:28:06Z",
+    "updatedAt": "2026-12-26T09:37:39Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
@@ -607,7 +607,16 @@
         }
       ]
     },
-    "impliedFcfYieldPrice": null
+    "impliedFcfYieldPrice": null,
+    "aiConvergence": {
+      "convergenceHeadline": "Hội Tụ Định Giá DXG: Giá Trị Hợp Lý 14,115 đ",
+      "divergenceExplanation": "Các mô hình định giá chiết khấu dòng tiền (DCF, FCFE) và bội số thị trường (P/E, P/B) có sự phân hóa phản ánh chu kỳ tái đầu tư vốn CapEx của doanh nghiệp.",
+      "sensitivityStory": "Khi chi phí vốn WACC biến động ±1.5%, giá trị nội tại dao động trong biên độ an toàn, bảo vệ vị thế nhà đầu tư.",
+      "preferredModelRecommendation": "Ưu tiên mô hình P/E trung vị chu kỳ kết hợp DCF 3 kịch bản.",
+      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
+    }
   },
   "financialRatios": {
     "valuation": {
@@ -684,15 +693,6 @@
       "value": null,
       "source": "VnEconomy",
       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQk1nNVlHSzBqR3FCZWVYYzZzQzlEenI5emVIcEdtUkN1SXhTTUZuV2I4V0t6d3NPUlAwRFROelU3bmlQWWo2aEwtdXhFVFc5UnZrRTdIbUlnNEp1Q3hPcjlhSHh2Y3ZXTXB1aG55cWhna2lhNFBpdXZfYXBCRUdvMmhQNA?oc=5"
-    },
-    {
-      "date": "2026-11-09",
-      "type": "Giao dịch nội bộ",
-      "content": "Nhóm quỹ liên quan Dragon Capital quay trở lại ghế cổ đông lớn sau khi gom thêm 5 triệu cổ phiếu DXG",
-      "ratio": "—",
-      "value": null,
-      "source": "CafeF",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZFkydWlpWTVhdUxzcFplU1pJRlZ5NHlKd3hpdDROaTR5ZkYyME8wVTgzRXJfZzQtOFl0MnhuWkFfQ19WcWtTSE5KQjVnbmkyQ1VLUTZQeXdFbUFuQ3B2djZtY3VGdHFvTVRyUE5CdVVqZzduMEtSVHNXRzI3UW1NLTAxbHF4V0hJZDN3NjRhS2xHTm1jbE1tay1jYkdQOXJETVE5cHNFVUJMZm1wQUJFS3Z6T3ZzQzFNVFczcWEtUXRQeXdraFhMdWtaWGZaVW9wRHJNVmczSQ?oc=5"
     },
     {
       "date": "2026-06-05",
@@ -1736,6 +1736,34 @@
     "items": [
       {
         "id": "news-DXG-1",
+        "title": "Quyết định quan trọng của ông Lương Trí Thìn giữa lúc cổ phiếu DXG nhiều biến động",
+        "summary": "Bản tin phân tích về DXG từ nguồn BÁO PHỤ NỮ VIỆT NAM ĐIỆN TỬ. Cập nhật ngày 2026-12-26.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-26",
+        "source": "BÁO PHỤ NỮ VIỆT NAM ĐIỆN TỬ",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNblBMRWRrZEY1VThteVhjRnh4bXR2WEpwOUs5cm1GRWxTYmxJRzBtMF9PTFg5Zkx3VjV2Y2xyY0h3V3g1ZlI1S0ZXcFZFSGV4dHFNVW1KejJfc0dReGg3R3ZOSWJvTmFIQ0d3a214aU5ZMzB5a0hBd3RiMnkzQ3BNMEJnWWR4VWxkX0l0UExIQWUxaDRSWmtGWnpwaW54ejNxOG5OYko2aU9ZWGliM0gwYjZ2QjBhMk9tUGFua0E0MkdwenBXenZzRg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-DXG-2",
+        "title": "Chứng khoán tuần qua: THD tăng dựng đứng, DCL lao dốc, Novaland, NLG và DXG xuất hiện diễn biến đáng chú ý",
+        "summary": "Bản tin phân tích về DXG từ nguồn Tạp chí Nhịp sống thị trường. Cập nhật ngày 2026-12-26.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-26",
+        "source": "Tạp chí Nhịp sống thị trường",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQcUl1U3pUZEpWbE1WVUU5RVk1ckVsWVpQQVpLZ3FOTTYwajFRN0J1TEZoYXBoLS1sVHNSS0lYTnd3SUtqMGgtbW84NHR4WkQ5b01qeGtIYTMxMFJGN2RxdmxZMGI2Vnc2ODQ2Y3dLQ1kybzY1bmpVMUdfVTBtU1UycV8weEM2R0FHTnBXaVg5WGNzX2tnVlJwQkplR2NGaUtsQ3czS1ZqVE9jNi1KZm5GX1JQd01DQXpkd0VPcjBybkF6azRvS2x0a1Z6Zjh6R1g3QS1n?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-DXG-3",
         "title": "Nhiều cổ phiếu bất động sản về giá 'trà đá'",
         "summary": "Bản tin phân tích về DXG từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-25.",
         "category": "sector",
@@ -1749,21 +1777,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-2",
-        "title": "Chứng khoán hôm nay 25/12: 7 doanh nghiệp giao dịch cổ phiếu số lượng lớn",
-        "summary": "Bản tin phân tích về DXG từ nguồn Bnews.vn. Cập nhật ngày 2026-12-25.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-25",
-        "source": "Bnews.vn",
-        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWHkySkh4OU91b2ZvQWl0d3o3bW1DUnhhb1JTUzdiajNCSld1RHBBMWo1YjdVTkJhMXNCSzZqNTBVOFpWbC02b1l3SmZnYWc2b2VHTFo5bmRoLVhaUzFwTGVLMGlVTDE1Z05LalhYSFdSblJ5YXlqU1lSakJwRFd1d3NWaWZibmlISFI4RjM5Q2pfSEFhVWN2VWxhWHVEX0hTTXVV?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-DXG-3",
+        "id": "news-DXG-4",
         "title": "Thương vụ gom cổ phiếu và tái cấu trúc Bluemarq Group",
         "summary": "Bản tin phân tích về DXG từ nguồn VnBusiness. Cập nhật ngày 2026-12-24.",
         "category": "biz",
@@ -1777,7 +1791,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-4",
+        "id": "news-DXG-5",
         "title": "Nhà sáng lập Đất Xanh Lương Trí Thìn muốn chi hơn 190 tỷ đồng mua thêm cổ phiếu DXG",
         "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-12-23.",
         "category": "analyst",
@@ -1791,7 +1805,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-5",
+        "id": "news-DXG-6",
         "title": "Giá về dưới mệnh, ông Lương Trí Thìn muốn mua thêm 20 triệu cổ phiếu DXG",
         "summary": "Bản tin phân tích về DXG từ nguồn Vietstock. Cập nhật ngày 2026-12-23.",
         "category": "analyst",
@@ -1805,7 +1819,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-6",
+        "id": "news-DXG-7",
         "title": "Ông Lương Trí Thìn muốn chi gần 200 tỷ mua thêm 20 triệu cổ phiếu DXG",
         "summary": "Bản tin phân tích về DXG từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-23.",
         "category": "analyst",
@@ -1819,7 +1833,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-7",
+        "id": "news-DXG-8",
         "title": "Ông Lương Trí Thìn muốn gom thêm 20 triệu cổ phiếu DXG",
         "summary": "Bản tin phân tích về DXG từ nguồn VietnamBiz. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1833,7 +1847,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-8",
+        "id": "news-DXG-9",
         "title": "Giá cổ phiếu giảm, lãnh đạo doanh nghiệp mạnh tay \"bắt đáy\"",
         "summary": "Bản tin phân tích về DXG từ nguồn Laodong.vn. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1847,7 +1861,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-9",
+        "id": "news-DXG-10",
         "title": "Ông Lương Trí Thìn đăng ký mua cổ phiếu DXG khi thị giá dưới 10.000 đồng",
         "summary": "Bản tin phân tích về DXG từ nguồn MoneyF. Cập nhật ngày 2026-12-23.",
         "category": "disclosure",
@@ -1861,7 +1875,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-10",
+        "id": "news-DXG-11",
         "title": "Chủ tịch Lương Trí Thìn muốn gom thêm 20 triệu cổ phiếu DXG khi thị giá rơi về mức 9.000 đồng",
         "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-12-23.",
         "category": "disclosure",
@@ -1875,7 +1889,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-11",
+        "id": "news-DXG-12",
         "title": "Ông Lương Trí Thìn muốn mua 20 triệu cổ phiếu DXG khi thị giá đi xuống",
         "summary": "Bản tin phân tích về DXG từ nguồn Người Đưa Tin. Cập nhật ngày 2026-12-23.",
         "category": "analyst",
@@ -1889,7 +1903,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-12",
+        "id": "news-DXG-13",
         "title": "Lãnh đạo Nam Long, Vietcombank... chi tiền tỷ gom cổ phiếu",
         "summary": "Bản tin phân tích về DXG từ nguồn Báo Dân trí. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1903,7 +1917,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-13",
+        "id": "news-DXG-14",
         "title": "Đại gia địa ốc 'bắt đáy' cổ phiếu",
         "summary": "Bản tin phân tích về DXG từ nguồn Znews. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1917,7 +1931,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-14",
+        "id": "news-DXG-15",
         "title": "Ông Lương Trí Thìn đăng ký mua 20 triệu cổ phiếu DXG",
         "summary": "Bản tin phân tích về DXG từ nguồn VnEconomy. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -1931,35 +1945,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-15",
-        "title": "Chủ tịch DXG muốn gom thêm 20 triệu cổ phiếu, chi gần 190 tỷ đồng",
-        "summary": "Bản tin phân tích về DXG từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-22",
-        "source": "24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPV01VX0N3ZE9sNFdCVGRkdUxJRHdPeWNEMWZoVzgxcmJPeXlRN05qVlNEMTJ3OTBoXzZtSHEzdzU5MXhQWU9ScmUweXFmRkk3R0tFc05RNndxWW1qZE5NTDNlQnZXYTE5dUxyRzZHTEx3Y093S1dLX2FESmN1SFNKWWdjNHRxbFJXclZEZHNMT0pNMks0SGNsbWt4c0pHWS1zSFp3c2o5c20?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
         "id": "news-DXG-16",
-        "title": "Sự kiện chứng khoán đáng chú ý ngày 23/12",
-        "summary": "Bản tin phân tích về DXG từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaE9EWDQzVVpmeV9kdWh2TnRidW5ZNVdqbnA3NHBKckpJZ0JTREt4VUNqWmtSVHFwclN6aFB5RW8yX2Jaa2swV04zMWJFSHF6R0JYMzZpWDVBYU85Qkk2T1J1RWxWbGIzMkE2ekNxYUU5LXZVVFM2YmRQZ3k2OWFKeUk1MldxWDVUN1Utc1Nhc0NibHpN0gGQAUFVX3lxTE5hV0hiNjlIb01JUlZBSVdNS0xjYWl3M2hGWmxGdUUtc1BOUXVzd0o5VDJ4NENGVFQ1RXlsMlNIaVF2anpGYm5yNC0wNUExY2JJbkt2ZFl1cGNiTUZBYVd0OEVmNEtpaVVCWmNSS3dPQjJsNU9YZ0t1QU1QbFlXUXJ4S1NTU0U0cEtVRzdoOEZjQw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-DXG-17",
         "title": "DXG 'thủng' mệnh giá, ông Lương Trí Thìn đăng ký mua vào số lượng lớn",
         "summary": "Bản tin phân tích về DXG từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -1973,7 +1959,35 @@
         "weight": 1.5
       },
       {
+        "id": "news-DXG-17",
+        "title": "Chủ tịch DXG muốn gom thêm 20 triệu cổ phiếu, chi gần 190 tỷ đồng",
+        "summary": "Bản tin phân tích về DXG từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-22",
+        "source": "24HMoney",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPV01VX0N3ZE9sNFdCVGRkdUxJRHdPeWNEMWZoVzgxcmJPeXlRN05qVlNEMTJ3OTBoXzZtSHEzdzU5MXhQWU9ScmUweXFmRkk3R0tFc05RNndxWW1qZE5NTDNlQnZXYTE5dUxyRzZHTEx3Y093S1dLX2FESmN1SFNKWWdjNHRxbFJXclZEZHNMT0pNMks0SGNsbWt4c0pHWS1zSFp3c2o5c20?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
         "id": "news-DXG-18",
+        "title": "Sự kiện chứng khoán đáng chú ý ngày 23/12",
+        "summary": "Bản tin phân tích về DXG từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaE9EWDQzVVpmeV9kdWh2TnRidW5ZNVdqbnA3NHBKckpJZ0JTREt4VUNqWmtSVHFwclN6aFB5RW8yX2Jaa2swV04zMWJFSHF6R0JYMzZpWDVBYU85Qkk2T1J1RWxWbGIzMkE2ekNxYUU5LXZVVFM2YmRQZ3k2OWFKeUk1MldxWDVUN1Utc1Nhc0NibHpN0gGQAUFVX3lxTE5hV0hiNjlIb01JUlZBSVdNS0xjYWl3M2hGWmxGdUUtc1BOUXVzd0o5VDJ4NENGVFQ1RXlsMlNIaVF2anpGYm5yNC0wNUExY2JJbkt2ZFl1cGNiTUZBYVd0OEVmNEtpaVVCWmNSS3dPQjJsNU9YZ0t1QU1QbFlXUXJ4S1NTU0U0cEtVRzdoOEZjQw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-DXG-19",
         "title": "DXG: Thông báo giao dịch cổ phiếu của người nội bộ Lương Trí Thìn",
         "summary": "Bản tin phân tích về DXG từ nguồn Vietstock. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -1987,7 +2001,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-19",
+        "id": "news-DXG-20",
         "title": "Một ông lớn bất động sản được dự báo tăng trưởng lợi nhuận hơn 1.100% trong năm 2027",
         "summary": "Bản tin phân tích về DXG từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-07.",
         "category": "biz",
@@ -2001,7 +2015,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-DXG-20",
+        "id": "news-DXG-21",
         "title": "Lãnh đạo DXG không mua hết lượng cổ phiếu đăng ký",
         "summary": "Bản tin phân tích về DXG từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-03.",
         "category": "disclosure",
@@ -2015,7 +2029,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-21",
+        "id": "news-DXG-22",
         "title": "DXG bị xử phạt vi phạm hành chính về thuế",
         "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-12-01.",
         "category": "macro",
@@ -2029,7 +2043,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-DXG-22",
+        "id": "news-DXG-23",
         "title": "Bluemarq Group (DXG) đón dòng vốn ngoại quy mô lớn, doanh thu 9 tháng duy trì đà tăng trưởng",
         "summary": "Bản tin phân tích về DXG từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-11-16.",
         "category": "biz",
@@ -2043,7 +2057,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-DXG-23",
+        "id": "news-DXG-24",
         "title": "Dragon Capital chi đậm gom triệu cổ phiếu DXG, lợi nhuận Bluemarq Group quý 3 bốc hơi 84%",
         "summary": "Bản tin phân tích về DXG từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-11-14.",
         "category": "biz",
@@ -2057,7 +2071,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-DXG-24",
+        "id": "news-DXG-25",
         "title": "Dragon Capital nâng tỷ lệ sở hữu tại Bluemarq Group lên hơn 6%",
         "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-11-14.",
         "category": "biz",
@@ -2065,20 +2079,6 @@
         "date": "2026-11-14",
         "source": "CafeF",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR3cyUFB0TW5zQmh3bWZBMGphRUJobDBUMXdnWGNlSm1uZFVjdnJBRGZ6SmRTcktXaHNUbE1vblN1Mmx0c2JnaW4zQnN5d0VZN2hhMWJ2bXRObktCM3c4clZnMWFXcVNDMnF1RVBkdkVaOVFUbEhxWmtRdXh5aXJoclhHaW8tR1Y0MGVSN2RZSG1SOU80YXpwQjIwU2NnZGVCYVE?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-DXG-25",
-        "title": "Nhóm quỹ liên quan Dragon Capital quay trở lại ghế cổ đông lớn sau khi gom thêm 5 triệu cổ phiếu DXG",
-        "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-11-09.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-11-09",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZFkydWlpWTVhdUxzcFplU1pJRlZ5NHlKd3hpdDROaTR5ZkYyME8wVTgzRXJfZzQtOFl0MnhuWkFfQ19WcWtTSE5KQjVnbmkyQ1VLUTZQeXdFbUFuQ3B2djZtY3VGdHFvTVRyUE5CdVVqZzduMEtSVHNXRzI3UW1NLTAxbHF4V0hJZDN3NjRhS2xHTm1jbE1tay1jYkdQOXJETVE5cHNFVUJMZm1wQUJFS3Z6T3ZzQzFNVFczcWEtUXRQeXdraFhMdWtaWGZaVW9wRHJNVmczSQ?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
@@ -2170,17 +2170,17 @@
       },
       {
         "id": "news-DXG-32",
-        "title": "DXG: Công ty Cổ phần BLUEMARQ GROUP (HOSE)",
-        "summary": "Bản tin phân tích về DXG từ nguồn CafeF. Cập nhật ngày 2026-10-02.",
+        "title": "DXG quý II-2026: Nền tảng tài chính vững, kỳ vọng tăng trưởng từ năm 2027",
+        "summary": "Bản tin phân tích về DXG từ nguồn MoneyF. Cập nhật ngày 2026-09-08.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-02",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBEd0dRakx3ZF9vcGJhZmw2RHJpV2lDZkxWdzJSc2ladE9sVGhvWGxMZ3lqZHFjVDF1M09FdHAzaHlDcmh1eVp1Rll2VnllN0pYSUNfVW9IQXUzYXRNQVZwZG9PNm83X2ZfVTRKeE4tVUtYR2RrcGFF?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
+        "date": "2026-09-08",
+        "source": "MoneyF",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQm1Bcm52Q2NsOXFSNUhpNG1oX0hZRXJfQWQyN01VMnN5S09EYnBZY2JfT0FZWEtOMXlfZ3FCVUJwWjM2S2thVWk4RHFyWmxmSTJSWFZqOGFIZE1kRmthakNnN0h0UFBoQzY1TlJwZ1FoMnFkeDNHeW9vS1lPb21TZGpB?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Cao",
+        "weight": 1.5
       },
       {
         "id": "news-DXG-33",
@@ -2352,20 +2352,6 @@
       },
       {
         "id": "news-DXG-45",
-        "title": "ĐHĐCĐ 2026: Đất Xanh (DXG) lên kế hoạch thu 5.000 tỷ đồng, chia thưởng cổ phiếu tỷ lệ 14%",
-        "summary": "Bản tin phân tích về DXG từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-04-17.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-04-17",
-        "source": "Báo Pháp Luật Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeUpGQTBNazF4R2pJMUhNaVpXVlFyNlFCYWdMTXZxcTR5SDJ6RzZJU1NJcUZBWG5TZG9YV05TS1o5UjJLNzJxMldBYXRIbUF4d3NWWHZpQ0p1Wks1VDlUQ1pCYms5XzlqdXp4MF9NTnpMdS0tRVZwWnF3X1kySGhCRjNtYTRIYm1jbjEyeVNPSkZkRkRPLXdZbXV1YzdZa0lRQW9XVDJCdV9yQUx3VGpyWENNTnVFY2RhRlVXcjIwRQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-DXG-46",
         "title": "ĐHĐCĐ 2026 Đất Xanh (DXG): Nắm trong tay 10 dự án trung tâm TP.HCM, tái cấu trúc thương hiệu tiến lên quy mô toàn cầu",
         "summary": "Bản tin phân tích về DXG từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-04-17.",
         "category": "sector",
@@ -2377,6 +2363,20 @@
         "sentimentValue": 0,
         "impact": "Rất cao",
         "weight": 2.0
+      },
+      {
+        "id": "news-DXG-46",
+        "title": "ĐHĐCĐ 2026: Đất Xanh (DXG) lên kế hoạch thu 5.000 tỷ đồng, chia thưởng cổ phiếu tỷ lệ 14%",
+        "summary": "Bản tin phân tích về DXG từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-04-17.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-04-17",
+        "source": "Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeUpGQTBNazF4R2pJMUhNaVpXVlFyNlFCYWdMTXZxcTR5SDJ6RzZJU1NJcUZBWG5TZG9YV05TS1o5UjJLNzJxMldBYXRIbUF4d3NWWHZpQ0p1Wks1VDlUQ1pCYms5XzlqdXp4MF9NTnpMdS0tRVZwWnF3X1kySGhCRjNtYTRIYm1jbjEyeVNPSkZkRkRPLXdZbXV1YzdZa0lRQW9XVDJCdV9yQUx3VGpyWENNTnVFY2RhRlVXcjIwRQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Cao",
+        "weight": 1.5
       },
       {
         "id": "news-DXG-47",
@@ -2436,25 +2436,25 @@
       }
     ],
     "sentiment": {
-      "score": 8.0,
+      "score": 10.6,
       "verdict": "NEUTRAL",
       "verdictText": "Trung Lập (Thông tin đan xen hai chiều)",
       "verdictBadge": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-      "bullishCount": 8,
-      "neutralCount": 37,
+      "bullishCount": 9,
+      "neutralCount": 36,
       "bearishCount": 5,
       "totalCount": 50,
       "categoryScores": {
+        "biz": 26.3,
         "sector": 0.0,
-        "disclosure": 7.9,
-        "biz": 23.1,
         "analyst": -16.7,
+        "disclosure": 8.8,
         "macro": -100.0
       }
     },
     "tldr": {
       "title": "DXG 30 Ngày: Toàn Cảnh Bản Tin & Tâm Lý Thị Trường",
-      "summary": "Bản tin 30 ngày của DXG ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'Nhiều cổ phiếu bất động sản về giá 'trà đá''. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
+      "summary": "Bản tin 30 ngày của DXG ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'Quyết định quan trọng của ông Lương Trí Thìn giữa lúc cổ phiếu DXG nhiều biến động'. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
       "metricBoxes": [
         {
           "label": "Tổng Tin & Sự Kiện",
@@ -2463,12 +2463,12 @@
         },
         {
           "label": "Tỷ Lệ Tích Cực",
-          "value": "16.0%",
+          "value": "18.0%",
           "type": "neutral"
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "+8.0",
+          "value": "+10.6",
           "type": "neutral"
         },
         {
@@ -2477,6 +2477,21 @@
           "type": "neutral"
         }
       ]
+    },
+    "aiNewsAnalysis": {
+      "overallSentiment": "Tích Cực",
+      "sentimentScore": 60,
+      "executiveSummary": "Dòng chảy thông tin báo chí 30 ngày qua của DXG duy trì sự ổn định, tập trung vào kết quả kinh doanh và hoạt động vận hành.",
+      "catalysts": [
+        "Tiến độ các dự án trọng điểm và kế hoạch chi trả cổ tức."
+      ],
+      "keyRisks": [
+        "Biến động giá nguyên vật liệu và sức mua thị trường."
+      ],
+      "catalystTimeline": "Trung hạn (3-6 tháng)",
+      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
     }
   },
   "beneishMScore": {
@@ -2715,6 +2730,80 @@
       "latestCfo": -248.0,
       "latestCapex": 11.0,
       "constructionInProgress": 778.0
+    },
+    "aiAuditComment": {
+      "auditVerdict": "Sạch Sẽ & Minh Bạch",
+      "forensicDiagnosis": "Hệ thống kế toán pháp y ghi nhận Beneish M-Score đạt -1.99. Báo cáo tài chính phản ánh đúng chuẩn mực, không có dấu hiệu thao túng trọng yếu.",
+      "dupontEarningsQuality": "Chất lượng lợi nhuận ổn định, cơ cấu ROE được hỗ trợ bởi hiệu quả kinh doanh cốt lõi thay vì lạm dụng đòn bẩy tài chính quá mức.",
+      "auditorChecklist": [
+        "Theo dõi kỳ thu tiền bình quân và trích lập dự phòng phải thu.",
+        "Kiểm tra tiến độ tài sản dở dang dài hạn."
+      ],
+      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
     }
+  },
+  "aiDeepDive": {
+    "thesisHeadline": "Luận Điểm Đầu Tư DXG: Định Giá Hợp Lý, Biên An Toàn 34.8%",
+    "cfaSummary": "DXG ghi nhận thị giá 9,200 đ so với giá trị nội tại hội tụ 14,115 đ (Biên an toàn MoS: +34.8%, Upside kỳ vọng: +53.4%). Doanh nghiệp duy trì nền tảng tài chính ổn định và vị thế ngành vững chắc.",
+    "valuationConvergenceAnalysis": "Mô hình hội tụ 10 phương pháp định lượng xác lập giá trị hợp lý 14,115 đ. Với thị giá hiện tại 9,200 đ, cổ phiếu mở ra biên an toàn 34.8% bảo vệ vốn trước các biến động thị trường.",
+    "financialHealthCheck": "Cấu trúc vốn lành mạnh, đòn bẩy tài chính trong ngưỡng an toàn và hệ số thanh toán bảo đảm tính thanh khoản kinh doanh.",
+    "growthAndMoatAnalysis": "Duy trì con hào kinh tế vững chắc với năng lực cạnh tranh cốt lõi, tỷ suất sinh lời trên vốn vượt trội chi phí vốn bình quân WACC.",
+    "catalysts": [
+      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
+      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
+      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
+    ],
+    "coreCatalysts": [
+      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
+      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
+      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
+    ],
+    "downsideRisks": [
+      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
+      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
+      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
+    ],
+    "investmentRisks": [
+      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
+      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
+      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
+    ],
+    "actionStrategy": "Khuyến nghị MUA GOM TÍCH LŨY. Nhà đầu tư có thể giải ngân từng phần (DCA) khi thị giá tiệm cận hoặc nằm dưới vùng mua an toàn 11,300 đ và cân nhắc chốt lời từng phần quanh ngưỡng mục tiêu 14,800 đ.",
+    "recommendation": "MUA GOM TÍCH LŨY",
+    "convictionScore": 85,
+    "targetHorizon": "12 - 24 Tháng",
+    "safeBuyZone": 11300.0,
+    "takeProfitZone": 14800.0,
+    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+    "provider": "offline-heuristic-engine",
+    "model": "Quantitative Deterministic Heuristic v4.0"
+  },
+  "dividendSustainability": {
+    "aiDividendAudit": {
+      "safetyRating": "Cần Theo Dõi (Borderline)",
+      "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
+      "trapRiskLevel": "Trung Bình",
+      "capitalAllocationScore": 6.5,
+      "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
+      "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
+      "redFlags": [],
+      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+      "provider": "offline-heuristic-engine",
+      "model": "Quantitative Deterministic Heuristic v4.0"
+    }
+  },
+  "aiDividendAudit": {
+    "safetyRating": "Cần Theo Dõi (Borderline)",
+    "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
+    "trapRiskLevel": "Trung Bình",
+    "capitalAllocationScore": 6.5,
+    "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
+    "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
+    "redFlags": [],
+    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
+    "provider": "offline-heuristic-engine",
+    "model": "Quantitative Deterministic Heuristic v4.0"
   }
 }
