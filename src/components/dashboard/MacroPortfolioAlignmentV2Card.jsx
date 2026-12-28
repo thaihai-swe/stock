@@ -175,7 +175,7 @@ export default function MacroPortfolioAlignmentV2Card({
                       {h.macroRank ? <span className="text-[10px] text-slate-400 ml-1">(#{h.macroRank})</span> : null}
                     </td>
                     <td className="px-3 py-2.5 text-right">
-                      <WeightBar weight={h.weightPct} />
+                      <WeightBar weightPct={h.weightPct} />
                     </td>
                     <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
                       {maskMoney(h.marketValue)}

@@ -3,53 +3,92 @@
 @tailwind utilities;
 
 /* ==========================================================
-   🎨 DESIGN TOKENS — ENTERPRISE FINTECH PALETTE (4-LAYER ELEVATION)
+   STOCK MANAGER DESIGN TOKENS — LIGHT & NIGHT PINE
    ========================================================== */
 
 :root {
   color-scheme: light;
-  --bg-app: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --bg-subtle: #f8fafc;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --bg-app: #f8f6f1;
+  --bg-surface: #fffefb;
+  --bg-elevated: #f3efe6;
+  --bg-subtle: #f5f1e8;
+  --bg-header: #0f3d2e;
+  --border-subtle: #e4ddd0;
+  --border-strong: #d4cab8;
+  --text-primary: #12261e;
+  --text-secondary: #3b4a42;
+  --text-muted: #5c6860;
+  --accent-primary: #0f3d2e;
+  --accent-warm: #b45309;
+  --profit-jade: #15803d;
+  --loss-crimson: #be123c;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-app: #0b0f19;
-  --bg-surface: #111827;
-  --bg-elevated: #161e2e;
-  --bg-subtle: #1e293b;
-  --border-subtle: #1e293b;
-  --border-strong: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-app: #0e1512;
+  --bg-surface: #141e1a;
+  --bg-elevated: #1b2823;
+  --bg-subtle: #18241f;
+  --bg-header: #0b291f;
+  --border-subtle: #23332c;
+  --border-strong: #2f453c;
+  --text-primary: #f4f1ea;
+  --text-secondary: #c9d4ce;
+  --text-muted: #8fa399;
+  --accent-primary: #10b981;
+  --accent-warm: #d97706;
+  --profit-jade: #34d399;
+  --loss-crimson: #fb7185;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-app);
   color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease;
   min-height: 100vh;
+  caret-color: var(--accent-warm);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: rgba(15, 61, 46, 0.18);
+  color: #0f3d2e;
+}
+
+html.dark ::selection {
+  background-color: rgba(16, 185, 129, 0.28);
+  color: #f4f1ea;
 }
 
 /* ==========================================================
-   🔢 FINTECH TYPOGRAPHY & TABULAR NUMBERS
+   FINTECH TYPOGRAPHY & TABULAR NUMBERS
    ========================================================== */
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================
-   📝 FORM CONTROLS: INPUT, SELECT, TEXTAREA (@layer base)
+   FORM CONTROLS (@layer base)
    ========================================================== */
 
 @layer base {
@@ -59,163 +98,203 @@ body {
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+  }
+
   html.dark input:not([type="checkbox"]):not([type="radio"]),
   html.dark select,
   html.dark textarea {
-    background-color: #161e2e;
-    color: #f8fafc;
-    border-color: #2e3b54;
+    background-color: #18241f;
+    color: #f4f1ea;
+    border-color: #2c3f37;
   }
 
   html.dark input:focus,
   html.dark select:focus,
   html.dark textarea:focus {
-    border-color: #818cf8;
-    background-color: #1a2333;
-    box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.2);
+    border-color: #34d399;
+    background-color: #1c2b25;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.18);
   }
 
   html.dark input::placeholder,
   html.dark textarea::placeholder {
-    color: #64748b;
+    color: #7c9287;
   }
 
   html.dark option {
-    background-color: #111827;
-    color: #f8fafc;
+    background-color: #141e1a;
+    color: #f4f1ea;
   }
 }
 
 /* ==========================================================
-   🧩 DESIGN SYSTEM REUSABLE COMPONENTS (@layer components)
+   STOCK MANAGER REUSABLE COMPONENTS (@layer components)
    ========================================================== */
 
 @layer components {
-  /* --- 1. Surfaces & Cards (FinTech 4-Layer Elevation) --- */
   .card-base {
-    @apply bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm transition-colors;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    @apply rounded-xl transition-colors;
   }
   .card-nested {
-    @apply bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 rounded-xl transition-colors;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    @apply rounded-lg transition-colors;
   }
   .card-elevated {
-    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-md transition-colors;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    @apply rounded-xl shadow-md transition-colors;
   }
 
-  /* --- 2. Buttons --- */
+  /* Buttons — High contrast, zero gray-on-color */
   .btn-primary {
-    @apply px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5;
+    background-color: #b45309;
+    color: #fffdf7;
+    @apply px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5;
+  }
+  .btn-primary:hover {
+    background-color: #92400e;
   }
   .btn-secondary {
-    @apply px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all border border-slate-200/60 dark:border-slate-700 cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-1.5;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    @apply px-4 py-2 rounded-lg font-semibold text-xs transition-all cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-1.5;
   }
   .btn-danger {
-    @apply px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs transition-all shadow-xs cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-1.5;
+    background-color: #be123c;
+    color: #fff5f6;
+    @apply px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-1.5;
+  }
+  .btn-danger:hover {
+    background-color: #9f1239;
   }
   .btn-ghost {
-    @apply px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5;
+    color: var(--text-secondary);
+    @apply px-3 py-1.5 rounded-lg transition-colors text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5;
+  }
+  .btn-ghost:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
   }
 
-  /* --- 3. Form Controls --- */
+  /* Form Controls */
   .input-base {
-    @apply w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-500 transition-all shadow-2xs;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    @apply w-full rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700/30 transition-all;
   }
   .select-base {
-    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-all shadow-2xs cursor-pointer;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    @apply rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700/30 transition-all cursor-pointer;
   }
 
-  /* --- 4. FinTech Sentiment Badges --- */
+  /* Sentiment Badges */
   .badge-gain {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60;
   }
   .badge-loss {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60;
   }
   .badge-neutral {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700;
-  }
-  .badge-indigo {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60;
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold;
   }
   .badge-amber {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60;
   }
 
-  /* --- 5. Data Tables --- */
+  /* Data Tables */
   .table-sticky-head {
-    @apply sticky top-0 z-10 bg-slate-100/95 dark:bg-slate-900/95 backdrop-blur-sm text-slate-600 dark:text-slate-400 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800 shadow-2xs;
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-subtle);
+    @apply sticky top-0 z-10 uppercase font-bold text-[10px] tracking-wider;
   }
   .table-row-hover {
-    @apply hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors;
+    @apply hover:bg-[#f5f1e8]/70 dark:hover:bg-[#1c2b25]/70 transition-colors;
   }
 
-  /* --- 6. Modals & Dialogs --- */
+  /* Modals & Dialogs */
   .modal-backdrop {
-    @apply fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity;
+    @apply fixed inset-0 bg-[#0b1712]/65 backdrop-blur-sm transition-opacity;
   }
   .modal-dialog {
-    @apply relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 transition-all duration-200;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    @apply relative rounded-2xl shadow-2xl overflow-hidden z-10 transition-all duration-200;
   }
 }
 
 /* ==========================================================
-   📊 RECHARTS SVG GRAPHICS TRONG DARK MODE
+   RECHARTS SVG GRAPHICS IN DARK MODE
    ========================================================== */
 
 html.dark .recharts-cartesian-axis-tick text {
-  fill: #94a3b8;
+  fill: #8fa399;
 }
 html.dark .recharts-cartesian-axis-line {
-  stroke: #334155;
+  stroke: #23332c;
 }
 html.dark .recharts-reference-line line {
-  stroke: #475569;
+  stroke: #2f453c;
 }
 html.dark .recharts-legend-item-text {
-  color: #cbd5e1;
+  color: #c9d4ce;
 }
 
 /* ==========================================================
-   🏷️ TABS & SCROLLBAR
+   TABS & SCROLLBAR
    ========================================================== */
 
 .tab-active {
-  @apply bg-white text-indigo-600 shadow-sm font-semibold;
+  background-color: #0f3d2e;
+  color: #f8f6f1;
+  @apply font-semibold;
 }
 
 html.dark .tab-active {
-  background-color: #1e293b;
-  color: #a5b4fc;
+  background-color: #164e3b;
+  color: #f4f1ea;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f3efe6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #cfc6b4;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a89e8b;
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #0e1512;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #23332c;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #334a40;
 }
 
 /* ==========================================================
-   🖨️ PRINT / PDF EXPORT STYLES (INVESTOR TEAR-SHEET)
+   PRINT / PDF EXPORT STYLES (INVESTOR TEAR-SHEET)
    ========================================================== */
 @media print {
   .no-print,
@@ -226,7 +305,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #12261e !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }

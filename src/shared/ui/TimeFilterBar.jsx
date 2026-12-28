@@ -5,10 +5,10 @@ import { calculateDateRange, TIMEFRAME_IDS } from '../../utils/constants.js';
 export const DEFAULT_TIME_PRESETS = [
   { id: TIMEFRAME_IDS.ALL, label: 'Toàn bộ' },
   { id: TIMEFRAME_IDS.YTD, label: 'YTD' },
-  { id: TIMEFRAME_IDS.M1, label: '1T' },
-  { id: TIMEFRAME_IDS.M3, label: '3T' },
-  { id: TIMEFRAME_IDS.M6, label: '6T' },
-  { id: TIMEFRAME_IDS.Y1, label: '1N' },
+  { id: TIMEFRAME_IDS.ONE_MONTH, label: '1T' },
+  { id: TIMEFRAME_IDS.THREE_MONTHS, label: '3T' },
+  { id: TIMEFRAME_IDS.SIX_MONTHS, label: '6T' },
+  { id: TIMEFRAME_IDS.ONE_YEAR, label: '1N' },
   { id: TIMEFRAME_IDS.CUSTOM, label: 'Tuỳ chọn' },
 ];
 
@@ -115,8 +115,8 @@ export default function TimeFilterBar({
               onClick={() => onSelectPreset && onSelectPreset(p.id)}
               className={`${compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-xs'} rounded-lg font-semibold transition-all cursor-pointer ${
                 active
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#0F3D2E] dark:bg-emerald-700 text-[#F8F6F1] shadow-2xs'
+                  : 'text-[#526158] dark:text-[#8FA399] hover:text-[#12261E] dark:hover:text-[#F4F1EA]'
               }`}
             >
               {p.label}

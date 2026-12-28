@@ -1,16 +1,16 @@
 const TONE_CLASSES = {
-  neutral: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200/70 dark:border-slate-700',
-  positive: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-800/60',
-  negative: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200/70 dark:border-rose-800/60',
-  warning: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/60',
-  info: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-200/70 dark:border-sky-800/60',
-  brand: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-800/60',
+  neutral: 'bg-[#F3EFE6] text-[#3B4A42] dark:bg-[#1B2823] dark:text-[#C9D4CE] border-[#E4DDD0] dark:border-[#2A3D35]',
+  positive: 'bg-[#E7F5EE] text-[#0F5132] dark:bg-emerald-950/60 dark:text-emerald-300 border-[#C5E6D5] dark:border-emerald-800/60',
+  negative: 'bg-[#FDECEF] text-[#9F1239] dark:bg-rose-950/60 dark:text-rose-300 border-[#F7C7D0] dark:border-rose-800/60',
+  warning: 'bg-[#FEF3C7] text-[#92400E] dark:bg-amber-950/60 dark:text-amber-300 border-[#F5D88A] dark:border-amber-800/60',
+  info: 'bg-[#EAF3F0] text-[#0F3D2E] dark:bg-teal-950/60 dark:text-teal-300 border-[#C6DFD7] dark:border-teal-800/60',
+  brand: 'bg-[#0F3D2E] text-[#F8F6F1] dark:bg-emerald-800 dark:text-[#F4F1EA] border-[#0F3D2E] dark:border-emerald-700',
 };
 
 export default function Badge({ children, tone = 'neutral', className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${
         TONE_CLASSES[tone] || TONE_CLASSES.neutral
       } ${className}`}
     >

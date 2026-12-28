@@ -36,7 +36,7 @@ export default function UserNav({
         <button
           type="button"
           onClick={onOpenLogin}
-          className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/80 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-[#195944] hover:bg-[#216E55] text-[#FEF3C7] border border-[#2E7A60] rounded-lg text-xs font-semibold transition-colors cursor-pointer"
           title="Bạn đang ở tài khoản Demo. Bấm để đăng nhập."
         >
           <Eye className="w-3.5 h-3.5" />
@@ -46,7 +46,7 @@ export default function UserNav({
         <button
           type="button"
           onClick={onOpenLogin}
-          className="inline-flex items-center gap-1.5 h-8 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-3 bg-[#B45309] hover:bg-[#92400E] text-[#FFFDF7] rounded-lg text-xs font-bold transition-colors cursor-pointer"
         >
           <LogIn className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Đăng nhập</span>
@@ -62,25 +62,25 @@ export default function UserNav({
       <button
         type="button"
         onClick={() => setDropdownOpen(!dropdownOpen)}
-        className="flex items-center gap-2 h-8 px-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer text-left"
+        className="flex items-center gap-2 h-8 px-2 rounded-lg bg-[#164D3B] hover:bg-[#1C5E48] border border-[#256B53] transition-colors cursor-pointer text-left"
         aria-label="Thông tin tài khoản"
       >
-        <div className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-[11px]">
+        <div className="w-6 h-6 rounded-full bg-[#B45309] text-[#FFFDF7] font-bold flex items-center justify-center text-[11px]">
           {initial}
         </div>
         <div className="hidden sm:block leading-tight pr-0.5">
-          <div className="text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[110px] truncate">
+          <div className="text-xs font-bold text-[#F4F1EA] max-w-[110px] truncate">
             {user.name || user.email}
           </div>
         </div>
-        <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:inline" />
+        <ChevronDown className="w-3.5 h-3.5 text-[#C6DDD3] hidden sm:inline" />
       </button>
 
       {dropdownOpen && (
-        <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700/80 p-2 z-50">
-          <div className="p-3 border-b border-slate-100 dark:border-slate-800 mb-1">
+        <div className="absolute right-0 mt-2 w-64 bg-[#FFFEFB] dark:bg-[#141E1A] rounded-xl shadow-xl border border-[#E4DDD0] dark:border-[#23332C] p-2 z-50">
+          <div className="p-3 border-b border-[#EDE7DB] dark:border-[#23332C] mb-1">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">
+              <div className="w-9 h-9 rounded-full bg-[#0F3D2E] text-[#F8F6F1] font-bold flex items-center justify-center text-sm">
                 {initial}
               </div>
               <div className="overflow-hidden">

@@ -126,21 +126,21 @@ export default function AppShell({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
-      {/* TOP HEADER */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
-          {/* Brand + Desktop 5-Screen Dropdown Nav */}
-          <div className="flex items-center gap-5 min-w-0">
+    <div className="min-h-screen bg-[#F8F6F1] dark:bg-[#0E1512] text-[#12261E] dark:text-[#F4F1EA] flex flex-col transition-colors overflow-x-clip">
+      {/* TOP HEADER — DEEP FOREST JADE */}
+      <header className="sticky top-0 z-30 bg-[#0F3D2E] dark:bg-[#0B291F] text-[#F4F1EA] border-b border-[#18513E] dark:border-[#1B3A2E]">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Brand + Desktop 4-Pillar Dropdown Nav */}
+          <div className="flex items-center gap-3 lg:gap-5 min-w-0">
             <button
               type="button"
               onClick={() => navigateDirect('portfolio', 'positions')}
-              className="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white cursor-pointer shrink-0"
+              className="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight text-[#F8F6F1] cursor-pointer shrink-0"
             >
-              <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
+              <span className="w-7 h-7 rounded-lg bg-[#B45309] text-[#FFFDF7] flex items-center justify-center shrink-0">
+                <TrendingUp className="w-4 h-4" />
               </span>
-              <span>Stock Manager</span>
+              <span className="hidden sm:inline truncate">Stock Manager</span>
             </button>
 
             <nav className="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
@@ -166,16 +166,16 @@ export default function AppShell({
                           navigateDirect(item.id);
                         }
                       }}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                          ? 'bg-[#195944] text-white ring-1 ring-[#2E7A60]'
+                          : 'text-[#C6DDD3] hover:text-white hover:bg-[#164D3B]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{item.label}</span>
                       {hasChildren && (
-                        <ChevronDown className={`w-3 h-3 opacity-60 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-3 h-3 opacity-70 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       )}
                     </button>
 
@@ -186,7 +186,7 @@ export default function AppShell({
                         onMouseEnter={() => handleOpenMenu(item.id)}
                         onMouseLeave={handleScheduleClose}
                       >
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xl p-1.5 space-y-0.5">
+                        <div className="bg-[#FFFEFB] dark:bg-[#141E1A] rounded-xl border border-[#E4DDD0] dark:border-[#23332C] shadow-xl p-1.5 space-y-0.5">
                           {item.children.map(sub => {
                             const SubIcon = sub.icon;
                             const isSubActive = active && activeSubTab === sub.id;
@@ -195,22 +195,22 @@ export default function AppShell({
                                 key={sub.id}
                                 type="button"
                                 onClick={() => navigateDirect(item.id, sub.id)}
-                                className={`w-full flex items-start gap-2.5 p-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                                className={`w-full flex items-start gap-2.5 p-2.5 rounded-lg text-left transition-colors cursor-pointer ${
                                   isSubActive
-                                    ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
-                                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80'
+                                    ? 'bg-[#E7F5EE] dark:bg-emerald-950/70 text-[#0F3D2E] dark:text-emerald-300'
+                                    : 'text-[#12261E] dark:text-[#F4F1EA] hover:bg-[#F5F1E8] dark:hover:bg-[#1B2823]'
                                 }`}
                               >
                                 <span className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                                   isSubActive
-                                    ? 'bg-indigo-600 text-white'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                                    ? 'bg-[#0F3D2E] text-[#F8F6F1] dark:bg-emerald-700'
+                                    : 'bg-[#F3EFE6] dark:bg-[#1B2823] text-[#3B4A42] dark:text-[#C9D4CE]'
                                 }`}>
                                   <SubIcon className="w-3.5 h-3.5" />
                                 </span>
                                 <div className="min-w-0">
                                   <div className="text-xs font-bold leading-tight">{sub.label}</div>
-                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                                  <div className="text-[11px] text-[#5C6860] dark:text-[#8FA399] mt-0.5 leading-snug">
                                     {sub.desc}
                                   </div>
                                 </div>
@@ -227,20 +227,31 @@ export default function AppShell({
           </div>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {onOpenCommandPalette && (
-              <button
-                type="button"
-                onClick={onOpenCommandPalette}
-                className="hidden lg:inline-flex items-center gap-2 h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 text-xs transition-colors cursor-pointer"
-                title="Tìm mã hoặc lệnh nhanh (Cmd/Ctrl + K)"
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span>Tìm nhanh...</span>
-                <kbd className="text-[10px] font-mono px-1 py-0.2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                  ⌘K
-                </kbd>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={onOpenCommandPalette}
+                  className="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-[#C6DDD3] hover:text-white hover:bg-[#164D3B] transition-colors cursor-pointer"
+                  title="Tìm mã hoặc lệnh nhanh (Cmd/Ctrl + K)"
+                  aria-label="Tìm nhanh"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenCommandPalette}
+                  className="hidden lg:inline-flex items-center gap-2 h-8 px-2.5 rounded-lg bg-[#164D3B] hover:bg-[#1C5E48] text-[#D7EAE1] border border-[#256B53] text-xs transition-colors cursor-pointer"
+                  title="Tìm mã hoặc lệnh nhanh (Cmd/Ctrl + K)"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span>Tìm nhanh...</span>
+                  <kbd className="text-[10px] font-mono px-1 py-0.2 rounded bg-[#0F3D2E] border border-[#2A785D] text-[#E6F4ED]">
+                    ⌘K
+                  </kbd>
+                </button>
+              </>
             )}
 
             <UserNav
@@ -258,8 +269,8 @@ export default function AppShell({
                 onClick={onTogglePrivacy}
                 className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   privacyMode
-                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-[#B45309] text-[#FFFDF7]'
+                    : 'text-[#C6DDD3] hover:text-white hover:bg-[#164D3B]'
                 }`}
                 title={privacyMode ? 'Đang ẩn số tiền — bấm để hiện lại' : 'Bật chế độ ẩn số tiền (Privacy Mode)'}
                 aria-label="Ẩn hoặc hiện số tiền"
@@ -274,8 +285,8 @@ export default function AppShell({
               onMouseEnter={() => onPrefetchScreen && onPrefetchScreen('settings')}
               className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                 activeScreen === 'settings'
-                  ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-[#195944] text-white ring-1 ring-[#2E7A60]'
+                  : 'text-[#C6DDD3] hover:text-white hover:bg-[#164D3B]'
               }`}
               title="Cài đặt"
               aria-label="Cài đặt"
@@ -286,7 +297,7 @@ export default function AppShell({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-amber-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#C6DDD3] hover:text-amber-300 hover:bg-[#164D3B] transition-colors cursor-pointer"
               title="Đổi giao diện Sáng / Tối"
               aria-label="Đổi giao diện"
             >
@@ -297,7 +308,7 @@ export default function AppShell({
               type="button"
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#C6DDD3] hover:text-white hover:bg-[#164D3B] transition-colors cursor-pointer disabled:opacity-50"
               title="Làm mới dữ liệu"
               aria-label="Làm mới dữ liệu"
             >
@@ -308,13 +319,13 @@ export default function AppShell({
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 flex-1 pb-24 md:pb-10">
+      <main className="max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 pb-24 md:pb-10">
         {children}
       </main>
 
-      {/* MOBILE BOTTOM NAV (4 MÀN HÌNH CHÍNH) */}
+      {/* MOBILE BOTTOM NAV (4 MÀN HÌNH CHÍNH + SAFE AREA) */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 grid grid-cols-4"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFEFB]/95 dark:bg-[#141E1A]/95 backdrop-blur-md border-t border-[#E4DDD0] dark:border-[#23332C] px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1"
         aria-label="Điều hướng di động"
       >
         {NAV_ITEMS.map(item => {
@@ -325,14 +336,14 @@ export default function AppShell({
               key={item.id}
               type="button"
               onClick={() => navigateDirect(item.id, item.children?.[0]?.id || '')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition-colors cursor-pointer ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-[10px] transition-colors cursor-pointer ${
                 active
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'bg-[#E7F5EE] dark:bg-emerald-950/60 text-[#0F3D2E] dark:text-emerald-300 font-bold'
+                  : 'text-[#5C6860] dark:text-[#8FA399] font-semibold'
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span>{item.label}</span>
+              <span className="truncate max-w-full">{item.label}</span>
             </button>
           );
         })}

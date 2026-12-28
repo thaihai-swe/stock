@@ -142,28 +142,28 @@ export default function LedgerPage({
         {/* TAB 3: QUYỀN & CỔ TỨC (SỰ KIỆN QUYỀN TỰ ĐỘNG + SỔ CỔ TỨC THỦ CÔNG) */}
         {subTab === 'rights' && (
           <div className="space-y-4">
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">
+            <div className="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-[#EFECE3] dark:bg-[#18241F] border border-[#E4DDD0] dark:border-[#23332C] text-xs font-bold w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setRightsMode('corporate_actions')}
-                className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all cursor-pointer text-center ${
                   rightsMode === 'corporate_actions'
-                    ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-[#0F3D2E] text-[#F8F6F1] dark:bg-emerald-700 dark:text-white shadow-2xs'
+                    : 'text-[#526158] dark:text-[#8FA399]'
                 }`}
               >
-                Sự Kiện Quyền Tự Động ({corporateActions.length})
+                Sự Kiện Quyền ({corporateActions.length})
               </button>
               <button
                 type="button"
                 onClick={() => setRightsMode('manual_dividends')}
-                className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all cursor-pointer text-center ${
                   rightsMode === 'manual_dividends'
-                    ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-[#0F3D2E] text-[#F8F6F1] dark:bg-emerald-700 dark:text-white shadow-2xs'
+                    : 'text-[#526158] dark:text-[#8FA399]'
                 }`}
               >
-                Sổ Cổ Tức Thủ Công ({dividends.length})
+                Cổ Tức Thủ Công ({dividends.length})
               </button>
             </div>
 

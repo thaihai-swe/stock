@@ -1,56 +1,78 @@
-import React, { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Check, Plus, Tag, X } from 'lucide-react';
 
-/**
- * TagSelector - Unified Strategy / Reason Tag Selector Component
- *
- * Chuẩn hóa bộ chọn thẻ chiến lược (Mua) & lý do (Bán):
- * - Hỗ trợ danh sách thẻ gợi ý có sẵn (tags)
- * - Tự do nhập thẻ mới tùy chỉnh (customTag) với phím Enter hoặc nút bấm
- * - Tùy biến chủ đề màu sắc: 'emerald' (Mua), 'rose' (Bán), 'indigo', 'amber'
- * - Nút hủy chọn nhanh (Clear)
- */
+const THEME_MAP = {
+  emerald: {
+    activeTag: 'bg-[#0F3D2E] text-[#F8F6F1] border-[#0F3D2E] dark:bg-emerald-700 dark:border-emerald-700',
+    hint: 'text-emerald-700 dark:text-emerald-400',
+    focusRing: 'focus:ring-emerald-700/40',
+  },
+  rose: {
+    activeTag: 'bg-[#BE123C] text-[#FFF5F6] border-[#BE123C]',
+    hint: 'text-rose-600 dark:text-rose-400',
+    focusRing: 'focus:ring-rose-500/40',
+  },
+  indigo: {
+    activeTag: 'bg-[#0F3D2E] text-[#F8F6F1] border-[#0F3D2E] dark:bg-emerald-700 dark:border-emerald-700',
+    hint: 'text-[#0F3D2E] dark:text-emerald-400',
+    focusRing: 'focus:ring-emerald-700/40',
+  },
+  amber: {
+    activeTag: 'bg-[#B45309] text-[#FFFDF7] border-[#B45309]',
+    hint: 'text-amber-700 dark:text-amber-400',
+    focusRing: 'focus:ring-amber-600/40',
+  },
+};
+
+function normalizeTagItem(item) {
+  if (typeof item === 'string') {
+    return { key: item, value: item, display: item, title: undefined };
+  }
+  if (item && typeof item === 'object') {
+    const val = item.label || item.shortLabel || item.id || '';
+    return {
+      key: item.id || val,
+      value: val,
+      display: item.shortLabel || item.label || item.id || '',
+      title: item.desc || item.label || undefined,
+    };
+  }
+  return null;
+}
+
 export default function TagSelector({
   tags = [],
   selectedTag = '',
   onSelect,
   onClear,
-  label = '🏷️ Chiến Lược / Lý Do',
+  label = 'Chiến Lược / Lý Do',
   labelHint = '(Chọn 1 thẻ)',
   placeholder = 'Nhập thẻ tùy chỉnh...',
   colorTheme = 'emerald',
   className = '',
 }) {
   const [customTagInput, setCustomTagInput] = useState('');
+  const themeStyles = THEME_MAP[colorTheme] || THEME_MAP.emerald;
 
-  // Bản đồ chủ đề màu sắc cho trạng thái được chọn (Active)
-  const themeStyles = {
-    emerald: {
-      activeTag: 'bg-emerald-600 text-white border-emerald-600 shadow-2xs ring-2 ring-emerald-500/20',
-      hint: 'text-emerald-600 dark:text-emerald-400',
-      focusRing: 'focus:ring-emerald-500',
-    },
-    rose: {
-      activeTag: 'bg-rose-600 text-white border-rose-600 shadow-2xs ring-2 ring-rose-500/20',
-      hint: 'text-rose-600 dark:text-rose-400',
-      focusRing: 'focus:ring-rose-500',
-    },
-    indigo: {
-      activeTag: 'bg-indigo-600 text-white border-indigo-600 shadow-2xs ring-2 ring-indigo-500/20',
-      hint: 'text-indigo-600 dark:text-indigo-400',
-      focusRing: 'focus:ring-indigo-500',
-    },
-    amber: {
-      activeTag: 'bg-amber-600 text-white border-amber-600 shadow-2xs ring-2 ring-amber-500/20',
-      hint: 'text-amber-600 dark:text-amber-400',
-      focusRing: 'focus:ring-amber-500',
-    },
-  }[colorTheme] || themeStyles.emerald;
+  const normalizedTags = useMemo(() => {
+    const raw = Array.isArray(tags) ? tags : (tags && typeof tags === 'object' ? Object.values(tags) : []);
+    return raw.map(normalizeTagItem).filter(t => t && t.value);
+  }, [tags]);
 
-  const handleSelect = (t) => {
-    if (selectedTag === t) {
-      onClear?.() || onSelect?.('');
-    } else {
-      onSelect?.(t);
+  const normalizedSelected = typeof selectedTag === 'object' && selectedTag !== null
+    ? (selectedTag.label || selectedTag.shortLabel || selectedTag.id || '')
+    : String(selectedTag || '');
+
+  const isSelectedInList = normalizedTags.some(
+    t => t.value === normalizedSelected || t.display === normalizedSelected || t.key === normalizedSelected
+  );
+
+  const handleSelect = (val) => {
+    if (normalizedSelected === val) {
+      if (onClear) onClear();
+      else if (onSelect) onSelect('');
+    } else if (onSelect) {
+      onSelect(val);
     }
   };
 
@@ -58,67 +80,69 @@ export default function TagSelector({
     e?.preventDefault();
     const trimmed = customTagInput.trim();
     if (!trimmed) return;
-    onSelect?.(trimmed);
+    if (onSelect) onSelect(trimmed);
     setCustomTagInput('');
   };
 
   return (
     <div className={`space-y-2 ${className}`}>
-      {/* Label Header */}
-      <div className="flex items-center justify-between">
-        <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
-          {label} {labelHint && <span className={`text-[11px] font-semibold ${themeStyles.hint}`}>{labelHint}</span>}
+      <div className="flex items-center justify-between gap-2">
+        <label className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3B4A42] dark:text-[#C9D4CE]">
+          <Tag className="w-3.5 h-3.5 shrink-0 opacity-75" />
+          <span>{label}</span>
+          {labelHint && <span className={`text-[11px] font-semibold normal-case ${themeStyles.hint}`}>{labelHint}</span>}
         </label>
-        {selectedTag && (
+        {normalizedSelected && (
           <button
             type="button"
-            onClick={() => onClear?.() || onSelect?.('')}
-            className="text-[11px] text-rose-500 hover:text-rose-600 font-bold transition-colors cursor-pointer"
+            onClick={() => (onClear ? onClear() : onSelect?.(''))}
+            className="inline-flex items-center gap-0.5 text-[11px] text-rose-600 hover:text-rose-700 dark:text-rose-400 font-bold transition-colors cursor-pointer"
           >
-            ✕ Bỏ chọn
+            <X className="w-3 h-3" />
+            <span>Bỏ chọn</span>
           </button>
         )}
       </div>
 
-      {/* Danh sách Thẻ Gợi Ý */}
       <div className="flex flex-wrap gap-1.5">
-        {tags.map((t) => {
-          const isSelected = selectedTag === t;
+        {normalizedTags.map((t) => {
+          const isSelected = normalizedSelected === t.value || normalizedSelected === t.display;
           return (
             <button
               type="button"
-              key={t}
-              onClick={() => handleSelect(t)}
-              className={`text-xs px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer border ${
+              key={t.key}
+              title={t.title}
+              onClick={() => handleSelect(t.value)}
+              className={`inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer border ${
                 isSelected
                   ? themeStyles.activeTag
-                  : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200/80 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700'
+                  : 'bg-[#F3EFE6] dark:bg-[#1B2823] text-[#3B4A42] dark:text-[#C9D4CE] border-[#E4DDD0] dark:border-[#2A3D35] hover:bg-[#E7E0D2] dark:hover:bg-[#23332C]'
               }`}
             >
-              {isSelected ? '✓ ' : ''}{t}
+              {isSelected && <Check className="w-3 h-3 shrink-0" />}
+              <span>{t.display}</span>
             </button>
           );
         })}
 
-        {/* Hiển thị thẻ tùy chỉnh nếu đang chọn và không nằm trong tags gợi ý */}
-        {selectedTag && !tags.includes(selectedTag) && (
+        {normalizedSelected && !isSelectedInList && (
           <button
             type="button"
-            onClick={() => onClear?.() || onSelect?.('')}
-            className={`text-xs px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${themeStyles.activeTag}`}
+            onClick={() => (onClear ? onClear() : onSelect?.(''))}
+            className={`inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg font-bold border cursor-pointer ${themeStyles.activeTag}`}
           >
-            ✓ {selectedTag}
+            <Check className="w-3 h-3 shrink-0" />
+            <span>{normalizedSelected}</span>
           </button>
         )}
       </div>
 
-      {/* Input Nhập Thẻ Tự Do */}
       <div className="flex gap-2 pt-1">
         <input
           value={customTagInput}
           onChange={(e) => setCustomTagInput(e.target.value)}
           placeholder={placeholder}
-          className={`flex-1 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-gray-900 dark:text-slate-100 placeholder-gray-400 focus:outline-none focus:ring-2 ${themeStyles.focusRing} transition-all`}
+          className={`flex-1 bg-[#F8F6F1] dark:bg-[#18241F] border border-[#E4DDD0] dark:border-[#23332C] rounded-lg px-3 py-2 text-xs text-[#12261E] dark:text-[#F4F1EA] placeholder:text-[#7C8880] focus:outline-none focus:ring-2 ${themeStyles.focusRing} transition-all`}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
@@ -129,9 +153,10 @@ export default function TagSelector({
         <button
           type="button"
           onClick={handleAddCustom}
-          className="text-xs bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold border border-gray-200 dark:border-slate-700 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs bg-[#F3EFE6] dark:bg-[#1B2823] hover:bg-[#E7E0D2] dark:hover:bg-[#23332C] text-[#12261E] dark:text-[#F4F1EA] px-3 py-2 rounded-lg font-bold border border-[#E4DDD0] dark:border-[#2A3D35] transition-colors cursor-pointer"
         >
-          + Thêm
+          <Plus className="w-3.5 h-3.5" />
+          <span>Thêm</span>
         </button>
       </div>
     </div>

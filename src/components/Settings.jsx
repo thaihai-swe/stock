@@ -448,7 +448,7 @@ export default function Settings({ data, currentUser, onSuccess }) {
                 <span className="text-xs text-gray-400 font-mono">{isLogOpen ? 'Thu gọn ▲' : 'Xem chi tiết ▼'}</span>
               </div>
               {isLogOpen && (
-                <div className="p-4 max-h-96 overflow-y-auto font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-gray-300 border-t border-gray-800 selection:bg-indigo-500 selection:text-white">
+                <div className="p-4 max-h-96 overflow-y-auto font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-emerald-50 border-t border-emerald-950 selection:bg-emerald-700 selection:text-white">
                   {syncLogOutput}
                 </div>
               )}

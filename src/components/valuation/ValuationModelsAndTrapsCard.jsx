@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   AlertTriangle,
   Calculator,
@@ -48,19 +48,19 @@ export default function ValuationModelsAndTrapsCard({ valuation = {}, currentPri
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {models.map(m => {
+                {models.map((m, idx) => {
                   const price = Number(m.targetPrice || m.value || 0);
                   const diff = m.diffPercent != null
                     ? Number(m.diffPercent)
                     : (currentPrice > 0 && price > 0 ? ((price - currentPrice) / currentPrice) * 100 : null);
-                  const isExpanded = expandedId === m.id;
+                  const rowKey = m.id || m.cleanName || m.name || `model-${idx}`;
+                  const isExpanded = expandedId === rowKey;
                   const weightPct = m.weight != null ? (Number(m.weight) * 100).toFixed(0) : '—';
 
                   return (
-                    <>
+                    <Fragment key={rowKey}>
                       <tr
-                        key={m.id}
-                        onClick={() => setExpandedId(isExpanded ? null : m.id)}
+                        onClick={() => setExpandedId(isExpanded ? null : rowKey)}
                         className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors cursor-pointer ${
                           m.isOutlier ? 'opacity-60' : ''
                         }`}
@@ -117,7 +117,7 @@ export default function ValuationModelsAndTrapsCard({ valuation = {}, currentPri
                           </td>
                         </tr>
                       )}
-                    </>
+                    </Fragment>
                   );
                 })}
               </tbody>

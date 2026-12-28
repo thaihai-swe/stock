@@ -141,7 +141,7 @@ export const STRATEGY_NARRATIVES = STRATEGY_CONFIG.narrativeTemplates || STRATEG
 export const VALUATION_NARRATIVES = DEFAULT_CONSTANTS.valuationNarrativesAndPresets || {};
 
 const DEFAULT_SEVEN_PRICE_ZONES = [
-  { id: 'deep_value', label: 'Deep Value', sub: '< 0.75x', color: 'from-purple-600 to-indigo-600', text: 'text-purple-400', bg: 'bg-purple-950/40 border-purple-800' },
+  { id: 'deep_value', label: 'Deep Value', sub: '< 0.75x', color: 'from-emerald-800 to-emerald-600', text: 'text-emerald-700 dark:text-emerald-300', bg: 'bg-emerald-950/40 border-emerald-800' },
   { id: 'safe_buy', label: 'Mua An Toàn', sub: '0.75 - 0.85x', color: 'from-emerald-600 to-teal-600', text: 'text-emerald-400', bg: 'bg-emerald-950/40 border-emerald-800' },
   { id: 'accumulate', label: 'Tích Luỹ', sub: '0.85 - 0.95x', color: 'from-teal-600 to-cyan-600', text: 'text-teal-400', bg: 'bg-teal-950/40 border-teal-800' },
   { id: 'fair_range', label: 'Hợp Lý', sub: '0.95 - 1.10x', color: 'from-blue-600 to-slate-600', text: 'text-blue-400', bg: 'bg-blue-950/40 border-blue-800' },

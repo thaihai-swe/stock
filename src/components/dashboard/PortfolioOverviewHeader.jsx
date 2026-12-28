@@ -213,7 +213,7 @@ export default function PortfolioOverviewHeader({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
             title="Chỉnh sửa số dư tiền mặt khả dụng (hoặc dư nợ margin âm)"
           >
-            <Pencil className="w-3.5 h-3.5 text-indigo-500" />
+            <Pencil className="w-3.5 h-3.5 text-[#0F3D2E] dark:text-emerald-400" />
             <span>Sửa tiền mặt</span>
           </button>
 
@@ -222,10 +222,10 @@ export default function PortfolioOverviewHeader({
               type="button"
               onClick={onRefreshPrices}
               disabled={isRefreshingPrices}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFEFB] dark:bg-[#141E1A] hover:bg-[#F3EFE6] dark:hover:bg-[#1B2823] text-[#12261E] dark:text-[#F4F1EA] border border-[#E4DDD0] dark:border-[#23332C] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
               title="Cập nhật thị giá khớp lệnh mới nhất"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingPrices ? 'animate-spin text-indigo-500' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingPrices ? 'animate-spin text-[#0F3D2E] dark:text-emerald-400' : ''}`} />
               <span className="hidden sm:inline">Cập nhật giá</span>
             </button>
           )}
@@ -233,7 +233,7 @@ export default function PortfolioOverviewHeader({
           <button
             type="button"
             onClick={() => onOpenTrade('buy')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F3D2E] hover:bg-[#195944] text-[#F8F6F1] text-xs font-bold transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Mua vào</span>
@@ -242,7 +242,7 @@ export default function PortfolioOverviewHeader({
           <button
             type="button"
             onClick={() => onOpenTrade('sell')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#BE123C] hover:bg-[#9F1239] text-[#FFF5F6] text-xs font-bold transition-colors cursor-pointer"
           >
             <ArrowUpRight className="w-3.5 h-3.5" />
             <span>Bán ra</span>
@@ -288,7 +288,7 @@ export default function PortfolioOverviewHeader({
             deltaTone={cashBalance < 0 ? 'negative' : summary.cashPct >= 10 ? 'info' : 'warning'}
             subtext={cashBalance < 0 ? 'Đang sử dụng Margin (âm tiền mặt)' : 'Bấm để điều chỉnh số dư tiền mặt'}
             icon={Pencil}
-            className="group-hover:border-indigo-400 dark:group-hover:border-indigo-600 transition-colors"
+            className="group-hover:border-[#0F3D2E] dark:group-hover:border-emerald-500 transition-colors"
           />
         </div>
       </div>

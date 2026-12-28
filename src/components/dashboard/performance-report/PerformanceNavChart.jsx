@@ -67,11 +67,11 @@ export default function PerformanceNavChart({ navSeries = [], benchLabel = 'VN-I
         </div>
         <div className="flex items-center gap-4 text-xs shrink-0">
           <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
-            <span className="w-3 h-0.5 inline-block rounded bg-indigo-600 dark:bg-indigo-400" />
+            <span className="w-3 h-0.5 inline-block bg-[#0F3D2E] dark:bg-emerald-400" />
             Danh mục của bạn
           </span>
           <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-            <span className="w-3 h-0.5 inline-block rounded border-t-2 border-dashed border-amber-500" />
+            <span className="w-3 h-0.5 inline-block border-t-2 border-dashed border-amber-600" />
             {benchLabel}
           </span>
         </div>

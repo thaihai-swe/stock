@@ -27,7 +27,7 @@ export default function BenchmarkComparisonV2Chart({
   marketPrices = {},
   fundamentalsMap = {},
 }) {
-  const [timeframe, setTimeframe] = useState(TIMEFRAME_IDS['1Y']);
+  const [timeframe, setTimeframe] = useState(TIMEFRAME_IDS.ONE_YEAR);
   const [activeBenchmark, setActiveBenchmark] = useState('VNINDEX');
   const [showVn30Line, setShowVn30Line] = useState(true);
   const [vnindexCandles, setVnindexCandles] = useState(null);

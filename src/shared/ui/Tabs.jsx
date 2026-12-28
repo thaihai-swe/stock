@@ -1,7 +1,7 @@
 export default function Tabs({ items = [], activeId, onChange, className = '' }) {
   return (
     <div
-      className={`inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto max-w-full ${className}`}
+      className={`flex sm:inline-flex items-center gap-1 p-1 rounded-xl bg-[#EFECE3] dark:bg-[#18241F] border border-[#E4DDD0] dark:border-[#23332C] overflow-x-auto no-scrollbar w-full sm:w-auto max-w-full ${className}`}
       role="tablist"
     >
       {items.map(item => {
@@ -14,20 +14,20 @@ export default function Tabs({ items = [], activeId, onChange, className = '' })
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer ${
               active
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-[#0F3D2E] text-[#F8F6F1] dark:bg-emerald-700 dark:text-white shadow-2xs'
+                : 'text-[#526158] dark:text-[#8FA399] hover:text-[#12261E] dark:hover:text-[#F4F1EA]'
             }`}
           >
             {Icon && <Icon className="w-3.5 h-3.5 shrink-0" />}
             <span>{item.label}</span>
             {item.count !== undefined && (
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                className={`text-[10px] px-1.5 py-0.2 rounded-md font-bold ${
                   active
-                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
-                    : 'bg-slate-200/70 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#E4DDD0] text-[#3B4A42] dark:bg-[#23332C] dark:text-[#C9D4CE]'
                 }`}
               >
                 {item.count}
