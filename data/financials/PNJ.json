@@ -2,14 +2,14 @@
   "_meta": {
     "symbol": "PNJ",
     "companyName": "Phu Nhuan Jewelry JSC",
-    "updatedAt": "2026-12-26T09:38:10Z",
+    "updatedAt": "2026-12-28T21:18:06Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
     "exchange": "HOSE"
   },
   "valuationMultiples": {
-    "grahamNumber": 48407,
+    "grahamNumber": 48192,
     "ddmTarget": null,
     "peTarget": 13634,
     "pbTarget": 15198,
@@ -17,9 +17,9 @@
     "pcfFairPrice": null,
     "psFairPrice": 91029,
     "consensusFairValue": 14807,
-    "marginOfSafety": 18.6,
-    "upside": 22.9,
-    "consensusDiffPercent": 22.9,
+    "marginOfSafety": 24.0,
+    "upside": 31.6,
+    "consensusDiffPercent": 31.6,
     "valuationRating": "🟡 HOLD",
     "valuationRatingText": "Thiếu độ phủ mô hình hoặc phân tán cao",
     "valuationRatingBadge": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
@@ -30,17 +30,17 @@
         "name": "Benjamin Graham",
         "fullName": "1. Benjamin Graham",
         "cleanName": "Benjamin Graham",
-        "value": 48407,
-        "targetPrice": 48407,
-        "diffPercent": 301.7,
+        "value": 48192,
+        "targetPrice": 48192,
+        "diffPercent": 328.4,
         "weight": 0.08,
         "baseWeight": 0.08,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": true,
-        "outlierGapPct": 218.5,
+        "outlierGapPct": 217.1,
         "formula": "EPS × (PE_base + hs × g) × (Hằng số_VN / y)",
-        "formulaDetail": "V = 4,195 × (3.2x + 0.8 × 12.0%) × (4.49% / 5.0%) | Bội số=12.85x, Tỷ số LS=0.898",
+        "formulaDetail": "V = 4,195 × (3.2x + 0.8 × 12.0%) × (4.47% / 5.0%) | Bội số=12.85x, Tỷ số LS=0.894",
         "parameters": {
           "eps": 4195.0,
           "epsAvg": 4025,
@@ -48,9 +48,9 @@
           "peMedian": 3.25,
           "hs": 0.8,
           "gCagr": 12.0,
-          "constantVn": 4.49,
+          "constantVn": 4.47,
           "yVn": 5.0,
-          "vn10yYield": 4.49
+          "vn10yYield": 4.47
         },
         "statusNote": "Phù hợp"
       },
@@ -61,7 +61,7 @@
         "cleanName": "P/E Chuẩn Hóa",
         "value": 13634,
         "targetPrice": 13634,
-        "diffPercent": 13.1,
+        "diffPercent": 21.2,
         "weight": 0.15,
         "baseWeight": 0.15,
         "suitability": 1.0,
@@ -87,7 +87,7 @@
         "cleanName": "P/B Ngành & Gordon",
         "value": 15198,
         "targetPrice": 15198,
-        "diffPercent": 26.1,
+        "diffPercent": 35.1,
         "weight": 0.15,
         "baseWeight": 0.15,
         "suitability": 1.0,
@@ -247,7 +247,7 @@
         "cleanName": "Book NAV / P/B Chuẩn Hóa",
         "value": 15198,
         "targetPrice": 15198,
-        "diffPercent": 26.1,
+        "diffPercent": 35.1,
         "weight": 0.06,
         "baseWeight": 0.07,
         "suitability": 0.85,
@@ -271,7 +271,7 @@
         "cleanName": "EV/EBITDA & EV/Sales",
         "value": 55208,
         "targetPrice": 55208,
-        "diffPercent": 358.2,
+        "diffPercent": 390.7,
         "weight": 0.07,
         "baseWeight": 0.07,
         "suitability": 1.0,
@@ -373,8 +373,8 @@
       }
     },
     "threeLayerDecision": {
-      "compositeScore": 5.2,
-      "valuationLayerScore": 7.7,
+      "compositeScore": 5.7,
+      "valuationLayerScore": 8.8,
       "qualityLayerScore": 1.5,
       "timingLayerScore": 6.5,
       "roeCoeSpread": -18.3,
@@ -399,7 +399,7 @@
         "p50": 3.25,
         "p75": 3.34,
         "mean": 3.06,
-        "current": 2.87,
+        "current": 2.68,
         "yearsUsed": 4
       },
       "pbBand": {
@@ -407,7 +407,7 @@
         "p50": 0.59,
         "p75": 0.66,
         "mean": 0.59,
-        "current": 0.47,
+        "current": 0.44,
         "yearsUsed": 4
       },
       "priceBands": {
@@ -454,9 +454,9 @@
           "key": "pe",
           "label": "Hệ số P/E",
           "unit": "x",
-          "current": 2.87,
+          "current": 2.68,
           "sma5y": 3.06,
-          "deltaPct": -6.1,
+          "deltaPct": -12.3,
           "status": "Ổn định",
           "badgeColor": "text-gray-400",
           "invertLogic": true
@@ -465,9 +465,9 @@
           "key": "pb",
           "label": "Hệ số P/B",
           "unit": "x",
-          "current": 0.46,
+          "current": 0.43,
           "sma5y": 0.59,
-          "deltaPct": -22.4,
+          "deltaPct": -27.4,
           "status": "Cải thiện rõ rệt",
           "badgeColor": "text-emerald-500 font-semibold",
           "invertLogic": true
@@ -606,24 +606,15 @@
         }
       ]
     },
-    "impliedFcfYieldPrice": null,
-    "aiConvergence": {
-      "convergenceHeadline": "Hội Tụ Định Giá PNJ: Giá Trị Hợp Lý 14,807 đ",
-      "divergenceExplanation": "Các mô hình định giá chiết khấu dòng tiền (DCF, FCFE) và bội số thị trường (P/E, P/B) có sự phân hóa phản ánh chu kỳ tái đầu tư vốn CapEx của doanh nghiệp.",
-      "sensitivityStory": "Khi chi phí vốn WACC biến động ±1.5%, giá trị nội tại dao động trong biên độ an toàn, bảo vệ vị thế nhà đầu tư.",
-      "preferredModelRecommendation": "Ưu tiên mô hình P/E trung vị chu kỳ kết hợp DCF 3 kịch bản.",
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
+    "impliedFcfYieldPrice": null
   },
   "financialRatios": {
     "valuation": {
-      "pe": 2.87,
-      "pb": 0.46,
-      "ps": 0.18,
+      "pe": 2.68,
+      "pb": 0.43,
+      "ps": 0.16,
       "pCf": -0.5,
-      "evEbitda": -10.0,
+      "evEbitda": -9.6,
       "dividendYield": 0.0
     },
     "profitability": {
@@ -710,15 +701,6 @@
       "value": null,
       "source": "Vietstock",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMWhoVGtCRnloWFBMLUNTYUFhMGtQaF9pZGJEalVpMmtqWnpLbDllWEdFV2Z0b1ZKSnVlejhpM0VKbG00aXh2OEppTFQzODJScDVNaVIxVllZMWVQYi1RMlNWb2VtSXg1M1B3OFprSVpvNnVqQzJzZU1GdkRhZl9pT3gxVVZJN2hOVlV4VjQ5eXpfUTNPdWFqVHR5WVhPNlVtMVlVWlBzc3VSWVhNa3dsTDN1eDZITENqemkyUnZvYjBDM1FRNnJfcVB3?oc=5"
-    },
-    {
-      "date": "2026-10-21",
-      "type": "Phát hành / Tăng vốn",
-      "content": "PNJ trình cổ đông phát hành riêng lẻ 550 triệu cổ phiếu, nhu cầu vốn 8.000 tỷ đồng",
-      "ratio": "—",
-      "value": null,
-      "source": "Baodautu.vn",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeVZ2NFl0TWwyN2V5am1RbHc2TkRQTmpsZzFrS3gwWmxiU2JGYkdMWnNhWENkZGdwbXB3TkRtTE4wVnNnRE1jM0UwZEdHZXNnSmI0b3JDSG1QeFVhT3J0Y0RfR05wZmlhT2JyNzFEWGNya0U5TUgwdTE3Nl8xaEpCVXpZWGxIRGNqOTZ0SmctRTFkNGNObDRrRjdpTWsyclFLLUZ6clVmcVNWalJkR0pYVkhIRQ?oc=5"
     }
   ],
   "shareholders": [
@@ -1342,7 +1324,7 @@
     "sharpeRatio": 0.8,
     "sortinoRatio": 1.14,
     "beta": 1.0,
-    "riskFreeRate": 4.49,
+    "riskFreeRate": 4.47,
     "ratings": {
       "volatility": "Cao",
       "drawdown": "Trung bình",
@@ -1432,155 +1414,171 @@
         {
           "index": 0,
           "priceLow": 11050,
-          "priceHigh": 12250,
-          "priceMid": 11650,
-          "volume": 77761300.0,
-          "volumePercent": 11.3
+          "priceHigh": 12110,
+          "priceMid": 11580,
+          "volume": 71956300.0,
+          "volumePercent": 11.6
         },
         {
           "index": 1,
-          "priceLow": 12250,
-          "priceHigh": 13450,
-          "priceMid": 12850,
-          "volume": 73602000.0,
-          "volumePercent": 10.7
+          "priceLow": 12110,
+          "priceHigh": 13170,
+          "priceMid": 12640,
+          "volume": 79042300.0,
+          "volumePercent": 12.7
         },
         {
           "index": 2,
-          "priceLow": 13450,
-          "priceHigh": 14650,
-          "priceMid": 14050,
-          "volume": 95436200.0,
-          "volumePercent": 13.8
+          "priceLow": 13170,
+          "priceHigh": 14230,
+          "priceMid": 13700,
+          "volume": 66225100.0,
+          "volumePercent": 10.6
         },
         {
           "index": 3,
-          "priceLow": 14650,
-          "priceHigh": 15850,
-          "priceMid": 15250,
-          "volume": 104581600.0,
-          "volumePercent": 15.2
+          "priceLow": 14230,
+          "priceHigh": 15290,
+          "priceMid": 14760,
+          "volume": 124420700.0,
+          "volumePercent": 20.0
         },
         {
           "index": 4,
-          "priceLow": 15850,
-          "priceHigh": 17050,
-          "priceMid": 16450,
-          "volume": 11909200.0,
-          "volumePercent": 1.7
+          "priceLow": 15290,
+          "priceHigh": 16350,
+          "priceMid": 15820,
+          "volume": 30365100.0,
+          "volumePercent": 4.9
         },
         {
           "index": 5,
-          "priceLow": 17050,
-          "priceHigh": 18250,
-          "priceMid": 17650,
-          "volume": 68309400.0,
-          "volumePercent": 9.9
+          "priceLow": 16350,
+          "priceHigh": 17410,
+          "priceMid": 16880,
+          "volume": 10535200.0,
+          "volumePercent": 1.7
         },
         {
           "index": 6,
-          "priceLow": 18250,
-          "priceHigh": 19450,
-          "priceMid": 18850,
-          "volume": 130991900.0,
-          "volumePercent": 19.0
+          "priceLow": 17410,
+          "priceHigh": 18470,
+          "priceMid": 17940,
+          "volume": 79501400.0,
+          "volumePercent": 12.8
         },
         {
           "index": 7,
-          "priceLow": 19450,
-          "priceHigh": 20650,
-          "priceMid": 20050,
-          "volume": 39769300.0,
-          "volumePercent": 5.8
+          "priceLow": 18470,
+          "priceHigh": 19530,
+          "priceMid": 19000,
+          "volume": 116411500.0,
+          "volumePercent": 18.7
         },
         {
           "index": 8,
-          "priceLow": 20650,
-          "priceHigh": 21850,
-          "priceMid": 21250,
-          "volume": 10991700.0,
-          "volumePercent": 1.6
+          "priceLow": 19530,
+          "priceHigh": 20590,
+          "priceMid": 20060,
+          "volume": 32622500.0,
+          "volumePercent": 5.2
         },
         {
           "index": 9,
-          "priceLow": 21850,
-          "priceHigh": 23050,
-          "priceMid": 22450,
-          "volume": 76068800.0,
-          "volumePercent": 11.0
+          "priceLow": 20590,
+          "priceHigh": 21650,
+          "priceMid": 21120,
+          "volume": 10991700.0,
+          "volumePercent": 1.8
         }
       ],
       "poc": {
-        "index": 6,
-        "priceLow": 18250,
-        "priceHigh": 19450,
-        "priceMid": 18850,
-        "volume": 130991900.0,
-        "volumePercent": 19.0
+        "index": 3,
+        "priceLow": 14230,
+        "priceHigh": 15290,
+        "priceMid": 14760,
+        "volume": 124420700.0,
+        "volumePercent": 20.0
       },
       "hvn": [
         {
-          "index": 2,
-          "priceLow": 13450,
-          "priceHigh": 14650,
-          "priceMid": 14050,
-          "volume": 95436200.0,
-          "volumePercent": 13.8
+          "index": 1,
+          "priceLow": 12110,
+          "priceHigh": 13170,
+          "priceMid": 12640,
+          "volume": 79042300.0,
+          "volumePercent": 12.7
         },
         {
           "index": 3,
-          "priceLow": 14650,
-          "priceHigh": 15850,
-          "priceMid": 15250,
-          "volume": 104581600.0,
-          "volumePercent": 15.2
+          "priceLow": 14230,
+          "priceHigh": 15290,
+          "priceMid": 14760,
+          "volume": 124420700.0,
+          "volumePercent": 20.0
         },
         {
           "index": 6,
-          "priceLow": 18250,
-          "priceHigh": 19450,
-          "priceMid": 18850,
-          "volume": 130991900.0,
-          "volumePercent": 19.0
+          "priceLow": 17410,
+          "priceHigh": 18470,
+          "priceMid": 17940,
+          "volume": 79501400.0,
+          "volumePercent": 12.8
+        },
+        {
+          "index": 7,
+          "priceLow": 18470,
+          "priceHigh": 19530,
+          "priceMid": 19000,
+          "volume": 116411500.0,
+          "volumePercent": 18.7
         }
       ],
       "lvn": [
         {
           "index": 4,
-          "priceLow": 15850,
-          "priceHigh": 17050,
-          "priceMid": 16450,
-          "volume": 11909200.0,
+          "priceLow": 15290,
+          "priceHigh": 16350,
+          "priceMid": 15820,
+          "volume": 30365100.0,
+          "volumePercent": 4.9
+        },
+        {
+          "index": 5,
+          "priceLow": 16350,
+          "priceHigh": 17410,
+          "priceMid": 16880,
+          "volume": 10535200.0,
           "volumePercent": 1.7
         },
         {
-          "index": 7,
-          "priceLow": 19450,
-          "priceHigh": 20650,
-          "priceMid": 20050,
-          "volume": 39769300.0,
-          "volumePercent": 5.8
+          "index": 8,
+          "priceLow": 19530,
+          "priceHigh": 20590,
+          "priceMid": 20060,
+          "volume": 32622500.0,
+          "volumePercent": 5.2
         },
         {
-          "index": 8,
-          "priceLow": 20650,
-          "priceHigh": 21850,
-          "priceMid": 21250,
+          "index": 9,
+          "priceLow": 20590,
+          "priceHigh": 21650,
+          "priceMid": 21120,
           "volume": 10991700.0,
-          "volumePercent": 1.6
+          "volumePercent": 1.8
         }
       ],
       "priceRange": {
         "min": 11050,
-        "max": 23050
+        "max": 21650
       },
-      "totalVolume": 689421400
+      "totalVolume": 622071800
     },
     "moneyFlow": {
-      "vpci": 1.03,
+      "vpci": 1.01,
       "vpciStatus": "NORMAL",
-      "cmf": 0.088,
-      "cmfStatus": "ACCUMULATION",
+      "cmf": 0.017,
+      "cmfStatus": "BALANCED",
       "obvTrend": "BULLISH_FLOW"
     },
     "wyckoffEffort": {
@@ -1588,7 +1586,7 @@
       "recentSignals": [
         {
           "date": "2026-12-16",
-          "volumeRatio": 1.72,
+          "volumeRatio": 1.7,
           "rangeRatio": 0.65,
           "type": "ABSORPTION_OR_DISTRIBUTION",
           "desc": "Phiên 2026-12-16: Khối lượng tăng 1.7x nhưng biên độ giá co hẹp (Nỗ lực hấp thụ theo Wyckoff)."
@@ -1597,7 +1595,7 @@
       "state": "ABSORPTION_PHASE"
     },
     "tailRisk": {
-      "skewness": 0.36,
+      "skewness": 0.35,
       "kurtosis": -0.68,
       "var95": 6.92,
       "var99": 6.96,
@@ -1617,20 +1615,76 @@
     "items": [
       {
         "id": "news-PNJ-1",
-        "title": "Top 10 cổ phiếu tăng/giảm mạnh nhất tuần: Cặp đôi ngân hàng KLB-BAB hút lực mua",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-25.",
-        "category": "analyst",
-        "categoryLabel": "Phân Tích CTCK",
-        "date": "2026-12-25",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQV1ZBdFgxTmhOUHB3el9ueURiejNUVEFkSi1iTkU5dml3aVBtcGRMd0lnNzQtYmRobXEwS1Q5MjhkWWZDUFVtbU9OYS1iNUFmMm8xMVo3N3daT2xBN2dBRlpTMy12YWVEMlp6eUM3WHFXWEp0amJQaXNPNXJJMWdvZ0h4UjNnUDJVYS03LS1WeWlCNUlWLTF6UWxNM21PYm9LbzhxdDNiUkZQVzVXby10YlhVdEU2cmVMR3BWRTZUdTNQVmkwYVHSAcIBQVVfeXFMTXRzdTA5anZKTE1laE9zVk9fSXA3c1RJM25sYkRNNWotZXZ1TjRVWjdZeWZmZGtKcEhhX3pQZWJmRTdYdWRsYS1BVklOQUY4TnlFcjVBV3JlQ2Z1clExclc3TlhrSzFUdUtiOFA0VGN1cW5GWkNmMzBRYzdHQXdpTURfbjVlLTV4Z2MzVWpZYjJCS0xBSlFCaWI1aUtIUUZDRkJaQWhiZHBUcl90Ymo1WFhIME9nZ2w2T0lSMTBMRUpkMkE?oc=5",
+        "title": "PNJ giảm sàn",
+        "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1WSFpVc3psYlpNekJtcXZQcFJUZk9GZ0NHRGdhQWtfNWpab3hGOEhkTHJDdE1QbFdpT1l5SnVOZk1tZlFpbjc4V1ZpUEo2QmNGRkNxUWE3eEhaLV9naUFQN2VB?oc=5",
+        "sentiment": "bearish",
+        "sentimentValue": -1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-2",
+        "title": "Đọc nhanh 28-12: PNJ thay lãnh đạo công ty giám định kim cương",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "Báo Tuổi Trẻ",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUU1WcVNuQWhBQTRUdnhEVGpKWmRhS0wyOWZMMzUxMEFsYmZJTVo3RG4yMExMS2RGaEhSeFU0ME4yRzFxU1RGcjU2YlRhWGdZZHZUbXZfY0xQcnJhQ0lpOWtMYUQ0WE93MllmaEQyQnA1cC1QbHNaSW5XSDRielZLTnVWZkNOSEZQYnIwT0dEY01qcllCZm1GZ3ROSkhzV2ZoaUZzU1d3?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-2",
+        "id": "news-PNJ-3",
+        "title": "Bức tranh bán lẻ cuối năm: Người tăng tốc lợi nhuận, kẻ đối mặt khoản lỗ nghìn tỷ",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Điện tử An ninh Thủ đô. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "Báo Điện tử An ninh Thủ đô",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQc01HZ2c1MkZzNktRdDQ5eFpET0kxd3BtUWJSVXpmb3J2TnhhMTdhcXZVWWs2VGVWOTgtc01kb2ZhQjFXbEJOcGUzX0ZwMlh3UlRUSGhHQnNDMnFHUWZoaEZrNkdZOTNjYUVLaDN1NzJrZDJQdUpseTFlLXhnX1BHbVViRVRxUVk3OE1pbTI2bFVjZGpZUjFoRzROMzBGZVpHRlMzZEZzS3J4UWo5RGpHT2VpVS1WXzhzMWc?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-PNJ-4",
+        "title": "Dự báo lợi nhuận ngành tiêu dùng – bán lẻ quý IV/2026: Gam màu sáng và ngoại lệ mang tên PNJ",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Tạp chí Kinh tế chứng khoán Việt Nam. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "Tạp chí Kinh tế chứng khoán Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZTRVaTZnd1V6a19JV2c5MVRNUm5lVnNUZDUwZTFNTU9IQjViQ19ZU3QyWjJXY3lCSFJoNDdoMUJjdldTTGpzNHF1YkV4bk1aVUhqaHcxdXJjUHB3ZEZBOWMxVDhZRVMxeDhnRG1iY1JpUUh0Mnhpb0lKWDE1Q1pjSU0zLWg2VHVZY203ZWRwd1djUXNQekNxVHlCMHpGUHBLaFVTdTA0Z1FSa1BCWUtJNFRpX1otODA?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-5",
+        "title": "PNJ lại có biến ở công ty giám định kim cương",
+        "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-27.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-27",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeVlOWDBGcGYtZldQVnZwaGVLckI0ZnZ2ZFdCLWhWQjk0c2cycjU5bEpDQmhtdVhpVDB3NzVuMzhvSUZRNXZhSHk1WFNNdHJhYWxqNV8zazRpVzVTMWNtQ1JPUmdCbE1lTDFrQjljOXFjN0g2WjctbHZSNjFTTU9vWUxjZEFSdjUzZGxuMFV3?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-6",
         "title": "VN-Index mất 14 điểm, cổ phiếu PNJ giảm sàn",
         "summary": "Bản tin phân tích về PNJ từ nguồn BÁO SÀI GÒN GIẢI PHÓNG. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1644,7 +1698,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-3",
+        "id": "news-PNJ-7",
         "title": "Cổ phiếu PNJ giảm sàn trong phiên ATC ngày 23/12, TCBS dự báo quý IV có thể lỗ 6.564 tỷ đồng",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-23.",
         "category": "biz",
@@ -1658,21 +1712,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-4",
-        "title": "Bán lẻ cuối năm tăng tốc: MWG, DGW sớm hoàn thành kế hoạch, FRT lãi tăng gấp đôi",
+        "id": "news-PNJ-8",
+        "title": "PNJ lại gặp biến phút chót",
         "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-23.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-23",
         "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVDBTYjhuTFdJcDExbjBTaVlGVnhpQjdud0VLWElPZlF1LWU1VExtbi1JazhiRWt1YmVyaXhIQWF1dC1DQ2JWZHJndFY0NGhHTElxN2V1cmdCa0ZQd282emxJZTBicEJLWnpVczN6VURMUW96bUJrMjJHUHA2akpfUE4zUkFwQzR2UFhnV0RJZWY4RmY0ZUZ6T2RBOGlhZ05GYTZ6aG5FUzVud2pfcXBXUjc2bFVWRk1l?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ub3BuTHpDRUQwRHdtWV8wTUxPOHRvUm1NVmt1dHAyZE00Yjg3WGtvaFdRa0x4cEx0dFdCaUwwTG80UWpLeTR0a1dGYldDREFpSzBBZlo3MmhvV3IwTkV4dXQ1THl1Z3F2cXFoQWN2azEwb05D?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
       },
       {
-        "id": "news-PNJ-5",
+        "id": "news-PNJ-9",
         "title": "Cổ phiếu PNJ dẫn đầu thanh khoản toàn sàn",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo Nghệ An. Cập nhật ngày 2026-12-22.",
         "category": "biz",
@@ -1686,7 +1740,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-6",
+        "id": "news-PNJ-10",
         "title": "PNJ trước bước ngoặt sống còn: Xáo trộn nhân sự, áp lực đổi chủ",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo VietNamNet. Cập nhật ngày 2026-12-22.",
         "category": "biz",
@@ -1700,97 +1754,13 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-7",
-        "title": "Cổ phiếu PNJ bùng nổ sắc tím",
-        "summary": "Bản tin phân tích về PNJ từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5lSDJTS3JtZmM3VmxDUW1ZVGJJVVZabVU4Q0FwMlJqdm5XVkRkbGNvbm04UzF4d0lhYVNlT19qcWw1YlJ2NFVSM2dTc1hjNFZNVlN4a29pWVNzenRxYTRtcko0VjZ3dnBBcUlVUkRVU1Jtc09GRHZsMA?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-8",
-        "title": "Cổ phiếu PNJ bất ngờ “nằm sàn”, vốn hóa thị trường giảm hơn 500 tỷ đồng",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Kinhdoanhnet. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Kinhdoanhnet",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUTY2ajZJTHkxeGxDckpNUGZJWVNxTzNYUU50eTAzZ0JNejFaZWFTc0pBRXdnZHloV3F3VmJfR0tneDVLS2NMVDEwSFhJYlY3TGRBdVVjVmxiNndFYnQ3OG1FaDhiZEhOOUVJZ3dveS0yNFFNaHRROXVWSlZyc0hJTlBXdXRQSGFIaWE5RWFTa0xLb3pfdzdmSXllSFZ1TkQ1Q1prMTJucw?oc=5",
-        "sentiment": "bearish",
-        "sentimentValue": -1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-9",
-        "title": "Nóng: PNJ vừa lên đỉnh đã rơi tự do: 5,6 triệu cổ phiếu chất đống ở giá sàn, nhà đầu tư tháo chạy trong hoảng loạn",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Cộng đồng Kinh doanh Việt Nam. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Cộng đồng Kinh doanh Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOSkRHZXQtdHBQNWkta2VrUjkwUTN2XzYwamNIdDNZTF9MUF9aR3NLU3JEYVJkbUJiTXBiX1hmQlpLelp2ZWtqRTlfVFZ3VU1jaFVtbjNJTmpsRFZMcUFCRVFDdlNuLTdvU0ZZRmltNVcyZV82QkpGY2lOM0Q1NzRlNU5UdlRoZmlydG0yMk1td0JiTGYyVDBhN0V4Tmx4N2FsODF4MVUzOTlKallRRVBGNmNZM1hlZzQ5OXhDMWlIOW9DbU5nZDcxMmhWN2gxcU1JdlVJSF9lU2REM1RXZGgzeTJUOTRqRzV2dXNDVg?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-10",
-        "title": "Dự phóng lợi nhuận nhóm bán lẻ quý 4/2026",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42WmFPN01HWGRQVnEyRFl1RWZ3TVh3bDI4b185NUYzWE9EQWh6QW5DSnZkbC1SN053RWRXc1lKMVc1X2JUb3k3WGhUYkdXbEVBWEdQVGJNZXREMEkyRUI1c0hlazBKUE50aUJ2Y05vZnVLS21FdjE3ZlhoektaSVU?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
         "id": "news-PNJ-11",
-        "title": "Ngành bán lẻ trước mùa báo cáo quý IV: MWG, FRT tăng tốc, PNJ đối mặt áp lực lớn",
-        "summary": "Bản tin phân tích về PNJ từ nguồn kinhtemoitruong.vn. Cập nhật ngày 2026-12-22.",
-        "category": "sector",
-        "categoryLabel": "Ngành & Dự Án",
-        "date": "2026-12-22",
-        "source": "kinhtemoitruong.vn",
-        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOFlMME5kR1hJSlhrTTVsNElmTXRSbmx5cHNjZVJQS3FFbV9DN05TcWN5czlWbWdxZEpYeW56cFFVWVRtVl80ZnFNMDl2WlNDc2t3UnBzLW5nRlM4dFVNU3NzaVdhbktzYjNmdWtkMmhHbmZqTGRuWHlEOWNZQzhaRFlUR3ROblRfNDRLT19wZTRQWGtYYXFTbE0tRFJiTlZKTVY4aUFrSWdUdE5WZ1hJNlR5eDVWeEk?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-12",
-        "title": "PNJ lại gặp “biến”",
-        "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-21.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-21",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JUlFvQmppdVBKS0xPNUZlUkVqMkV5NnBzbUNBeDhjVllqMHV6TWEwU0lYVFZVeXIxd2NleXlhSTZjcURMMjV0a2taY2labi1qbERUTHp0OWp0WGhDWm5qTXlZWHZKZVk?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-13",
         "title": "VN-Index chưa dứt đà giảm, hơn 5,6 triệu cổ phiếu PNJ chờ bán giá sàn",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Tuổi Trẻ. Cập nhật ngày 2026-12-21.",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-12-21.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-21",
-        "source": "Tuổi Trẻ",
+        "source": "Báo Tuổi Trẻ",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMEdRT1k4LXp4M2NOWDJhU2dDS0JCeHJDVVdfQlpqZGNXQ2RGX203cm9sUkloZVd1NVRzY1Q0YllzVFlfajcxbjJKVDRjVTlaUkFrQlUwNGhyaUR0UHFqRTBiNVM1SVVBN2twQndMOV8wcVNmYXRELWk1R2pHYm5KUndMQUNIZXZ6emJ4aU9tV2ZSQlBXaVNuM25pOUpmaGdYUjBXalpNSEdYY3dJ?oc=5",
         "sentiment": "bearish",
         "sentimentValue": -1,
@@ -1798,35 +1768,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-14",
-        "title": "Cổ phiếu PNJ giảm sàn",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Znews. Cập nhật ngày 2026-12-21.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-21",
-        "source": "Znews",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaZFFQTlVuQjJFeDFtTzAyRmdFVURzUmRjUndjUS0xUllGaHVmN3JGMHpiN1NyZ1JSQk15d1lUS1loM0o0LXczSjVNSTBaNnFOM2VvUDEzSmJvQ2hEQU50T3IxZkVBUQ?oc=5",
-        "sentiment": "bearish",
-        "sentimentValue": -1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-15",
-        "title": "Vừa thoát đáy một thập kỷ, cổ phiếu PNJ lại chất bán giá sàn",
-        "summary": "Bản tin phân tích về PNJ từ nguồn MoneyF. Cập nhật ngày 2026-12-21.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-21",
-        "source": "MoneyF",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVnEtLWpxQ2tldHpMMzFzaEpLSUloYW1tdXZOaWViajA1ZnU5V0Qyd0JqcktHSnJOT0lBb1FVVEtNSElHRUFid0ptU0RiTXhzdnNsdXFUdFZ3b0x5V2w0ZDRVZVd5dk5Cd3Q3eUdsLXYxOEVQX3ZPVXZDTjI3TzRTaVZMRQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-16",
+        "id": "news-PNJ-12",
         "title": "Cổ phiếu liên tục tăng trần, MBS dự báo PNJ thoát lỗ ngay trong năm 2027",
         "summary": "Bản tin phân tích về PNJ từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-17.",
         "category": "biz",
@@ -1840,7 +1782,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-17",
+        "id": "news-PNJ-13",
         "title": "Cổ phiếu PNJ giữ sắc tím 4 phiên liên tiếp",
         "summary": "Bản tin phân tích về PNJ từ nguồn Laodong.vn. Cập nhật ngày 2026-12-16.",
         "category": "biz",
@@ -1854,7 +1796,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-18",
+        "id": "news-PNJ-14",
         "title": "PNJ tím trần 4 phiên liên tiếp nhưng phải tăng gần 500% mới bằng đỉnh đầu năm",
         "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-16.",
         "category": "biz",
@@ -1868,7 +1810,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-19",
+        "id": "news-PNJ-15",
         "title": "CTCK đưa ra dự báo bất ngờ về PNJ",
         "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-12-16.",
         "category": "analyst",
@@ -1882,7 +1824,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-20",
+        "id": "news-PNJ-16",
         "title": "Cổ phiếu PNJ đón dòng tiền 'bắt đáy'",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnExpress. Cập nhật ngày 2026-12-15.",
         "category": "biz",
@@ -1896,7 +1838,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-21",
+        "id": "news-PNJ-17",
         "title": "Cổ phiếu PNJ tiếp tục tăng trần, VN-Index hụt hơi cuối phiên",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-12-14.",
         "category": "biz",
@@ -1910,7 +1852,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-22",
+        "id": "news-PNJ-18",
         "title": "Cổ phiếu PNJ tiếp tục tăng trần",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo Dân trí. Cập nhật ngày 2026-12-14.",
         "category": "biz",
@@ -1924,7 +1866,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-23",
+        "id": "news-PNJ-19",
         "title": "Cổ phiếu PNJ tăng trần sau chính sách mới, khủng hoảng đã qua?",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnBusiness. Cập nhật ngày 2026-12-11.",
         "category": "macro",
@@ -1938,7 +1880,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-24",
+        "id": "news-PNJ-20",
         "title": "Chứng khoán hôm nay 11/12: Cổ phiếu PNJ 'cháy hàng'",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnExpress. Cập nhật ngày 2026-12-11.",
         "category": "biz",
@@ -1952,7 +1894,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-25",
+        "id": "news-PNJ-21",
         "title": "Cổ phiếu PNJ tăng trần dù doanh nghiệp gặp áp lực lớn về thanh khoản",
         "summary": "Bản tin phân tích về PNJ từ nguồn Laodong.vn. Cập nhật ngày 2026-12-11.",
         "category": "biz",
@@ -1966,7 +1908,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-26",
+        "id": "news-PNJ-22",
+        "title": "VN-Index giảm gần 12 điểm, cổ phiếu PNJ vẫn tăng trần",
+        "summary": "Bản tin phân tích về PNJ từ nguồn BÁO SÀI GÒN GIẢI PHÓNG. Cập nhật ngày 2026-12-11.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-11",
+        "source": "BÁO SÀI GÒN GIẢI PHÓNG",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNakRMa0JjTUVFMk52WkpBUTVOMzgwUldYMUZ0cXBCVnY1bEY0QXBBUHhwS1Awa1lydVRmVjRBdWt4WVJMQVNHYmg1U0d6UUFpWGU4V0UyRUJycDhIaUxNcjJ0SzhrQUgtOHdHOHA4anVCSUR5YnF6M1VSclA3YXktSTRZVkdfRm5YQlVUbEtyek41Q0dZYmcw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-23",
         "title": "Cổ phiếu PNJ \"cháy hàng\" sau khi doanh nghiệp tung chính sách mới",
         "summary": "Bản tin phân tích về PNJ từ nguồn VIETTIMES. Cập nhật ngày 2026-12-11.",
         "category": "macro",
@@ -1980,7 +1936,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-27",
+        "id": "news-PNJ-24",
+        "title": "Cổ phiếu PNJ bất ngờ tăng trần trước áp lực thanh khoản kim cương",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Dân trí. Cập nhật ngày 2026-12-11.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-11",
+        "source": "Báo Dân trí",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOc0tfMkk4UkpCbVFKbm5tYTVSWmxvUDlCUjB2TE9IVGhqVzhlU1ItRUpJakhTekJZcEZHQ0lUYkVRTm1YZllqS0JWLTBGdkZmSkh2TVNSdXVicnhhc21RQ1hxN1M3NkpXakFieVJpTW53Q2FoUjBpX2hWcEVDN3M5Mzg3RXBTdy1mRHRXN0ZZVjBSS0NMTVFTYU1QOXAtNHY3RllRSFJuZ1R2YVZ5N19BLXhPQUJOdWFFalpGMA?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-25",
         "title": "PNJ công bố ngày họp Đại hội cổ đông bất thường lần 1/2027",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnEconomy. Cập nhật ngày 2026-12-01.",
         "category": "disclosure",
@@ -1994,7 +1964,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-28",
+        "id": "news-PNJ-26",
         "title": "PNJ lên kế hoạch tổ chức Đại hội đồng cổ đông bất thường",
         "summary": "Bản tin phân tích về PNJ từ nguồn Tạp chí Thương trường. Cập nhật ngày 2026-12-01.",
         "category": "disclosure",
@@ -2006,6 +1976,34 @@
         "sentimentValue": 0,
         "impact": "Cao",
         "weight": 1.5
+      },
+      {
+        "id": "news-PNJ-27",
+        "title": "Vàng bạc Đá quý Phú Nhuận (PNJ) triệu tập đại hội bất thường sau biến động 7 nhân sự cấp cao và kế hoạch tái cơ cấu",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-01.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-01",
+        "source": "Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQVWVTSWREMnBDZ253QjlKZ1BPMWg0Y0RDdklXc0FvSmtUQUNMZUd4X0pMdExQSDRsQzhxcGZhVEU0YS1sVXVSTW1TQlpGLTJlczFYN1VCUWJNVHdUY1YtS3E0VzRyUlM3Tlg0V0R5QzVRMHQxZWhuZllONENMRFgyOWxBbzJ5UEZYME5oajB2WHI2WUkwZXd3NVBaY2VRYXJYb0NrMm1IRlVDdXI4WUZzSFVDcUVGVGU2bjY3YnV6RWVwai1SQ0VQcnJnSC1kM3lFdkpGVG9wLUNJU3cyaDE1Vkh2N0xEQQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Cao",
+        "weight": 1.5
+      },
+      {
+        "id": "news-PNJ-28",
+        "title": "Điều gì khiến PNJ phải triệu tập đại hội cổ đông bất thường lần thứ hai?",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Nhaquanly. Cập nhật ngày 2026-12-01.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-01",
+        "source": "Nhaquanly",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYXp1OV9HbnY1ckVhaVhKUkRUWE80czdRcTFld0RyWkF4elNqd01CS2JaazJyN19mQXZzNG1sQnprOWR1X2gxOURXdW1ib3V2LWN1c01tdnZHbG8zYTZpY2tSVFRCckVWeklFVjVMenlsRGMtOXpqUEZlTlV5N0lCb0htN0RxYzYyaDN5RzE2YjFYbUZVZmxQOG14VkE0Wko1blpVbGxBdw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
       },
       {
         "id": "news-PNJ-29",
@@ -2051,6 +2049,34 @@
       },
       {
         "id": "news-PNJ-32",
+        "title": "PNJ muốn họp bất thường để thay toàn bộ thành viên HĐQT độc lập",
+        "summary": "Bản tin phân tích về PNJ từ nguồn VnExpress. Cập nhật ngày 2026-11-30.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-11-30",
+        "source": "VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVzJaelFxbjRwRi1zVFhaVGcydmtSakZZMWNMSm9PVHJRWkFRRk1pRTlRbGpsUWo0a05YUGVVUWowQS1RMFR1MldmNGJlWUFQRGZCZlA4WlBkZXhDcGptQnRXUEpYcHo1Vnh1eUQxN09iOFFkT0NFM0oxb2thdnFQdHNERmVEcC1faUFUUnNETmsxcWRyVi16Q2RlaWZXYWc?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-33",
+        "title": "Ngày buồn của PNJ",
+        "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-11-24.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-24",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jSzlyaTZfb3podDV4UmczSzlJMXRYLXZVbHo5d0NVTE9FNjhMX3c5NHNLa2JOa281d3hwMnZCRF9qQ3MyeUZNTXBSSG9FOTlLajVNX01lRDJOaEpnZWRBVjVHcHBKNDRD?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-34",
         "title": "Cổ phiếu PNJ giảm kịch sàn sau thông tin lãnh đạo thừa nhận khó khăn tài chính",
         "summary": "Bản tin phân tích về PNJ từ nguồn Báo Tuổi Trẻ. Cập nhật ngày 2026-11-23.",
         "category": "biz",
@@ -2064,7 +2090,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-33",
+        "id": "news-PNJ-35",
+        "title": "Cổ phiếu PNJ chạm sàn",
+        "summary": "Bản tin phân tích về PNJ từ nguồn VnExpress. Cập nhật ngày 2026-11-23.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-23",
+        "source": "VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14ZGtvdW8ycUpEVnhwclA4VWcycElWMk9WZWswU256OG9hajBzMHR6TTVJNy1RYlk0ZGNsNXJSblRremt6c0NYU3VIQVRELWJEV2o2N0FLWG11MDNfaHBZMTB1R0UwZjQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-36",
         "title": "PNJ tiếp tục có biến động về nhân sự cao cấp",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnEconomy. Cập nhật ngày 2026-11-20.",
         "category": "biz",
@@ -2078,7 +2118,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-34",
+        "id": "news-PNJ-37",
+        "title": "PNJ có động thái mới, cổ phiếu tiếp tục dò đáy 10 năm",
+        "summary": "Bản tin phân tích về PNJ từ nguồn Báo Dân trí. Cập nhật ngày 2026-11-07.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-07",
+        "source": "Báo Dân trí",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZkxxYVZLMGhnYXJOR3pVR2FaM3pzeHRLMl8tdXZPSF9PdDN2V1l1dFlJdFVZZktpaENySUJBR0FaYzFsVV9zVmxubnZFTHAzZ2ZrbHkzUFVDSS1VSkRUVGZVZjVwUGd6aDZ5QVNXWUI2ZkZ6dWNYUFZlbkxaYmU1SG1CZEZzVFlhLUNRdWhjR1l1YUhTVHN5Q2ZNUGdCNldnZ0pxNXFHSnNMSm8?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-PNJ-38",
         "title": "Quý III: Nhiều doanh nghiệp hụt lợi nhuận",
         "summary": "Bản tin phân tích về PNJ từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-11-05.",
         "category": "biz",
@@ -2092,7 +2146,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-35",
+        "id": "news-PNJ-39",
         "title": "PNJ lỗ gần 258 tỷ đồng trong quý III, tồn kho vượt 18.800 tỷ đồng",
         "summary": "Bản tin phân tích về PNJ từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-10-31.",
         "category": "biz",
@@ -2106,7 +2160,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-36",
+        "id": "news-PNJ-40",
         "title": "PNJ lỗ gần 258 tỷ trong quý III, lợi nhuận 9 tháng 'bốc hơi' 71%",
         "summary": "Bản tin phân tích về PNJ từ nguồn VietnamFinance. Cập nhật ngày 2026-10-30.",
         "category": "biz",
@@ -2120,7 +2174,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-37",
+        "id": "news-PNJ-41",
         "title": "PNJ lỗ thêm 257 tỷ trong quý 3, dự phòng giảm giá kim cương 1.700 tỷ, giảm hơn 1.000 nhân viên trong 9 tháng đầu năm",
         "summary": "Bản tin phân tích về PNJ từ nguồn CafeF. Cập nhật ngày 2026-10-30.",
         "category": "biz",
@@ -2134,7 +2188,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-38",
+        "id": "news-PNJ-42",
         "title": "\"Bước thử\" phục hồi của PNJ",
         "summary": "Bản tin phân tích về PNJ từ nguồn Tạp chí Diễn đàn Doanh nghiệp. Cập nhật ngày 2026-10-29.",
         "category": "biz",
@@ -2148,7 +2202,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-39",
+        "id": "news-PNJ-43",
         "title": "SSI Research: Giá trị sổ sách của PNJ là 14.000 đồng/cổ phiếu",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnEconomy. Cập nhật ngày 2026-10-27.",
         "category": "analyst",
@@ -2162,7 +2216,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-40",
+        "id": "news-PNJ-44",
         "title": "Vốn hóa PNJ chỉ còn chưa đầy 9.000 tỉ đồng",
         "summary": "Bản tin phân tích về PNJ từ nguồn Laodong.vn. Cập nhật ngày 2026-10-24.",
         "category": "biz",
@@ -2176,7 +2230,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-41",
+        "id": "news-PNJ-45",
         "title": "SSI Research duy trì trạng thái “Đang xem xét” đối với cổ phiếu PNJ",
         "summary": "Bản tin phân tích về PNJ từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-10-23.",
         "category": "analyst",
@@ -2190,7 +2244,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-42",
+        "id": "news-PNJ-46",
         "title": "Thực trạng kinh doanh mới của PNJ",
         "summary": "Bản tin phân tích về PNJ từ nguồn Vietstock. Cập nhật ngày 2026-10-23.",
         "category": "biz",
@@ -2204,7 +2258,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-43",
+        "id": "news-PNJ-47",
         "title": "Cổ phiếu PNJ chạm đáy gần 10 năm, vốn hóa dưới 9.000 tỷ đồng",
         "summary": "Bản tin phân tích về PNJ từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-10-23.",
         "category": "biz",
@@ -2218,7 +2272,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-44",
+        "id": "news-PNJ-48",
         "title": "Khoảng trống dòng tiền sau đại hội bất thường của PNJ",
         "summary": "Bản tin phân tích về PNJ từ nguồn Vietstock. Cập nhật ngày 2026-10-22.",
         "category": "disclosure",
@@ -2232,7 +2286,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-PNJ-45",
+        "id": "news-PNJ-49",
         "title": "PNJ báo lỗ 258 tỷ, điều chỉnh kế hoạch lỗ ròng 6.271 tỷ",
         "summary": "Bản tin phân tích về PNJ từ nguồn VnEconomy. Cập nhật ngày 2026-10-22.",
         "category": "biz",
@@ -2246,7 +2300,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-PNJ-46",
+        "id": "news-PNJ-50",
         "title": "ĐHĐCĐ bất thường PNJ: Phát hành riêng lẻ không nhằm mục đích tìm cổ đông kiểm soát mới",
         "summary": "Bản tin phân tích về PNJ từ nguồn Vietstock. Cập nhật ngày 2026-10-21.",
         "category": "disclosure",
@@ -2258,84 +2312,27 @@
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-47",
-        "title": "PNJ trình cổ đông phát hành riêng lẻ 550 triệu cổ phiếu, nhu cầu vốn 8.000 tỷ đồng",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Baodautu.vn. Cập nhật ngày 2026-10-21.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-10-21",
-        "source": "Baodautu.vn",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeVZ2NFl0TWwyN2V5am1RbHc2TkRQTmpsZzFrS3gwWmxiU2JGYkdMWnNhWENkZGdwbXB3TkRtTE4wVnNnRE1jM0UwZEdHZXNnSmI0b3JDSG1QeFVhT3J0Y0RfR05wZmlhT2JyNzFEWGNya0U5TUgwdTE3Nl8xaEpCVXpZWGxIRGNqOTZ0SmctRTFkNGNObDRrRjdpTWsyclFLLUZ6clVmcVNWalJkR0pYVkhIRQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-48",
-        "title": "PNJ nêu phương án tái thiết tại đại hội cổ đông bất thường",
-        "summary": "Bản tin phân tích về PNJ từ nguồn VnExpress. Cập nhật ngày 2026-10-21.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-10-21",
-        "source": "VnExpress",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMzYwNUhpWE8wOGVUSUFrZkZKVFpfWEVwVkZ5VHUxenJEZlFVZFlPTVhLQ3hqWWw3R192UVdwRVp0WEtLVF85ZUlfVmNrWU1EbUxoMVNCNm96Q21SWnFYWkVqeXo5dUNGblMwdE5lUGp0YWQ4QzNtUUR6cjNneE9OWVhYUGVTd0hiZVZnVHRxXzg4dXR3NHVSbw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-49",
-        "title": "ĐHCĐ PNJ: phát hành riêng lẻ tối đa 550 triệu cổ phiếu, huy động 8.000 tỷ đồng cho mục đích tái thiết",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-10-21.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-10-21",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOY2xiVlNmeWYtTFViQVNkaXpXb3pMUVpJel94RGtEcVNRWHd3aW5iSUNzcXpISWZoekNNYkE3Q0FYMzRMS0xQbEtIVWp4c2IzY3I4M2Noa3dBbDJTU09FcDZHWnJ5MlhyRl9TbS1nZWRUZDZQY1ZVVTFmLUR6YnMzT0JwcUc2cDFKbkhyWkcyRjU0WFJCV0szZ3plUFpvYTg5MFFNNEpDSGV4amRuRVQyQ2tLeGZhWktDVEc2QlBKNWQ0RnAwU2IyWGVRb2hadzBQWDd3M0p0UEZMNS1LalJMWmdB0gHeAUFVX3lxTFB1ODlUM3cya2Z2Rm1aV25hSTZrR05PUzVSNzEyR0tkUGZHblZEcmRaQUhzdk81NEFJS0t4ZVhPVEdYVVh4SGUxc3JjQlhBN1JTQ0d1Y09uSUZhX2Y5OTdwVDRPTEc2MENudUJFWkFUcFFFalZlbFg5ZF95NVllWUVGZHNTcWtndFd1TlZjTFNrbkp3OVZkM09JSVU2MngzSWdXd1hxMXE4ZVFIZzM5NzFpelZMOUtKbDVhUFg4a0NFZG5BTnZVX1d2VEtGdzE4VnFYLUYtRXkyVE5tV2xUdw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-PNJ-50",
-        "title": "Những 'vết nứt' lộ diện tại PNJ",
-        "summary": "Bản tin phân tích về PNJ từ nguồn Nhadautu.vn. Cập nhật ngày 2026-10-21.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-21",
-        "source": "Nhadautu.vn",
-        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWEYtRG54dEQ4cHBxbV82aW5zbEw1X1MtY3NQeGdnTkFkVmhiekNNVnkybDFjZmtwdjNBNElsWlBRYjJhS3QydHdmRUlDd1RPLUtGMFFPVmlmSVMwTGdDdDJoTTdUMGRrbEZVRnJjTjJ2X0ROTVhYRUdiWHpIUUhxaVJGa0lLcjM0OThnQkFveWhfVEU?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
       }
     ],
     "sentiment": {
-      "score": -11.4,
+      "score": -13.8,
       "verdict": "NEUTRAL",
       "verdictText": "Trung Lập (Thông tin đan xen hai chiều)",
       "verdictBadge": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-      "bullishCount": 7,
-      "neutralCount": 33,
-      "bearishCount": 10,
+      "bullishCount": 5,
+      "neutralCount": 36,
+      "bearishCount": 9,
       "totalCount": 50,
       "categoryScores": {
+        "biz": -21.4,
         "analyst": 0.0,
-        "biz": -19.0,
-        "sector": 0.0,
         "macro": 50.0,
         "disclosure": 0.0
       }
     },
     "tldr": {
       "title": "PNJ 30 Ngày: Toàn Cảnh Bản Tin & Tâm Lý Thị Trường",
-      "summary": "Bản tin 30 ngày của PNJ ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'Top 10 cổ phiếu tăng/giảm mạnh nhất tuần: Cặp đôi ngân hàng KLB-BAB hút lực mua'. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
+      "summary": "Bản tin 30 ngày của PNJ ghi nhận sự cân bằng giữa các yếu tố cơ bản và biến số vĩ mô. Tổng cộng có 50 sự kiện và tin tức được ghi nhận. Sự kiện nổi bật nhất: 'PNJ giảm sàn'. Tâm lý thị trường nhìn chung ở trạng thái trung lập chờ tín hiệu rõ ràng hơn.",
       "metricBoxes": [
         {
           "label": "Tổng Tin & Sự Kiện",
@@ -2344,12 +2341,12 @@
         },
         {
           "label": "Tỷ Lệ Tích Cực",
-          "value": "14.0%",
+          "value": "10.0%",
           "type": "neutral"
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "-11.4",
+          "value": "-13.8",
           "type": "neutral"
         },
         {
@@ -2358,21 +2355,6 @@
           "type": "neutral"
         }
       ]
-    },
-    "aiNewsAnalysis": {
-      "overallSentiment": "Tích Cực",
-      "sentimentScore": 60,
-      "executiveSummary": "Dòng chảy thông tin báo chí 30 ngày qua của PNJ duy trì sự ổn định, tập trung vào kết quả kinh doanh và hoạt động vận hành.",
-      "catalysts": [
-        "Tiến độ các dự án trọng điểm và kế hoạch chi trả cổ tức."
-      ],
-      "keyRisks": [
-        "Biến động giá nguyên vật liệu và sức mua thị trường."
-      ],
-      "catalystTimeline": "Trung hạn (3-6 tháng)",
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
   },
   "beneishMScore": {
@@ -2459,7 +2441,7 @@
     "summary": "M-Score = -1.76 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
   },
   "magicFormula": {
-    "earningsYield": 23.22,
+    "earningsYield": 23.41,
     "roic": 16.73,
     "compositeScore": 77.9,
     "category": "Hạng 3: Định Giá Rẻ nhưng Hiệu Quả Vốn Trung Bình",
@@ -2467,8 +2449,8 @@
     "recommendation": "Cổ phiếu định giá hời, cần kiểm tra thêm nguy cơ bẫy giá trị (Value Trap).",
     "parameters": {
       "ebitTTM": 2145.0,
-      "enterpriseValue": 9239.0,
-      "marketCap": 6243.0,
+      "enterpriseValue": 9162.2,
+      "marketCap": 6166.2,
       "netDebt": 2996.0,
       "capitalEmployed": 12818.0
     },
@@ -2578,7 +2560,7 @@
       "summary": "M-Score = -1.76 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
     },
     "magicFormula": {
-      "earningsYield": 23.22,
+      "earningsYield": 23.41,
       "roic": 16.73,
       "compositeScore": 77.9,
       "category": "Hạng 3: Định Giá Rẻ nhưng Hiệu Quả Vốn Trung Bình",
@@ -2586,8 +2568,8 @@
       "recommendation": "Cổ phiếu định giá hời, cần kiểm tra thêm nguy cơ bẫy giá trị (Value Trap).",
       "parameters": {
         "ebitTTM": 2145.0,
-        "enterpriseValue": 9239.0,
-        "marketCap": 6243.0,
+        "enterpriseValue": 9162.2,
+        "marketCap": 6166.2,
         "netDebt": 2996.0,
         "capitalEmployed": 12818.0
       },
@@ -2611,80 +2593,6 @@
       "latestCfo": -2873.0,
       "latestCapex": 21.0,
       "constructionInProgress": 32.0
-    },
-    "aiAuditComment": {
-      "auditVerdict": "Cần Lưu Ý Kế Toán",
-      "forensicDiagnosis": "Hệ thống kế toán pháp y ghi nhận Beneish M-Score đạt -1.76. Báo cáo tài chính phản ánh đúng chuẩn mực, không có dấu hiệu thao túng trọng yếu.",
-      "dupontEarningsQuality": "Chất lượng lợi nhuận ổn định, cơ cấu ROE được hỗ trợ bởi hiệu quả kinh doanh cốt lõi thay vì lạm dụng đòn bẩy tài chính quá mức.",
-      "auditorChecklist": [
-        "Theo dõi kỳ thu tiền bình quân và trích lập dự phòng phải thu.",
-        "Kiểm tra tiến độ tài sản dở dang dài hạn."
-      ],
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
-  },
-  "aiDeepDive": {
-    "thesisHeadline": "Luận Điểm Đầu Tư PNJ: Định Giá Hợp Lý, Biên An Toàn 18.6%",
-    "cfaSummary": "PNJ ghi nhận thị giá 12,050 đ so với giá trị nội tại hội tụ 14,807 đ (Biên an toàn MoS: +18.6%, Upside kỳ vọng: +22.9%). Doanh nghiệp duy trì nền tảng tài chính ổn định và vị thế ngành vững chắc.",
-    "valuationConvergenceAnalysis": "Mô hình hội tụ 10 phương pháp định lượng xác lập giá trị hợp lý 14,807 đ. Với thị giá hiện tại 12,050 đ, cổ phiếu mở ra biên an toàn 18.6% bảo vệ vốn trước các biến động thị trường.",
-    "financialHealthCheck": "Cấu trúc vốn lành mạnh, đòn bẩy tài chính trong ngưỡng an toàn và hệ số thanh toán bảo đảm tính thanh khoản kinh doanh.",
-    "growthAndMoatAnalysis": "Duy trì con hào kinh tế vững chắc với năng lực cạnh tranh cốt lõi, tỷ suất sinh lời trên vốn vượt trội chi phí vốn bình quân WACC.",
-    "catalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "coreCatalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "downsideRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "investmentRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "actionStrategy": "Khuyến nghị MUA GOM TÍCH LŨY. Nhà đầu tư có thể giải ngân từng phần (DCA) khi thị giá tiệm cận hoặc nằm dưới vùng mua an toàn 11,800 đ và cân nhắc chốt lời từng phần quanh ngưỡng mục tiêu 15,500 đ.",
-    "recommendation": "MUA GOM TÍCH LŨY",
-    "convictionScore": 75,
-    "targetHorizon": "12 - 24 Tháng",
-    "safeBuyZone": 11800.0,
-    "takeProfitZone": 15500.0,
-    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
-  },
-  "dividendSustainability": {
-    "aiDividendAudit": {
-      "safetyRating": "Cần Theo Dõi (Borderline)",
-      "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-      "trapRiskLevel": "Trung Bình",
-      "capitalAllocationScore": 6.5,
-      "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-      "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-      "redFlags": [],
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
-  },
-  "aiDividendAudit": {
-    "safetyRating": "Cần Theo Dõi (Borderline)",
-    "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-    "trapRiskLevel": "Trung Bình",
-    "capitalAllocationScore": 6.5,
-    "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-    "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-    "redFlags": [],
-    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
   }
 }

@@ -2,27 +2,27 @@
   "_meta": {
     "symbol": "VND",
     "companyName": "VNDirect Securities Corp.",
-    "updatedAt": "2026-12-26T09:37:45Z",
+    "updatedAt": "2026-12-28T21:17:46Z",
     "unit": "Tỷ đồng (Bn. VND) đối với số tuyệt đối, đ/cp đối với EPS & Giá",
     "source": "Yahoo Finance (yfinance) Official Audit Statements",
     "status": "AUDITED_REAL_DATA",
     "exchange": "HOSE"
   },
   "valuationMultiples": {
-    "grahamNumber": 12136,
+    "grahamNumber": 12082,
     "ddmTarget": 7962,
     "peTarget": 15169,
     "pbTarget": 7148,
     "evEbitdaFairPrice": null,
     "pcfFairPrice": 60041,
     "psFairPrice": 4927,
-    "consensusFairValue": 9925,
-    "marginOfSafety": -19.9,
-    "upside": -16.6,
-    "consensusDiffPercent": -16.6,
-    "valuationRating": "🔴 SELL",
-    "valuationRatingText": "Định giá đắt đỏ (> 15% Fair Value)",
-    "valuationRatingBadge": "bg-rose-600 text-white",
+    "consensusFairValue": 9913,
+    "marginOfSafety": -13.5,
+    "upside": -11.9,
+    "consensusDiffPercent": -11.9,
+    "valuationRating": "🟠 AVOID",
+    "valuationRatingText": "Cao hơn giá trị thực (0% đến 15%)",
+    "valuationRatingBadge": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
     "validModelsCount": 6,
     "models10": [
       {
@@ -30,17 +30,17 @@
         "name": "Benjamin Graham",
         "fullName": "1. Benjamin Graham",
         "cleanName": "Benjamin Graham",
-        "value": 12136,
-        "targetPrice": 12136,
-        "diffPercent": 2.0,
+        "value": 12082,
+        "targetPrice": 12082,
+        "diffPercent": 7.4,
         "weight": 0.017,
         "baseWeight": 0.05,
         "suitability": 0.35,
         "suitabilityNote": "Ít phù hợp NH/CK",
         "isOutlier": false,
-        "outlierGapPct": 20.8,
+        "outlierGapPct": 20.6,
         "formula": "EPS × (PE_base + hs × g) × (Hằng số_VN / y)",
-        "formulaDetail": "V = 1,379 × (7.0x + 0.8 × 3.5%) × (4.49% / 5.0%) | Bội số=9.80x, Tỷ số LS=0.898",
+        "formulaDetail": "V = 1,379 × (7.0x + 0.8 × 3.5%) × (4.47% / 5.0%) | Bội số=9.80x, Tỷ số LS=0.894",
         "parameters": {
           "eps": 1379.0,
           "epsAvg": 1158,
@@ -48,9 +48,9 @@
           "peMedian": 11.0,
           "hs": 0.8,
           "gCagr": 3.5,
-          "constantVn": 4.49,
+          "constantVn": 4.47,
           "yVn": 5.0,
-          "vn10yYield": 4.49
+          "vn10yYield": 4.47
         },
         "statusNote": "Ít phù hợp NH/CK"
       },
@@ -61,13 +61,13 @@
         "cleanName": "P/E Chuẩn Hóa",
         "value": 15169,
         "targetPrice": 15169,
-        "diffPercent": 27.5,
+        "diffPercent": 34.8,
         "weight": 0.13,
         "baseWeight": 0.13,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 51.0,
+        "outlierGapPct": 51.4,
         "formula": "EPS × P/E Chuẩn Hóa (P50 Chu Kỳ)",
         "formulaDetail": "V = 1,379 × 11.0x (Trung vị 4 năm | PE Trung bình: 11.6x)",
         "parameters": {
@@ -87,13 +87,13 @@
         "cleanName": "P/B Ngành & Gordon",
         "value": 7148,
         "targetPrice": 7148,
-        "diffPercent": -39.9,
+        "diffPercent": -36.5,
         "weight": 0.22,
         "baseWeight": 0.22,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 28.9,
+        "outlierGapPct": 28.7,
         "formula": "BVPS × [(ROE - g)/(r - g)]",
         "formulaDetail": "V = 14,295 × Gordon Multiple",
         "parameters": {
@@ -116,7 +116,7 @@
         "cleanName": "DCF Đa Giai Đoạn",
         "value": 134939,
         "targetPrice": 134939,
-        "diffPercent": 1033.9,
+        "diffPercent": 1099.5,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -141,13 +141,13 @@
         "cleanName": "Chiết Khấu DDM",
         "value": 7962,
         "targetPrice": 7962,
-        "diffPercent": -33.1,
+        "diffPercent": -29.2,
         "weight": 0.25,
         "baseWeight": 0.25,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 20.8,
+        "outlierGapPct": 20.6,
         "formula": "[DPS × (1 + g)] / (r - g) × Fade",
         "formulaDetail": "DPS=500 đ, r=10.0%, g=3.5%",
         "parameters": {
@@ -164,7 +164,7 @@
         "cleanName": "FCFF Doanh Nghiệp",
         "value": 125131,
         "targetPrice": 125131,
-        "diffPercent": 951.5,
+        "diffPercent": 1012.3,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -198,7 +198,7 @@
         "cleanName": "FCFE Cổ Đông",
         "value": 110609,
         "targetPrice": 110609,
-        "diffPercent": 829.5,
+        "diffPercent": 883.2,
         "weight": 0.0,
         "baseWeight": 0.0,
         "suitability": 0.0,
@@ -222,13 +222,13 @@
         "cleanName": "Residual Income RIM/EVA",
         "value": 5854,
         "targetPrice": 5854,
-        "diffPercent": -50.8,
+        "diffPercent": -48.0,
         "weight": 0.18,
         "baseWeight": 0.18,
         "suitability": 1.0,
         "suitabilityNote": "Phù hợp",
         "isOutlier": false,
-        "outlierGapPct": 41.7,
+        "outlierGapPct": 41.6,
         "formula": "BVPS + Σ [BVPS × (ROE - r) / (1+r)^t] + TV",
         "formulaDetail": "BVPS=14,295 đ, ROE=6.0%, CoE=10.0%",
         "parameters": {
@@ -247,13 +247,13 @@
         "cleanName": "Book NAV / P/B Chuẩn Hóa",
         "value": 16010,
         "targetPrice": 16010,
-        "diffPercent": 34.5,
+        "diffPercent": 42.3,
         "weight": 0.17,
         "baseWeight": 0.17,
         "suitability": 1.0,
         "suitabilityNote": "Trọng yếu ngành Tài sản/TC",
         "isOutlier": false,
-        "outlierGapPct": 59.3,
+        "outlierGapPct": 59.7,
         "formula": "BVPS × P/B Chuẩn Hóa (P50 Chu Kỳ)",
         "formulaDetail": "V = 14,295 đ × 1.12x (Median P/B chu kỳ)",
         "parameters": {
@@ -292,9 +292,9 @@
       }
     ],
     "consensusDetails": {
-      "cleanWeightedAvg": 9842,
-      "cleanMedian": 10049,
-      "dispersionPct": 2.1,
+      "cleanWeightedAvg": 9841,
+      "cleanMedian": 10022,
+      "dispersionPct": 1.8,
       "consensusLevel": "HIGH",
       "coveragePct": 100.0,
       "confidenceScore": 98.0,
@@ -353,30 +353,30 @@
       ]
     },
     "sevenPriceZones": {
-      "currentZone": "Expensive",
-      "zoneBadge": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
-      "safeBuyPrice": 7444,
-      "acceptableBuyPrice": 8436,
-      "bearPrice": 6948,
-      "bullPrice": 12406,
+      "currentZone": "Above Fair",
+      "zoneBadge": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+      "safeBuyPrice": 7435,
+      "acceptableBuyPrice": 8426,
+      "bearPrice": 6939,
+      "bullPrice": 12391,
       "boundaries": {
-        "deepValue": 6700,
-        "safeBuy": 7444,
-        "accumulate": 8436,
-        "fairLow": 9429,
-        "fairHigh": 10918,
-        "aboveFair": 11786,
-        "expensive": 14267
+        "deepValue": 6692,
+        "safeBuy": 7435,
+        "accumulate": 8426,
+        "fairLow": 9417,
+        "fairHigh": 10904,
+        "aboveFair": 11772,
+        "expensive": 14250
       }
     },
     "threeLayerDecision": {
-      "compositeScore": 3.6,
-      "valuationLayerScore": 1.0,
+      "compositeScore": 4.1,
+      "valuationLayerScore": 2.3,
       "qualityLayerScore": 4.5,
       "timingLayerScore": 6.5,
       "roeCoeSpread": -3.95,
-      "buyRecommendation": "🔴 SELL",
-      "decisionReason": "Định giá đắt đỏ (> 15% Fair Value)",
+      "buyRecommendation": "🟠 AVOID",
+      "decisionReason": "Cao hơn giá trị thực (0% đến 15%)",
       "isGateOpen": true,
       "isTrapCapped": false
     },
@@ -396,7 +396,7 @@
         "p50": 11.0,
         "p75": 11.95,
         "mean": 11.64,
-        "current": 8.63,
+        "current": 8.16,
         "yearsUsed": 4
       },
       "pbBand": {
@@ -404,7 +404,7 @@
         "p50": 1.12,
         "p75": 1.26,
         "mean": 1.15,
-        "current": 0.83,
+        "current": 0.79,
         "yearsUsed": 4
       },
       "priceBands": {
@@ -451,9 +451,9 @@
           "key": "pe",
           "label": "Hệ số P/E",
           "unit": "x",
-          "current": 8.63,
+          "current": 8.16,
           "sma5y": 11.64,
-          "deltaPct": -25.9,
+          "deltaPct": -29.9,
           "status": "Cải thiện rõ rệt",
           "badgeColor": "text-emerald-500 font-semibold",
           "invertLogic": true
@@ -462,9 +462,9 @@
           "key": "pb",
           "label": "Hệ số P/B",
           "unit": "x",
-          "current": 0.87,
+          "current": 0.82,
           "sma5y": 1.15,
-          "deltaPct": -24.2,
+          "deltaPct": -28.5,
           "status": "Cải thiện rõ rệt",
           "badgeColor": "text-emerald-500 font-semibold",
           "invertLogic": true
@@ -603,25 +603,16 @@
         }
       ]
     },
-    "impliedFcfYieldPrice": 90971,
-    "aiConvergence": {
-      "convergenceHeadline": "Hội Tụ Định Giá VND: Giá Trị Hợp Lý 9,925 đ",
-      "divergenceExplanation": "Các mô hình định giá chiết khấu dòng tiền (DCF, FCFE) và bội số thị trường (P/E, P/B) có sự phân hóa phản ánh chu kỳ tái đầu tư vốn CapEx của doanh nghiệp.",
-      "sensitivityStory": "Khi chi phí vốn WACC biến động ±1.5%, giá trị nội tại dao động trong biên độ an toàn, bảo vệ vị thế nhà đầu tư.",
-      "preferredModelRecommendation": "Ưu tiên mô hình P/E trung vị chu kỳ kết hợp DCF 3 kịch bản.",
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
+    "impliedFcfYieldPrice": 90971
   },
   "financialRatios": {
     "valuation": {
-      "pe": 8.63,
-      "pb": 0.87,
-      "ps": 3.55,
-      "pCf": 1.2,
-      "evEbitda": 5.8,
-      "dividendYield": 4.2
+      "pe": 8.16,
+      "pb": 0.82,
+      "ps": 3.36,
+      "pCf": 1.1,
+      "evEbitda": 5.5,
+      "dividendYield": 4.44
     },
     "profitability": {
       "roe": 6.05,
@@ -673,22 +664,22 @@
   },
   "corporateEvents": [
     {
+      "date": "2026-12-28",
+      "type": "Cổ tức tiền mặt",
+      "content": "Đường Quảng Ngãi chốt ngày tạm ứng cổ tức tiền mặt tỷ lệ 10%",
+      "ratio": "10%",
+      "value": 500,
+      "source": "An ninh Tiền tệ",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNHR2LUttNC05cF9PVXdGNmRVV19OdEpuUFZacXl0VmUzVEwtYzJZLWxuSDJhczFNdHBGdzVJSURRalNFLU5zSXlkZjBySTdMdlBqSU9RSFJRQU1xdjZIWE9qclpuRXdFUXcxTmJMZW9GUzZKV1B2LUtIVDY5Q2NZbUhoUU1WaXVaZWJxSmdFZ1VWY2pULXU5UHlqaHlLckk3VnFuTEsxVnRZQnFq?oc=5"
+    },
+    {
       "date": "2026-12-25",
       "type": "Cổ tức tiền mặt",
       "content": "Cổ đông SHB liên tục đón tin vui: Cổ phiếu mua thêm được giao dịch từ 30/12, cổ tức bằng tiền mặt sắp về tài khoản",
       "ratio": "10%",
       "value": 500,
-      "source": "Reatimes.vn",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZ1V2cWQ5TERmN05hcWpYMmFfakctMU5NSnF0TU1aMkhsWkhIYktDNEJrdVlEMjFBR1JYZ0NUTHIzVy1JWFZ1dkJhU0M5TWMweDNYdGZrZ2w5dUdRdGJXdm5YeVVndDRkN1NkYnBvU0t0Sk5laW1xdlgwMFI3QkdKRDZsamRuSVQyejVhLWxEeDk3Nzlabk1xalJVV2hXZUdRV0dqNXpDQXdiaHROZjc1Y19mMEM1N3hSWWYtVFZKdmVuYlRQZjBGT29YY2R0M0w3QXFKaEE2OEplamNqT0p6SzZwOEp0MFJzLW5V?oc=5"
-    },
-    {
-      "date": "2026-12-24",
-      "type": "Đại hội cổ đông",
-      "content": "PVFCCo - Phú Mỹ (DPM) ước vượt kế hoạch năm, củng cố các động lực tăng trưởng mới cho 2027",
-      "ratio": "—",
-      "value": null,
-      "source": "Tin nhanh chứng khoán",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUW9WS0lYZnlpNER0S1JvbkhaYS1zU2NIVGpyX0QtT0lqM1ZNZGdvT1pyU3Vid2x1S01EQko0dDV1MjhQa01OdDh6d3liWGhTZG9ob1B6N2FjMW50SHd0VG02bGYtT0RnNExOLTJDUDhKT0ZmcHZrcW53X0lmVkV3ZjI3Uk0wT0NwbFlvMUpBSUNiWHBETjczRnpXNE40Z0JwMUdSM3JLTFdJYmowcUVLMEFTVzR2aXlwSTQ2OXBOU0FUaTNRc3NldFcyMkkxZ1FO0gHMAUFVX3lxTE9JeG01eXVaTFIxNnU2RXlLMUhCR0dHNUhZRUU4TVl0VU0yczdWY2xlWE9UMnBHUkVFQzhMMlhvT19PcGx5anJkS1J1R2RLNXF1Z3o1ZF9nMG9UbFpGNVJ2WDFnQjNmdlFKNl80TkV2RGs1cU5YS3N3eFk3Tko4b2NDQktJZDJ2OFRhSk94MW9uN2E4VWdRSnhJQUtWZW45Wk9SM3ZiMFFDMXk2Wl9fUmNibmluam81Nm5DOHgzMXJBelFFS2VrLW40cnlNVQ?oc=5"
+      "source": "thitruongtaichinhtiente.vn",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSEo0ellSQjgtQVZEZ3E0YVMwV1gyS0VJWHJ4Q0lqLUsxcUR5eVM5S0gwZTRFM1J5RWt3Tm5ZRFRfM1hRWG5VcmhrSHB0cWFOdmltdEFySFdCN21EYlBHcXBxSm9DR1JxdTQtMTcyWWg4Z0h3cXQwb0ZzRWFicl9Ed0pWNllHd211R3B3QkZDSEZvZzlkeEtPYlBJenhMQzNrTkkwX2dNOHlQOG0zeUpHUGxwcWFaV1I4QWlrWXBSX2w1WWtiU0pGUmpsdzZNdWJ6TkhzNndrQU5RWnA4MUoxQTZSNlRiSDE2ZmtlRkhHTQ?oc=5"
     },
     {
       "date": "2026-12-22",
@@ -711,11 +702,11 @@
     {
       "date": "2026-12-21",
       "type": "Cổ tức tiền mặt",
-      "content": "Ngày 30/12, SHB chốt danh sách cổ đông để chi trả cổ tức bằng tiền mặt với tỷ lệ 6%",
+      "content": "Ngân hàng Sài Gòn - Hà Nội (SHB) chốt danh sách cổ đông để chi trả cổ tức bằng tiền mặt với tỷ lệ 6%",
       "ratio": "10%",
       "value": 500,
-      "source": "thitruongtaichinhtiente.vn",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNOGdLbjJLRjAwTm5ZdzFFT2RYQkdfbk1DQkp1MzZhRDA2VGVseThGQ0x6VHo3a1JWYWdDM2J5dm50LU5iSVE1aGRHR3hrd0xFSDRMM1pkNU9PYk5ZTkh1UV9vTlpxY01lQUliY19sMXM2OVU2NVg2eDJrQTZtSmdtQ1FaT0JMNkx4cXFtbjJFS3JQRW9GdkROdlJPVFl0bVlmZ3RHLU1wS1ItM0tHd0l3U2t6MTNXYzFSbWMySW5UNjYzYlRVUVE?oc=5"
+      "source": "Báo Pháp Luật Việt Nam",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNajBCdURPTDFEbTZvR09hU0NrdzlSTkktRTB6TkFjNUs0OVhDOWVhUFNlX0dOa3c4NnJydER1MEtvb2RzWURxYUJhdWxKd2NmblQyT25SaVZuSGpMX3JlZkl2NEl1TTJlY3dMbm1yNFJjRXZKVXpTcEhrN0F4YkN2NTFZTTQ0WmtkY2ZvOXlsQTJ1R21VOUp1dVV5ZEhkRzgxUGlkbFM1R2dpRVU3OHJKRmhkdVAxV2tZcVVrbXdVUm9WSGZJRTlrQXZURWFKQQ?oc=5"
     },
     {
       "date": "2026-12-20",
@@ -725,24 +716,6 @@
       "value": 500,
       "source": "BÁO SÀI GÒN GIẢI PHÓNG",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQT0JucU81bndON0pEREJHNHBBak9raHExYm1BUUQzRmhzMkV3VkRPdDhqeWxIcFRtcWJUSU5nbmwzbUxJVEZ2NUg3WlhKaE9wSXpPUDVhUngwc0NRaHA4MTYwTklWMWt2d2FTekFKQjZ5emRNb3FOQWNRWDc4dTMxQjFiNWZxRnVoX3ZmTFRZZExKQUdqcHlJZzJkRnM1UFJVWkUwNHNLSnJvckRMMXMwRTc3dw?oc=5"
-    },
-    {
-      "date": "2026-12-20",
-      "type": "Phát hành / Tăng vốn",
-      "content": "SMC lần thứ hai gia hạn chào bán 36,8 triệu cổ phiếu, giá phát hành cao hơn thị giá",
-      "ratio": "—",
-      "value": null,
-      "source": "Tạp chí Thương trường",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd3VnUzBBcUxtSnlwQ3BFLWFzWUd5RGs4ZkJKQkV0NmVRTDdhdmF5NXBEVy1lNEhBOVpXZGU3b1duUnFxdm1UNlIwV1J4RERiTU9UbmFCN0xPY3BISjkzV2ExV2IxcE0xWi0zZ0UweU9walY5bVJma3V0SHcxM1BjSS1UeEQ3TTdXRDltNnhKTl93MkNGVllDT0c5UGZBM3hTX0J2SkxZYnZYVWNiZEZpYUxVOEVkcV9SaWUzRWR6MGpmSVdF?oc=5"
-    },
-    {
-      "date": "2026-12-12",
-      "type": "Phát hành / Tăng vốn",
-      "content": "Ngân hàng Nhà nước chấp thuận cho SHB tăng vốn điều lệ lên 53.228 tỷ đồng sau ba đợt phát hành",
-      "ratio": "—",
-      "value": null,
-      "source": "Báo Pháp Luật Việt Nam",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNUV9mZDhVbDRNZDh4YnhZYUpuM29Md1BqUHM1ZUhjVW1XdzBmOWswLVR6WlZmNmI0M3o3Q1BIVzg4R2lpWHliMlF3SWZGeTVIM1BLbm5yS1FkX05ic3laMG5qdWlYTlVUQ0NScWFTaElQQjVtU3pib1p4bnF0RzVqVUJhcklxRVZza2FVM0xOWEd5aW1mMllHYW1DTk1ETGVDNDB2U0toYlgyM29BSjI0dnNrVEdpVVI4ZUotMmswQVMyRERfcS1od1ZFMmI?oc=5"
     },
     {
       "date": "2026-12-11",
@@ -1540,7 +1513,7 @@
     "sharpeRatio": 0.8,
     "sortinoRatio": 1.14,
     "beta": 1.0,
-    "riskFreeRate": 4.49,
+    "riskFreeRate": 4.47,
     "ratings": {
       "volatility": "Cao",
       "drawdown": "Trung bình",
@@ -1620,131 +1593,123 @@
       "buckets": [
         {
           "index": 0,
-          "priceLow": 11900,
-          "priceHigh": 12205,
-          "priceMid": 12052,
-          "volume": 24904200.0,
-          "volumePercent": 4.1
+          "priceLow": 11250,
+          "priceHigh": 11620,
+          "priceMid": 11435,
+          "volume": 14589300.0,
+          "volumePercent": 2.4
         },
         {
           "index": 1,
-          "priceLow": 12205,
-          "priceHigh": 12510,
-          "priceMid": 12358,
-          "volume": 0.0,
-          "volumePercent": 0.0
+          "priceLow": 11620,
+          "priceHigh": 11990,
+          "priceMid": 11805,
+          "volume": 11693500.0,
+          "volumePercent": 1.9
         },
         {
           "index": 2,
-          "priceLow": 12510,
-          "priceHigh": 12815,
-          "priceMid": 12662,
-          "volume": 13355900.0,
+          "priceLow": 11990,
+          "priceHigh": 12360,
+          "priceMid": 12175,
+          "volume": 13210700.0,
           "volumePercent": 2.2
         },
         {
           "index": 3,
-          "priceLow": 12815,
-          "priceHigh": 13120,
-          "priceMid": 12968,
-          "volume": 76466600.0,
-          "volumePercent": 12.5
+          "priceLow": 12360,
+          "priceHigh": 12730,
+          "priceMid": 12545,
+          "volume": 0.0,
+          "volumePercent": 0.0
         },
         {
           "index": 4,
-          "priceLow": 13120,
-          "priceHigh": 13425,
-          "priceMid": 13272,
-          "volume": 121435300.0,
-          "volumePercent": 19.9
+          "priceLow": 12730,
+          "priceHigh": 13100,
+          "priceMid": 12915,
+          "volume": 67206800.0,
+          "volumePercent": 11.0
         },
         {
           "index": 5,
-          "priceLow": 13425,
-          "priceHigh": 13730,
-          "priceMid": 13578,
-          "volume": 106895100.0,
-          "volumePercent": 17.5
+          "priceLow": 13100,
+          "priceHigh": 13470,
+          "priceMid": 13285,
+          "volume": 136807900.0,
+          "volumePercent": 22.4
         },
         {
           "index": 6,
-          "priceLow": 13730,
-          "priceHigh": 14035,
-          "priceMid": 13882,
-          "volume": 90590500.0,
-          "volumePercent": 14.9
+          "priceLow": 13470,
+          "priceHigh": 13840,
+          "priceMid": 13655,
+          "volume": 117878200.0,
+          "volumePercent": 19.3
         },
         {
           "index": 7,
-          "priceLow": 14035,
-          "priceHigh": 14340,
-          "priceMid": 14188,
-          "volume": 39196000.0,
-          "volumePercent": 6.4
+          "priceLow": 13840,
+          "priceHigh": 14210,
+          "priceMid": 14025,
+          "volume": 106377100.0,
+          "volumePercent": 17.4
         },
         {
           "index": 8,
-          "priceLow": 14340,
-          "priceHigh": 14645,
-          "priceMid": 14492,
-          "volume": 51561100.0,
-          "volumePercent": 8.5
+          "priceLow": 14210,
+          "priceHigh": 14580,
+          "priceMid": 14395,
+          "volume": 59284700.0,
+          "volumePercent": 9.7
         },
         {
           "index": 9,
-          "priceLow": 14645,
+          "priceLow": 14580,
           "priceHigh": 14950,
-          "priceMid": 14798,
+          "priceMid": 14765,
           "volume": 84991000.0,
           "volumePercent": 13.9
         }
       ],
       "poc": {
-        "index": 4,
-        "priceLow": 13120,
-        "priceHigh": 13425,
-        "priceMid": 13272,
-        "volume": 121435300.0,
-        "volumePercent": 19.9
+        "index": 5,
+        "priceLow": 13100,
+        "priceHigh": 13470,
+        "priceMid": 13285,
+        "volume": 136807900.0,
+        "volumePercent": 22.4
       },
       "hvn": [
         {
-          "index": 3,
-          "priceLow": 12815,
-          "priceHigh": 13120,
-          "priceMid": 12968,
-          "volume": 76466600.0,
-          "volumePercent": 12.5
-        },
-        {
-          "index": 4,
-          "priceLow": 13120,
-          "priceHigh": 13425,
-          "priceMid": 13272,
-          "volume": 121435300.0,
-          "volumePercent": 19.9
-        },
-        {
           "index": 5,
-          "priceLow": 13425,
-          "priceHigh": 13730,
-          "priceMid": 13578,
-          "volume": 106895100.0,
-          "volumePercent": 17.5
+          "priceLow": 13100,
+          "priceHigh": 13470,
+          "priceMid": 13285,
+          "volume": 136807900.0,
+          "volumePercent": 22.4
         },
         {
           "index": 6,
-          "priceLow": 13730,
-          "priceHigh": 14035,
-          "priceMid": 13882,
-          "volume": 90590500.0,
-          "volumePercent": 14.9
+          "priceLow": 13470,
+          "priceHigh": 13840,
+          "priceMid": 13655,
+          "volume": 117878200.0,
+          "volumePercent": 19.3
+        },
+        {
+          "index": 7,
+          "priceLow": 13840,
+          "priceHigh": 14210,
+          "priceMid": 14025,
+          "volume": 106377100.0,
+          "volumePercent": 17.4
         },
         {
           "index": 9,
-          "priceLow": 14645,
+          "priceLow": 14580,
           "priceHigh": 14950,
-          "priceMid": 14798,
+          "priceMid": 14765,
           "volume": 84991000.0,
           "volumePercent": 13.9
         }
@@ -1752,47 +1717,47 @@
       "lvn": [
         {
           "index": 0,
-          "priceLow": 11900,
-          "priceHigh": 12205,
-          "priceMid": 12052,
-          "volume": 24904200.0,
-          "volumePercent": 4.1
+          "priceLow": 11250,
+          "priceHigh": 11620,
+          "priceMid": 11435,
+          "volume": 14589300.0,
+          "volumePercent": 2.4
         },
         {
           "index": 1,
-          "priceLow": 12205,
-          "priceHigh": 12510,
-          "priceMid": 12358,
-          "volume": 0.0,
-          "volumePercent": 0.0
+          "priceLow": 11620,
+          "priceHigh": 11990,
+          "priceMid": 11805,
+          "volume": 11693500.0,
+          "volumePercent": 1.9
         },
         {
           "index": 2,
-          "priceLow": 12510,
-          "priceHigh": 12815,
-          "priceMid": 12662,
-          "volume": 13355900.0,
+          "priceLow": 11990,
+          "priceHigh": 12360,
+          "priceMid": 12175,
+          "volume": 13210700.0,
           "volumePercent": 2.2
         },
         {
-          "index": 7,
-          "priceLow": 14035,
-          "priceHigh": 14340,
-          "priceMid": 14188,
-          "volume": 39196000.0,
-          "volumePercent": 6.4
+          "index": 3,
+          "priceLow": 12360,
+          "priceHigh": 12730,
+          "priceMid": 12545,
+          "volume": 0.0,
+          "volumePercent": 0.0
         }
       ],
       "priceRange": {
-        "min": 11900,
+        "min": 11250,
         "max": 14950
       },
-      "totalVolume": 609395700
+      "totalVolume": 612039200
     },
     "moneyFlow": {
-      "vpci": 1.31,
+      "vpci": 1.39,
       "vpciStatus": "STRONG_CONFIRMATION",
-      "cmf": -0.341,
+      "cmf": -0.412,
       "cmfStatus": "DISTRIBUTION",
       "obvTrend": "BEARISH_FLOW"
     },
@@ -1802,11 +1767,11 @@
       "state": "BALANCED_MARKET"
     },
     "tailRisk": {
-      "skewness": 0.66,
-      "kurtosis": 1.13,
-      "var95": 3.39,
-      "var99": 4.99,
-      "es95": 4.6,
+      "skewness": 0.53,
+      "kurtosis": 0.98,
+      "var95": 3.77,
+      "var99": 5.46,
+      "es95": 5.19,
       "es99": 5.47,
       "tailRiskAssessment": "Phân phối lợi suất bình thường"
     },
@@ -1822,6 +1787,104 @@
     "items": [
       {
         "id": "news-VND-1",
+        "title": "Đường Quảng Ngãi chốt ngày tạm ứng cổ tức tiền mặt tỷ lệ 10%",
+        "summary": "Bản tin phân tích về VND từ nguồn An ninh Tiền tệ. Cập nhật ngày 2026-12-28.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-28",
+        "source": "An ninh Tiền tệ",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNHR2LUttNC05cF9PVXdGNmRVV19OdEpuUFZacXl0VmUzVEwtYzJZLWxuSDJhczFNdHBGdzVJSURRalNFLU5zSXlkZjBySTdMdlBqSU9RSFJRQU1xdjZIWE9qclpuRXdFUXcxTmJMZW9GUzZKV1B2LUtIVDY5Q2NZbUhoUU1WaXVaZWJxSmdFZ1VWY2pULXU5UHlqaHlLckk3VnFuTEsxVnRZQnFq?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-2",
+        "title": "Roman E&C Huy Động 540 Tỷ Đồng Trái Phiếu Lãi Suất Cao",
+        "summary": "Bản tin phân tích về VND từ nguồn VnBusiness. Cập nhật ngày 2026-12-28.",
+        "category": "macro",
+        "categoryLabel": "Vĩ Mô & Chính Sách",
+        "date": "2026-12-28",
+        "source": "VnBusiness",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVllIRi1heU9vS2oyQ1h1TmVFZ2VxS215VldhaUZXSjY5Yk5IeXZNMXhTNUdGbnNfdWYtd1RwWHlkMDRlZzBSMUtMRlllVnpYQ3dkR1lwRTdZS3JIcXgyMW5vckR0MEJBeWJLWVlHU0ZvZjFMZ2NVVlVBY2dzdTEyU1RoRnd1SmhwN0x3eTJSTUpmZnRMaXpxYg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-3",
+        "title": "Đấu giá 99 vị trí kinh doanh ở chùa Hương, thu hơn 150 tỉ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Báo Thanh Niên. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "Báo Thanh Niên",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVi1yXzJ3OExJOFhkYlM4al80dDFxUFpoSllXUWI3bTJwT3FiSGNtNzI3R0FKNXhTWmNDTUdEaXJJdjFSeGc2azgtRTFkWEVYeGpIUlIxS19BR1p1dDJZLVRLSlZDOE5wbmNlRjlYTERIYW9FeXNZX1N0MjlxMmpCSkNqTU1hMXAzQ19yRkV4QmVEYWRMdW9YTC13emdFaVNTS0JpRnRTS3c?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-4",
+        "title": "Từ IPO DNSE: Làm gì để vốn ngoại chọn ở lại?",
+        "summary": "Bản tin phân tích về VND từ nguồn Nhadautu.vn. Cập nhật ngày 2026-12-28.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-28",
+        "source": "Nhadautu.vn",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTjE3WHREUUJUaTdoNUtvaTM3TEU2VWd6SkZXNXhQUkNES1ZmaFFKNjNLekNuVWlIeUhYa3RqckF6bGhaUVhyeEZGLW9wbkVwdWF6bFlqc3RZWmllMUlQcEJzZVNNNkFzNDA4eE1nT1RQN3lDYnBtQ3FUNTBKSzhDSkp2aktsTXpIbW93cnBR?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-5",
+        "title": "BSR lập 3 kỷ lục trong năm 2026: Kiến tạo động lực tăng trưởng dài hạn",
+        "summary": "Bản tin phân tích về VND từ nguồn bsr.com.vn. Cập nhật ngày 2026-12-27.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-27",
+        "source": "bsr.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQy03Q1oydGN4bERpbFVNZ3JWb3JGUFowNUlWbmJHcktjbTcxaExjNXJ3UWpUZ2ZNVEhMdkhDNWREVjZEejlMTk5USkRLSU8xTUlyakc1Tm5VSi02cDByeU9SSVZGMkVuQ1JiSmFua3F1NVgtaVV2NVFiRWw4TG1nM01nT0UyX3p0aWZmWnY0N1RoaDJI?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-6",
+        "title": "I.P.A mang 60 triệu cổ phiếu VNDirect (VND) đi góp vốn",
+        "summary": "Bản tin phân tích về VND từ nguồn Người Quan Sát. Cập nhật ngày 2026-12-27.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-12-27",
+        "source": "Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSjRkWGhDd3Faamx2SkdsZnNMU2lMNzU3bmxzcG5wVUQ1TEN6emFtekhZOUlrSWhwSnFMbUpZd0xBTDN4eDl6ZEdZR1NDc2w0c2UzemlkcXI3WDNOV0JRTERUZERxVE9wbDMxeGlkWnhleW1ZY3U1RmZhUmRIT2NsV3otUkFtdTB4UENYZXFiblFLQQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-7",
+        "title": "Lịch chốt cổ tức tuần 28-31/12: PAT trả 60%, Sabeco chi gần 3.850 tỷ đồng",
+        "summary": "Bản tin phân tích về VND từ nguồn Hangthat.vn. Cập nhật ngày 2026-12-26.",
+        "category": "disclosure",
+        "categoryLabel": "Công Bố TT & Cổ Tức",
+        "date": "2026-12-26",
+        "source": "Hangthat.vn",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdzhjc2RVQ0RBSnBCOXNuOTdTYVBrWU1KZlhKSmVWemNTMElMQlA1TXM4TGs2ZnRhLW4xYWlHUHdWX3FmakR0OHVFQlBqcUN1YU5iMkNidkJ0dWd3NkpQU1JTcS1kWEZfQXZva3NKRURpM2VHazhYRmRXTGVEdWZaekFuc2g5UjFuWDhjcjd4TGtETDI4OUw2eVRSSklZRTFCMDZ5YmwtMHlFcVphaWlFVmRwaGJNWm5xSXMxSUhrejNvNTFN?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-8",
         "title": "Hải Phòng thu nội địa gần 104.000 tỷ đồng năm 2026",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Dân trí. Cập nhật ngày 2026-12-26.",
         "category": "biz",
@@ -1835,49 +1898,35 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-2",
+        "id": "news-VND-9",
         "title": "Cổ đông SHB liên tục đón tin vui: Cổ phiếu mua thêm được giao dịch từ 30/12, cổ tức bằng tiền mặt sắp về tài khoản",
-        "summary": "Bản tin phân tích về VND từ nguồn Reatimes.vn. Cập nhật ngày 2026-12-25.",
+        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-25.",
         "category": "disclosure",
         "categoryLabel": "Công Bố TT & Cổ Tức",
         "date": "2026-12-25",
-        "source": "Reatimes.vn",
-        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZ1V2cWQ5TERmN05hcWpYMmFfakctMU5NSnF0TU1aMkhsWkhIYktDNEJrdVlEMjFBR1JYZ0NUTHIzVy1JWFZ1dkJhU0M5TWMweDNYdGZrZ2w5dUdRdGJXdm5YeVVndDRkN1NkYnBvU0t0Sk5laW1xdlgwMFI3QkdKRDZsamRuSVQyejVhLWxEeDk3Nzlabk1xalJVV2hXZUdRV0dqNXpDQXdiaHROZjc1Y19mMEM1N3hSWWYtVFZKdmVuYlRQZjBGT29YY2R0M0w3QXFKaEE2OEplamNqT0p6SzZwOEp0MFJzLW5V?oc=5",
+        "source": "thitruongtaichinhtiente.vn",
+        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSEo0ellSQjgtQVZEZ3E0YVMwV1gyS0VJWHJ4Q0lqLUsxcUR5eVM5S0gwZTRFM1J5RWt3Tm5ZRFRfM1hRWG5VcmhrSHB0cWFOdmltdEFySFdCN21EYlBHcXBxSm9DR1JxdTQtMTcyWWg4Z0h3cXQwb0ZzRWFicl9Ed0pWNllHd211R3B3QkZDSEZvZzlkeEtPYlBJenhMQzNrTkkwX2dNOHlQOG0zeUpHUGxwcWFaV1I4QWlrWXBSX2w1WWtiU0pGUmpsdzZNdWJ6TkhzNndrQU5RWnA4MUoxQTZSNlRiSDE2ZmtlRkhHTQ?oc=5",
         "sentiment": "bullish",
         "sentimentValue": 1,
         "impact": "Rất cao",
         "weight": 2.0
       },
       {
-        "id": "news-VND-3",
-        "title": "Vietcombank (VCB), VietinBank (CTG) và SHB dự kiến chia cổ tức hơn 43.000 tỷ đồng, nâng mạnh vốn điều lệ",
-        "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-25.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-25",
-        "source": "Báo Pháp Luật Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaEwtVWdlZnBOb2xqRjdhWDVyV3A1TEdmdUU1Y09zTHp2Ym1uVHBlVlB5UDlJRlF5MnZoMTZKZTgxVVNYeXppMmdPdjZGRTd0ajJGN2RkYnBBX3dFcWxHSGN0Z1JjbzZmdjl3eEhrTElRWWViYkR4VzN5MjdZMXBpVmF1d1lnSWY4aTBXMGl5bXA5Nm42bXl5eng0akk4eGgwdXBULUtWYktkZHBpNjMxQjZvT0tscUdUYXRmdTNhaW9DUlVVT3JTS0NXdjFVZEJOVVE?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-4",
-        "title": "Kết quả Vietlott Mega 6/45 ngày 25/12/2026 Jackpot hơn 21,2 tỷ đồng vô chủ",
-        "summary": "Bản tin phân tích về VND từ nguồn VietnamBiz. Cập nhật ngày 2026-12-25.",
+        "id": "news-VND-10",
+        "title": "Thủ tướng Lê Minh Hưng: Đưa kết cấu hạ tầng trở thành động lực tăng trưởng - Thông tấn xã Việt Nam (TTXVN)",
+        "summary": "Bản tin phân tích về VND từ nguồn Thông tấn xã Việt Nam (TTXVN). Cập nhật ngày 2026-12-25.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-25",
-        "source": "VietnamBiz",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRVVrc2hUMU94VW1xZTZEWldFV2ZhVTI2N1JVTlM3VmptSndpUUNVRHBEWmM4SE5PbWFra1NaLUZUcWtHRnU0ajg2WWhlenJLNXRWY2o4b216ODNhcGE1b3Z1VFk1NmhndmxfdTA3ODh4bVdDSTJnTklHbmNxOVB4dXgzWDN4M0ZsYU5yQlBFN21Kd1ZIdjBwUllzS3dGVXBKQmdMelhHel9oYVJGWk12ME11UQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
+        "source": "Thông tấn xã Việt Nam (TTXVN)",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOX0lCWjF2R3g2bDlmMERCeXRHNkV4dEo5cGNwNUhXaGY2SXpDZ0UxY1hRY1FpQmF2RkVQcDVnYk5sRnBNdjRQdmtKV1B0NnUyU1otZENsY3Bhei04VDAwVV9uZGNQLWFXUUR1ZWFyTXFFTkNTSUpsd3dMVUZPbk1Lbk5OZS1XLV9aclFLeWlwLXNWTVZsQjM3Si05dWNoRUFyTzBaUVB4RXQxZFo3X29LWDVsNkFCZnFqN0FBUGhfY01yMU1sNkxqQ2V3?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Cao",
+        "weight": 1.5
       },
       {
-        "id": "news-VND-5",
+        "id": "news-VND-11",
         "title": "HDBank đón thêm 5 cổ đông tổ chức nước ngoài",
         "summary": "Bản tin phân tích về VND từ nguồn Mekong ASEAN. Cập nhật ngày 2026-12-24.",
         "category": "biz",
@@ -1891,13 +1940,13 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-6",
+        "id": "news-VND-12",
         "title": "Tổng Công ty Lọc hoá dầu Bình Sơn",
-        "summary": "Bản tin phân tích về VND từ nguồn BSR. Cập nhật ngày 2026-12-24.",
+        "summary": "Bản tin phân tích về VND từ nguồn Lọc hóa dầu Bình Sơn. Cập nhật ngày 2026-12-24.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-24",
-        "source": "BSR",
+        "source": "Lọc hóa dầu Bình Sơn",
         "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZGdyS0VyX0NBS0dQSE12WDg4TkJ1akdjNmE4QkstQ2NhU1VobnY1VmttTGl0RW9fS3FGdDJrYVpQbnBEQUg0SHpZVFpTR3I1MFJ1Tld4MXBPNHVfa3VpTUZZbXkxTmJxS2dKN1ZzTkVwdmlVVFRiMU5HeDlaVkg5aHY1N2VDMVlId3lFbWxuQnYzZzlpdW94RW1FRUl5cll6MFE1T1diWUxXRGpjYWd3MjhyckdMSlJ3d0JVd2xiSHN2SHotMzhPN3R2MnBCcXdkdXZn?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
@@ -1905,49 +1954,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-7",
-        "title": "PVFCCo - Phú Mỹ (DPM) ước vượt kế hoạch năm, củng cố các động lực tăng trưởng mới cho 2027",
-        "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-24.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-24",
-        "source": "Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUW9WS0lYZnlpNER0S1JvbkhaYS1zU2NIVGpyX0QtT0lqM1ZNZGdvT1pyU3Vid2x1S01EQko0dDV1MjhQa01OdDh6d3liWGhTZG9ob1B6N2FjMW50SHd0VG02bGYtT0RnNExOLTJDUDhKT0ZmcHZrcW53X0lmVkV3ZjI3Uk0wT0NwbFlvMUpBSUNiWHBETjczRnpXNE40Z0JwMUdSM3JLTFdJYmowcUVLMEFTVzR2aXlwSTQ2OXBOU0FUaTNRc3NldFcyMkkxZ1FO0gHMAUFVX3lxTE9JeG01eXVaTFIxNnU2RXlLMUhCR0dHNUhZRUU4TVl0VU0yczdWY2xlWE9UMnBHUkVFQzhMMlhvT19PcGx5anJkS1J1R2RLNXF1Z3o1ZF9nMG9UbFpGNVJ2WDFnQjNmdlFKNl80TkV2RGs1cU5YS3N3eFk3Tko4b2NDQktJZDJ2OFRhSk94MW9uN2E4VWdRSnhJQUtWZW45Wk9SM3ZiMFFDMXk2Wl9fUmNibmluam81Nm5DOHgzMXJBelFFS2VrLW40cnlNVQ?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-VND-8",
-        "title": "HD Securities chào sàn HOSE ngày 31/12, định giá khoảng 1,8 tỷ USD",
-        "summary": "Bản tin phân tích về VND từ nguồn Hangthat.vn. Cập nhật ngày 2026-12-24.",
-        "category": "analyst",
-        "categoryLabel": "Phân Tích CTCK",
-        "date": "2026-12-24",
-        "source": "Hangthat.vn",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS182Mi1ZYXRxWVdDa1lTNHpHRE05MWtaem9Tcm9jcUNub2tLVm1nOVJpRU5lVFdLX1UwNXdvSDhERm9EQWREM3gzS2dHeHV4andETUZTekhhWlZocTFobC0yVTZQVDQ2SmpHNHlWVEYydXByUFJTUUZHTnRwZXRYV2Q1Z01YU3l4R2V2QzRTZ2swWDAxZ3g4eHdnRFBCY2ZWanZCdFdCQ0QzVHNtZEhYODhPZzdDaFZzamZwSkZR?oc=5",
+        "id": "news-VND-13",
+        "title": "Báo cáo ngành dược Việt Nam Q3/2026: Lợi nhuận phân hóa, cạnh tranh phân phối",
+        "summary": "Bản tin phân tích về VND từ nguồn VIRAC. Cập nhật ngày 2026-12-23.",
+        "category": "sector",
+        "categoryLabel": "Ngành & Dự Án",
+        "date": "2026-12-23",
+        "source": "VIRAC",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCTW5NTXhtaG9NUHZYd05UbWRreUl1VlBkTzctd2QzTHA1VnQ3MGdweVFpbWc5OHVNZlhIcE9ZQUdrZUtJTVRCanRhVk5DR2RDTm5QaTZjRFZmWGh0Ti14V3RKSVhRWlU?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-9",
-        "title": "Tăng cường phòng, chống rửa tiền trong lĩnh vực kinh doanh bất động sản trên địa bàn tỉnh Lào Cai",
-        "summary": "Bản tin phân tích về VND từ nguồn Thuonghieucongluan.com.vn. Cập nhật ngày 2026-12-23.",
-        "category": "sector",
-        "categoryLabel": "Ngành & Dự Án",
-        "date": "2026-12-23",
-        "source": "Thuonghieucongluan.com.vn",
-        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQRXJxUkR3SXh4ZzNCSXU4TXVHN0VzSnJvRWV4Z2M3SFlyUmpnd2xJN3ZCUFg0dTBuOWRBdGhGblVoYlR4MVRJUG8teFpwVl90LVhFQ3JNamc4SEtjeWkxc1dwdjBwTHRpT0dGMDNaSzh6dTVITTBHSGtNSTI4c3ZpbE5SclMwMXhfaHRZdGdCX2dBNDBpeFEyZ2RpTzRmZndqU0RyQW5ZTWZOZmJnNjdfOHRmdEFpTW5hSnk2UTduZURfSjdsNUhkeWEtelFVSUxjd0p5REYycFBJdkE?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-10",
+        "id": "news-VND-14",
         "title": "IPA sắp chuyển nhượng 60 triệu cổ phiếu Chứng khoán VNDirect (VND)",
         "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-22.",
         "category": "analyst",
@@ -1961,21 +1982,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-11",
-        "title": "IPA đem 60 triệu cổ phiếu VND góp vốn vào một công ty con",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOUlUVjB6LVoxLUV4WXlZMVE0SlhCU3ByekE5aEFCbGNZaXNsUDNZa2lVcW53eVBvVFFjbFJnN25lVUNPWXJhX2RpZ2t4Z1FLOFh0Q0NXQVQ3RFdabnRpT0JfY2QxNFdvNndySzZwYmZyVzNRTW12RUZRd1ZDZUlaeGlVSUY2ZzVRTWozN0hXejFZeWRfUWRJNEtUNlVodw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-12",
+        "id": "news-VND-15",
         "title": "Công ty của vợ chồng bà Phạm Minh Hương đem 60 triệu cổ phiếu VNDirect (VND) đi góp vốn, giá trị hơn 800 tỷ đồng",
         "summary": "Bản tin phân tích về VND từ nguồn TradingView. Cập nhật ngày 2026-12-22.",
         "category": "analyst",
@@ -1989,49 +1996,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-13",
-        "title": "Hé lộ nước đi mới của IPA với 60 triệu cổ phiếu VND!",
-        "summary": "Bản tin phân tích về VND từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcnVhN1RYNzdGMVV1R3JTeUtUZklLLWpJeEpmc0w3MTVOZl9iVmJnTmZhQWV2YTQ3cTZVN2RjdnA0MXJCQkpWemNlRkU4TEJvM1dhVkw0SXQ2QkFZTTVuZ2g4WFVZdWJSSlhVZldRRG9lZnF6aXFGQnMzNUJJYnp5aHBwVThQcWFtUnNJYndMdzAybjRzZmtV?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-14",
-        "title": "IPA góp vốn vào công ty con bằng 60 triệu cp VND",
-        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbHRldkJjSjJpa09wcG41ZnVkU3pmNlZnaVd0RGJGcnctOTFocWtoalRKRjB5WXh2WEcwZlduYXFLVTF5eElPVGdEOHhPNHMtb0VUT1RkUXhLaU91QUF1OXNXTUM5ZGNGeml5SjRwcm1lcktyWldWSWp1TWVhTHZKV2hqUVhpOXdOb0VGck5wQXJoclBrRFNpMg?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-15",
-        "title": "Công ty của vợ chồng bà Phạm Minh Hương đem 60 triệu cổ phiếu VND đi góp vốn vào một công ty con",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Doanh nhân trẻ. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Tạp chí Doanh nhân trẻ",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTjdUTWRITVhtQk9WYS1iYWJJZlBVUkljWkR4QW9OQWhEZDhIUURoRjAxTWdhVzkzUXg0ei15X0xCOWwwemlodFNHNktOMEl1bzRqanM5dVB2Y2ZQQXp0UlhSbDBWbmhpazg1dHZveE14ZnNSR1FnNW1Ma0h2aHU2b1dOLTZ0aXdqU1E2dDZzSDEya1N0empSbkY0WGhnR0pUeHpFeFZDQk9BV1dZSU5Wb1VfUUxUSWRVcHVHV25YNjJtVThCRjQ4Q1NZckFYcDdzRWc?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
         "id": "news-VND-16",
+        "title": "IPA đem 60 triệu cổ phiếu VND góp vốn vào một công ty con",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOUlUVjB6LVoxLUV4WXlZMVE0SlhCU3ByekE5aEFCbGNZaXNsUDNZa2lVcW53eVBvVFFjbFJnN25lVUNPWXJhX2RpZ2t4Z1FLOFh0Q0NXQVQ3RFdabnRpT0JfY2QxNFdvNndySzZwYmZyVzNRTW12RUZRd1ZDZUlaeGlVSUY2ZzVRTWozN0hXejFZeWRfUWRJNEtUNlVodw?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-17",
         "title": "VND: IPA đăng ký chuyển quyền 60 triệu cổ phiếu",
         "summary": "Bản tin phân tích về VND từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -2045,7 +2024,49 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-17",
+        "id": "news-VND-18",
+        "title": "IPA góp vốn vào công ty con bằng 60 triệu cp VND",
+        "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbHRldkJjSjJpa09wcG41ZnVkU3pmNlZnaVd0RGJGcnctOTFocWtoalRKRjB5WXh2WEcwZlduYXFLVTF5eElPVGdEOHhPNHMtb0VUT1RkUXhLaU91QUF1OXNXTUM5ZGNGeml5SjRwcm1lcktyWldWSWp1TWVhTHZKV2hqUVhpOXdOb0VGck5wQXJoclBrRFNpMg?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-19",
+        "title": "Công ty của vợ chồng bà Phạm Minh Hương đem 60 triệu cổ phiếu VND đi góp vốn vào một công ty con",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Doanh nhân trẻ. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "Tạp chí Doanh nhân trẻ",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTjdUTWRITVhtQk9WYS1iYWJJZlBVUkljWkR4QW9OQWhEZDhIUURoRjAxTWdhVzkzUXg0ei15X0xCOWwwemlodFNHNktOMEl1bzRqanM5dVB2Y2ZQQXp0UlhSbDBWbmhpazg1dHZveE14ZnNSR1FnNW1Ma0h2aHU2b1dOLTZ0aXdqU1E2dDZzSDEya1N0empSbkY0WGhnR0pUeHpFeFZDQk9BV1dZSU5Wb1VfUUxUSWRVcHVHV25YNjJtVThCRjQ4Q1NZckFYcDdzRWc?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-20",
+        "title": "Hé lộ nước đi mới của IPA với 60 triệu cổ phiếu VND!",
+        "summary": "Bản tin phân tích về VND từ nguồn 24HMoney. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "24HMoney",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcnVhN1RYNzdGMVV1R3JTeUtUZklLLWpJeEpmc0w3MTVOZl9iVmJnTmZhQWV2YTQ3cTZVN2RjdnA0MXJCQkpWemNlRkU4TEJvM1dhVkw0SXQ2QkFZTTVuZ2g4WFVZdWJSSlhVZldRRG9lZnF6aXFGQnMzNUJJYnp5aHBwVThQcWFtUnNJYndMdzAybjRzZmtV?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-21",
         "title": "VND: Thông báo giao dịch cổ phiếu của tổ chức có liên quan đến người nội bộ CTCP Tập đoàn Đầu tư I.P.A",
         "summary": "Bản tin phân tích về VND từ nguồn Vietstock. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -2059,7 +2080,21 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-18",
+        "id": "news-VND-22",
+        "title": "Chủ tịch một ông lớn bất động sản muốn xuống tiền gom cổ phiếu giữa lúc thị giá giảm gần 40%",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-12-22.",
+        "category": "sector",
+        "categoryLabel": "Ngành & Dự Án",
+        "date": "2026-12-22",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZERMZ2k1ZzdaaUF0eVZRRmtwOWtsNGNwN3FVZlVnaUZ4MzFSVHA1RENhWEtvNDMzSVZDTnZmUVRNUEU1azVVX19VbGlOeFo2R01DWTdlQ3dDNGttNVZRMjd2WVJNdnU5R25CWUN5a1JLTmdkeFhrbHNHLV9fSkFwekxrTW9EaWpFXzZ5ZnRkZEw1aHpKZjhvOWhXV2poeFZUbHdOUG9menAyY1g1elY0bFNsX0J0NGRrRlBHdEF1QWV5SnRQYmpLd0FrTQ?oc=5",
+        "sentiment": "bearish",
+        "sentimentValue": -1,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-23",
         "title": "VNSteel chốt ngày chi 339 tỷ đồng tạm ứng cổ tức 2026",
         "summary": "Bản tin phân tích về VND từ nguồn An ninh Tiền tệ. Cập nhật ngày 2026-12-22.",
         "category": "disclosure",
@@ -2073,49 +2108,35 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-19",
-        "title": "Chứng quyền VHM.03.PHS.C.EU.Cash HOSE: CVHM2520",
-        "summary": "Bản tin phân tích về VND từ nguồn VietstockFinance. Cập nhật ngày 2026-12-22.",
+        "id": "news-VND-24",
+        "title": "Vinatex lập kỷ lục lợi nhuận, lần đầu tiến sát mốc 2.000 tỷ đồng - Vietnam+ (VietnamPlus)",
+        "summary": "Bản tin phân tích về VND từ nguồn Vietnam+ (VietnamPlus). Cập nhật ngày 2026-12-22.",
         "category": "biz",
         "categoryLabel": "Kinh Doanh",
         "date": "2026-12-22",
-        "source": "VietstockFinance",
-        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWnZleUIxQkc4UEUwZ2FmQU9Gc1lrTzZHdl83ZjU1QUFwTWpiOXdGQllQZ19laXFSeWFBQ3pCaUNfTlY1X0lvd3RoZTFTTWh2S1QwS3MxbEstTTVaTkFDX2dweWFGSy1zdnRmRW0xZGJqT1JHWkFiamZyVzBTSG1sZi1SVkpLZTVGUU1GMmh5RQ?oc=5",
+        "source": "Vietnam+ (VietnamPlus)",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaU1WMzhIS1prY1ZmXzNlSTQ5YzBkdTVvVEo3SGN6eDR0U1ROYnBlclFFUl91NlFjQUZJc2IwWTdKakl2dzlIUWNqUUQ4QzRCTmNvMzhGN3RkSFprM0p4Q2c0NncyM05sdExEUnI4M2x0TzJTX29VYVI0dEdvUnZHeTc1TTVYVHRuVGZkNWJ5ZTU3MmZuV2loM0lscUdsbHRUU2lNUFY1eTg?oc=5",
+        "sentiment": "bullish",
+        "sentimentValue": 1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-25",
+        "title": "PVCFC: Chiến lược ESG không chỉ dừng ở cam kết",
+        "summary": "Bản tin phân tích về VND từ nguồn Baodautu.vn. Cập nhật ngày 2026-12-22.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-12-22",
+        "source": "Baodautu.vn",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxObU9rZ1h6RnlWWWN0OGFQZ25xQzZ5T0lkc2VBc2JEOXJ2WnFUallDLTBzcDZiVklZT3luaTVUd25hR2p1SkROVUxxQmxIMEl5cjkxck9YNVNZWW13a3lOalRicFc2MkxJa1NBaHVQRzBEdkt6aXpVZDMtQVNkd3NBMjlLOFU?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
         "weight": 1.0
       },
       {
-        "id": "news-VND-20",
-        "title": "PV GAS (GAS) báo doanh thu và lợi nhuận năm 2026 cao kỷ lục, đặt kế hoạch lãi 12.900 tỷ đồng năm 2027",
-        "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-22.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-22",
-        "source": "Báo Pháp Luật Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUlJ3VFJjM3plYlVwYXJ5bG9RUWVGaVhyYlpEQkVVdVJLd25nWlpsMFdBeFQxMkVXU0sxNko3cWpJUlNCYU1FV0J2Z1JEOXRQVzBqaV9CTy1WVmdZLWZXNzZ2czZyWFJHd0hFbTZHYTY4c2d1Q1RfOEFkTVMyT3hUMURUNldPcGxoWTdxN2RzbWFiOUhSbzRrWS02Skt3VTlEWVdWRDdGUVF6NWRFa2UxVU5HZHVoYmg5X3RETkhfU3plMWdzMF9ZT0Q2RTI4RUF4Z0E?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-21",
-        "title": "Ngày 30/12, SHB chốt danh sách cổ đông để chi trả cổ tức bằng tiền mặt với tỷ lệ 6%",
-        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-21.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-21",
-        "source": "thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNOGdLbjJLRjAwTm5ZdzFFT2RYQkdfbk1DQkp1MzZhRDA2VGVseThGQ0x6VHo3a1JWYWdDM2J5dm50LU5iSVE1aGRHR3hrd0xFSDRMM1pkNU9PYk5ZTkh1UV9vTlpxY01lQUliY19sMXM2OVU2NVg2eDJrQTZtSmdtQ1FaT0JMNkx4cXFtbjJFS3JQRW9GdkROdlJPVFl0bVlmZ3RHLU1wS1ItM0tHd0l3U2t6MTNXYzFSbWMySW5UNjYzYlRVUVE?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-22",
+        "id": "news-VND-26",
         "title": "Ngân hàng Sài Gòn - Hà Nội (SHB) chốt danh sách cổ đông để chi trả cổ tức bằng tiền mặt với tỷ lệ 6%",
         "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-21.",
         "category": "disclosure",
@@ -2129,21 +2150,21 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-23",
-        "title": "SHB chốt ngày thanh toán gần 3.200 tỷ đồng cổ tức tiền mặt, tỷ lệ 6%",
+        "id": "news-VND-27",
+        "title": "Ngày 30/12, SHB chốt danh sách cổ đông để chi trả cổ tức bằng tiền mặt với tỷ lệ 6%",
         "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-21.",
         "category": "disclosure",
         "categoryLabel": "Công Bố TT & Cổ Tức",
         "date": "2026-12-21",
         "source": "thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMFdPVzFHR2ZGaVBUVGw2YnRob0ZVdm12bHFxblU1OHpheG1EX1VWQllqLTg5dUozc2dYSGVyeFI1a2xJeFl5N0ZtTlZ6SEktMGFSZ0dmcUtoUWhfVUI0a3IwOXhMYUw0X1ZwUnBxUmRLVW1Bd0ZUZjBSaUJUS0RRUHVUNjlzOVBOTnQ5RHZ3UU00WGZ3d092RVNMVXhYRzRkbFcwRVUxcDlYUW9fLWRyQzdB?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNOGdLbjJLRjAwTm5ZdzFFT2RYQkdfbk1DQkp1MzZhRDA2VGVseThGQ0x6VHo3a1JWYWdDM2J5dm50LU5iSVE1aGRHR3hrd0xFSDRMM1pkNU9PYk5ZTkh1UV9vTlpxY01lQUliY19sMXM2OVU2NVg2eDJrQTZtSmdtQ1FaT0JMNkx4cXFtbjJFS3JQRW9GdkROdlJPVFl0bVlmZ3RHLU1wS1ItM0tHd0l3U2t6MTNXYzFSbWMySW5UNjYzYlRVUVE?oc=5",
         "sentiment": "bullish",
         "sentimentValue": 1,
         "impact": "Rất cao",
         "weight": 2.0
       },
       {
-        "id": "news-VND-24",
+        "id": "news-VND-28",
         "title": "Công ty Than Miền Bắc chi hơn 362 tỷ đồng trả cổ tức tiền mặt cho cổ đông",
         "summary": "Bản tin phân tích về VND từ nguồn BÁO SÀI GÒN GIẢI PHÓNG. Cập nhật ngày 2026-12-20.",
         "category": "disclosure",
@@ -2157,21 +2178,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-25",
-        "title": "SMC lần thứ hai gia hạn chào bán 36,8 triệu cổ phiếu, giá phát hành cao hơn thị giá",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Thương trường. Cập nhật ngày 2026-12-20.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-20",
-        "source": "Tạp chí Thương trường",
-        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd3VnUzBBcUxtSnlwQ3BFLWFzWUd5RGs4ZkJKQkV0NmVRTDdhdmF5NXBEVy1lNEhBOVpXZGU3b1duUnFxdm1UNlIwV1J4RERiTU9UbmFCN0xPY3BISjkzV2ExV2IxcE0xWi0zZ0UweU9walY5bVJma3V0SHcxM1BjSS1UeEQ3TTdXRDltNnhKTl93MkNGVllDT0c5UGZBM3hTX0J2SkxZYnZYVWNiZEZpYUxVOEVkcV9SaWUzRWR6MGpmSVdF?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-26",
+        "id": "news-VND-29",
         "title": "IPA dùng 60 triệu cổ phiếu VNDirect để góp vốn vào công ty con",
         "summary": "Bản tin phân tích về VND từ nguồn news.cvs.vn. Cập nhật ngày 2026-12-18.",
         "category": "analyst",
@@ -2185,21 +2192,7 @@
         "weight": 1.0
       },
       {
-        "id": "news-VND-27",
-        "title": "Ngân hàng Nhà nước chấp thuận cho SHB tăng vốn điều lệ lên 53.228 tỷ đồng sau ba đợt phát hành",
-        "summary": "Bản tin phân tích về VND từ nguồn Báo Pháp Luật Việt Nam. Cập nhật ngày 2026-12-12.",
-        "category": "macro",
-        "categoryLabel": "Vĩ Mô & Chính Sách",
-        "date": "2026-12-12",
-        "source": "Báo Pháp Luật Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNUV9mZDhVbDRNZDh4YnhZYUpuM29Md1BqUHM1ZUhjVW1XdzBmOWswLVR6WlZmNmI0M3o3Q1BIVzg4R2lpWHliMlF3SWZGeTVIM1BLbm5yS1FkX05ic3laMG5qdWlYTlVUQ0NScWFTaElQQjVtU3pib1p4bnF0RzVqVUJhcklxRVZza2FVM0xOWEd5aW1mMllHYW1DTk1ETGVDNDB2U0toYlgyM29BSjI0dnNrVEdpVVI4ZUotMmswQVMyRERfcS1od1ZFMmI?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-28",
+        "id": "news-VND-30",
         "title": "SHB chính thức tăng vốn lên 53.228 tỷ đồng, chuẩn bị chia cổ tức 16%",
         "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-11.",
         "category": "disclosure",
@@ -2213,21 +2206,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-29",
-        "title": "SACOMBANK chốt ngày 22/12/2026 để cổ đông ứng cử, đề cử nhân sự vào Hội đồng quản trị và Ban kiểm soát nhiệm kỳ mới",
-        "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-12-11.",
-        "category": "disclosure",
-        "categoryLabel": "Công Bố TT & Cổ Tức",
-        "date": "2026-12-11",
-        "source": "thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPcGZHaGl3eldPRDRWc2JvenpQYUVUMjJVVEpMQmVTU1JnajVtcXlJTnF4MnRqMkpXaGp6VGlGR1B5b3RUYjFLM04wZ1pxM1N3amdPVUk1NjJVcE9ESHhIMlpfblNueUtWbWRRQnJmY282bnlxMXlsTFdSb0xLMmRja01xbXZrUWxwSUZrV2s4aUplLXhyMFVuWTlXa0Z5RWRFMlBvMmdIRHNkdkxPRC12cHJMc0ZnTjhfVHNlWmFFSTQyRUNMQzZOcEtZb3RfOV8xM2dNTkFZaXU5Y3B3YkJhZ2FWSVM4VTAzY1lkaU9FVWxTQQ?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-30",
+        "id": "news-VND-31",
         "title": "Thị trường chứng khoán năm 2027: Khi đầu tư trở thành động lực tăng trưởng lợi nhuận - Tạp chí Kinh tế",
         "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-12-11.",
         "category": "biz",
@@ -2241,7 +2220,7 @@
         "weight": 1.5
       },
       {
-        "id": "news-VND-31",
+        "id": "news-VND-32",
         "title": "Chứng khoán VNDirect (VND) muốn lập công ty con vốn tối thiểu 800 tỷ đồng tại VIFC",
         "summary": "Bản tin phân tích về VND từ nguồn Tin nhanh chứng khoán. Cập nhật ngày 2026-12-06.",
         "category": "analyst",
@@ -2249,20 +2228,6 @@
         "date": "2026-12-06",
         "source": "Tin nhanh chứng khoán",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYUxKRnhYbE9sSWdncU4zU25WaGJXYS1NX2pkeFpKWkJmcHRIeHpzZXJRWHdKYTNkSXpLZzgxN0MxQUtob2ZpbTJzOTFyVUk5RDdTWUF1UngzcjhQdi1KR094SUFjYW03MGE4S0FkZnFxSjg4cGRLMEloS1pycF9zemxCXzdlVlZUaXA1MW1zb0ZHRno0dC1rQVZFYklIVE9MV181cFBKaHEyNjB2aUJGSF9rNm44WnVNZ21OTzg0TUFoTnh6RFJEaXNn0gHGAUFVX3lxTFBGc25EaHl6d1JyM3JmQUs5NjdfZGJGVTBGeXl3SEtxVzFjTUR3c2I5Nl9laW9xTkl6T0Fxa2x6Qnd2b2kxTHkwZlFKbGlRVFM4RUdvU3ZvTnU0VC1PN2JCaGNuS2RuTlViaWVwbWtPMUZSQkJValJuRkh0LUM1LURWTjltQVh0MEdCTjZHeExrQnBNVGRUNGNackRYQ1g3WEJ4YS0taGNDb3ZnM3FzZWVrYWdNaGMtQTY1TFYxWUU2VnhYaGUzZw?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Trung bình",
-        "weight": 1.0
-      },
-      {
-        "id": "news-VND-32",
-        "title": "Tài chính doanh nghiệp 24/7: VinMetal ký hợp đồng cung cấp dây chuyền sản xuất thép, VNDIRECT dự kiến lập công ty tại Trung tâm tài chính quốc tế - Tạp chí Kinh tế",
-        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-12-04.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-12-04",
-        "source": "Tạp chí Kinh tế - Tài chính Online",
-        "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNRjZDaVlINjUxTngzZjFBOU0xRnBWSF92RjhFenZ2Z0xNa1dEdnJTeXpoZjFlZHZFYUVuNjlCX284UHFrTnBNNVhIRUducDlna2Z6OC1DSTdhMW12US1ydm9JOUtyRnZtQWNTY0RlMzJwaUViWFk4al9sajRwaV9uT2paejJ3dktxaFBYSUtOaTc2V0tEOTNTSXE5YXVWaGJoMi1PWnhhdGNhUnFDQzRSWk1HaEg2YXdDNW8zb19Ob015MnNfd21peU1zSlRTRVpua2IzSEpJMEpPNElvaFdZS0FYVVpLUDRSRVdVUXd1R1VmbExqcHdTRER1eExySjVrMi1hLUd2eUJHWVlVdkltclRMckNiZw?oc=5",
         "sentiment": "neutral",
         "sentimentValue": 0,
         "impact": "Trung bình",
@@ -2326,6 +2291,20 @@
       },
       {
         "id": "news-VND-37",
+        "title": "Sự kiện chứng khoán ngày 23/11/2026 - Tạp chí Kinh tế",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Kinh tế - Tài chính Online. Cập nhật ngày 2026-11-23.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-11-23",
+        "source": "Tạp chí Kinh tế - Tài chính Online",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRjNhSXdFUGlOdVl5VHZrdGFfdGluVzVRaUV3cmlZZlc0TFhmRzMyRC1JbVBLc0d0cEJNeGFlZTdZQnlUbHhMRWFzejI0bUhDVVdralVUNGdYMDJ0aTVONDhqb0JEdVdpcnBUSFdIa1pHVFp5OHc2Y3hXeGVKWnBaREwyZGlMUQ?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
+      },
+      {
+        "id": "news-VND-38",
         "title": "BIDV dự kiến phát hành gần 1,4 tỷ cổ phiếu để trả cổ tức, tăng vốn thêm gần 14.000 tỷ đồng",
         "summary": "Bản tin phân tích về VND từ nguồn thitruongtaichinhtiente.vn. Cập nhật ngày 2026-11-23.",
         "category": "disclosure",
@@ -2339,7 +2318,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-38",
+        "id": "news-VND-39",
         "title": "FPT đối mặt áp lực biên lợi nhuận, cổ phiếu dò đáy mới",
         "summary": "Bản tin phân tích về VND từ nguồn Baodautu.vn. Cập nhật ngày 2026-11-19.",
         "category": "biz",
@@ -2351,20 +2330,6 @@
         "sentimentValue": -1,
         "impact": "Trung bình",
         "weight": 1.0
-      },
-      {
-        "id": "news-VND-39",
-        "title": "ABBank lên kế hoạch thưởng cổ phiếu tỷ lệ 12%, đưa vốn điều lệ tiến sát 18.000 tỷ đồng",
-        "summary": "Bản tin phân tích về VND từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-11-17.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-11-17",
-        "source": "Thời báo Tài chính Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYkR2eEtzT1h0WTB5WnM0S2FqWC1ELWc0SjRTR0wzaVlyV283VHJUMHJiMUI2NFRQbU5BeU1DYXRIbUF3M1J2NU9jWEN6Q3RVUFZVQ3JXNVpCSDFFaVFpSGs0aTEzSHFHWG5hQnkzZlIwcTFwMEw0SUFNOFliMmhhMURYNlgwLVJybERFUnpGUnhGR0lPT1N6T0JWUjd5MzlacFNhWWRlcnFUTFFzdlozcWVhYjVlZGpvWHpuejV6dnRBc2J2c1VMUjNR?oc=5",
-        "sentiment": "neutral",
-        "sentimentValue": 0,
-        "impact": "Cao",
-        "weight": 1.5
       },
       {
         "id": "news-VND-40",
@@ -2466,34 +2431,6 @@
       },
       {
         "id": "news-VND-47",
-        "title": "PVI vượt xa kế hoạch lợi nhuận năm 2026, \"rót\" gần 20.000 tỷ đồng vào nhiều kênh đầu tư",
-        "summary": "Bản tin phân tích về VND từ nguồn Thời báo Tài chính Việt Nam. Cập nhật ngày 2026-10-29.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-29",
-        "source": "Thời báo Tài chính Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNUjN3S1hnMjNpMEk5UGo5U1V0SFhHdnAzNDU3OUUzWWRINXFPUGdjbS1OTXNXUmdTcVJHOVM5a2szdGp2UTZDdy1VVEVmNUl6YXkxWGw5YUk1bWw2V0Vfb3Vjc1lYeEhLUXRIVHFMQzZDcmMtaTJXb1lWeEQ5TU9jblFvajRMelZWcDhrSHFYSkdtNmR4NjE3NmpOYXpMX2NGT3BVaEZiWGxNN28zMTJwbzEzQ0g5RGJOLTJDbXFLQkZwR0YzNDE4WHdR?oc=5",
-        "sentiment": "bullish",
-        "sentimentValue": 1,
-        "impact": "Cao",
-        "weight": 1.5
-      },
-      {
-        "id": "news-VND-48",
-        "title": "Cập nhật số liệu CTCK quý 3/2026: Loạt tên tuổi lớn báo lãi \"đi lùi\", xuất hiện hai khoản lỗ hàng trăm tỷ của ngành chứng khoán",
-        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-10-23.",
-        "category": "biz",
-        "categoryLabel": "Kinh Doanh",
-        "date": "2026-10-23",
-        "source": "CafeF",
-        "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNRzBLWmJ6R25FeWxid3JsQUZ6ZGc4bDJHVXU2TFdSdE5WMnJSLWFydFRxdXQyLV9GUWliV0xCOUZfckVTT3F5cEhZSkRra09McUtFSDNoRkxqUk1ETS1kdFpxd1BDZDRzeGhkV2pid1RnSnhFS0FOTXVNQ2dZU3lEUTdJbkhpNDAzRzRocFB1SmRqNE5aaVlIUGJQMkhvNXBlUVBPcmo4SkZoMU5YLXBFV3M0TjBiVElFckh4Qmc0Z2Z6ajRKMkVtazFoVTNsMTB4eTNGRWUyY1gzX251aEtQVk5JbTNLVWtpY0dEZlBkc1pGTi1sa2c?oc=5",
-        "sentiment": "bearish",
-        "sentimentValue": -1,
-        "impact": "Rất cao",
-        "weight": 2.0
-      },
-      {
-        "id": "news-VND-49",
         "title": "Chứng khoán VNDirect (VND) báo lãi quý III giảm mạnh 65%, tạm lỗ gần 160 tỷ đồng một vào cổ phiếu thép",
         "summary": "Bản tin phân tích về VND từ nguồn Người Quan Sát. Cập nhật ngày 2026-10-21.",
         "category": "biz",
@@ -2507,7 +2444,7 @@
         "weight": 2.0
       },
       {
-        "id": "news-VND-50",
+        "id": "news-VND-48",
         "title": "Mảng môi giới lao dốc, lợi nhuận VNDirect giảm hơn 64% trong quý III",
         "summary": "Bản tin phân tích về VND từ nguồn Baodautu.vn. Cập nhật ngày 2026-10-21.",
         "category": "biz",
@@ -2519,28 +2456,56 @@
         "sentimentValue": -1,
         "impact": "Trung bình",
         "weight": 1.0
+      },
+      {
+        "id": "news-VND-49",
+        "title": "Cập nhật số liệu CTCK ngày 21/10: Chứng khoán SSI, VNDirect, SHS đồng loạt hé lộ số lợi nhuận quý 3, nhiều khoản thua lỗ lộ diện",
+        "summary": "Bản tin phân tích về VND từ nguồn CafeF. Cập nhật ngày 2026-10-21.",
+        "category": "analyst",
+        "categoryLabel": "Phân Tích CTCK",
+        "date": "2026-10-21",
+        "source": "CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNT0NJMXpER3R4Z2tHV0M4alFRQWZ1V3F1UWxRLWkzaGwzUHlmQXMtNjQ5cko0b2E2N3JyaEdLQUpGQ3NHWng2WUlSZ0ZkblFtXzhvUTN6WTRlMV9YMW02b0k2OHVXWkxzUnZ2cUVBUDNodTBIeWFzVWtyRGs1X3ZoQ0pqa2hGUlRpVzFHZHd4SmxoMUUyTFpWQ0xSSTE5VEFablMwZDNsQkx2dFlSaVNGaVA5bDVpZVlZZ1JhdTBodjNDSl9wY0lLUTlYZmREN2dTaXY1aUJKSS1OMDR3a0gwa2tWWjhlOUhsZkoyejJDLXhucVVFRkYw?oc=5",
+        "sentiment": "bearish",
+        "sentimentValue": -1,
+        "impact": "Rất cao",
+        "weight": 2.0
+      },
+      {
+        "id": "news-VND-50",
+        "title": "Kết quả kinh doanh quý III: Nhóm chứng khoán phản ánh sát diễn biến thị trường",
+        "summary": "Bản tin phân tích về VND từ nguồn Tạp chí Diễn đàn Doanh nghiệp. Cập nhật ngày 2026-10-21.",
+        "category": "biz",
+        "categoryLabel": "Kinh Doanh",
+        "date": "2026-10-21",
+        "source": "Tạp chí Diễn đàn Doanh nghiệp",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQV9lM2dHbkJrZDhLX2E2aHQtS3JXelpHNnZMR1NYWnVJN3ZWamxTRkMzSTgwcERoY1pDYWhSSG1kRUx6NDdudjFPY1NLbGpQcVoxT3pfb3FNRG5CWnZRM2l3OU1PQkRJWUpQYlh2blJjU1pnRGdHM1BkWHN0M0xxcUxTNmtlUGRKMy0wcDh1WGt4dWgzRkNsRGhiRnczVUNWX2hnV0ZQVFRTZ21JS2FIS19oc09qZEpZd3Bta0ZR?oc=5",
+        "sentiment": "neutral",
+        "sentimentValue": 0,
+        "impact": "Trung bình",
+        "weight": 1.0
       }
     ],
     "sentiment": {
-      "score": 36.1,
+      "score": 29.3,
       "verdict": "BULLISH",
       "verdictText": "Tích Cực (Dòng thông tin ủng hộ xu hướng tăng)",
       "verdictBadge": "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
-      "bullishCount": 17,
-      "neutralCount": 29,
-      "bearishCount": 4,
+      "bullishCount": 14,
+      "neutralCount": 31,
+      "bearishCount": 5,
       "totalCount": 50,
       "categoryScores": {
-        "biz": 7.0,
-        "disclosure": 66.7,
-        "analyst": 0.0,
-        "sector": 100.0,
-        "macro": 100.0
+        "disclosure": 64.3,
+        "macro": 0.0,
+        "biz": 16.4,
+        "analyst": -25.0,
+        "sector": -50.0
       }
     },
     "tldr": {
       "title": "VND 30 Ngày: Toàn Cảnh Bản Tin & Tâm Lý Thị Trường",
-      "summary": "Trong 30 ngày qua, dòng thông tin về VND nghiêng rõ rệt về chiều hướng tích cực với 17/50 tin tức mang gam màu tươi sáng (34.0%). Tâm điểm chú ý xoay quanh: 'Hải Phòng thu nội địa gần 104.000 tỷ đồng năm 2026'. Động lực hỗ trợ giá đến từ tăng trưởng kết quả kinh doanh và chính sách cổ tức hấp dẫn.",
+      "summary": "Trong 30 ngày qua, dòng thông tin về VND nghiêng rõ rệt về chiều hướng tích cực với 14/50 tin tức mang gam màu tươi sáng (28.0%). Tâm điểm chú ý xoay quanh: 'Đường Quảng Ngãi chốt ngày tạm ứng cổ tức tiền mặt tỷ lệ 10%'. Động lực hỗ trợ giá đến từ tăng trưởng kết quả kinh doanh và chính sách cổ tức hấp dẫn.",
       "metricBoxes": [
         {
           "label": "Tổng Tin & Sự Kiện",
@@ -2549,12 +2514,12 @@
         },
         {
           "label": "Tỷ Lệ Tích Cực",
-          "value": "34.0%",
+          "value": "28.0%",
           "type": "neutral"
         },
         {
           "label": "Điểm Tâm Lý (Score)",
-          "value": "+36.1",
+          "value": "+29.3",
           "type": "positive"
         },
         {
@@ -2563,21 +2528,6 @@
           "type": "positive"
         }
       ]
-    },
-    "aiNewsAnalysis": {
-      "overallSentiment": "Trung Tính",
-      "sentimentScore": 10,
-      "executiveSummary": "Dòng chảy thông tin báo chí 30 ngày qua của VND duy trì sự ổn định, tập trung vào kết quả kinh doanh và hoạt động vận hành.",
-      "catalysts": [
-        "Tiến độ các dự án trọng điểm và kế hoạch chi trả cổ tức."
-      ],
-      "keyRisks": [
-        "Biến động giá nguyên vật liệu và sức mua thị trường."
-      ],
-      "catalystTimeline": "Trung hạn (3-6 tháng)",
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
   },
   "beneishMScore": {
@@ -2664,7 +2614,7 @@
     "summary": "M-Score = -0.93 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
   },
   "magicFormula": {
-    "earningsYield": 21.27,
+    "earningsYield": 21.94,
     "roic": 8396.0,
     "compositeScore": 100.0,
     "category": "Hạng 1: Siêu Phẩm (Chất Lượng Xuất Sắc & Định Giá Hời)",
@@ -2672,8 +2622,8 @@
     "recommendation": "MUA MẠNH theo tiêu chí Joel Greenblatt Magic Formula.",
     "parameters": {
       "ebitTTM": 2099.0,
-      "enterpriseValue": 9869.8,
-      "marketCap": 18419.8,
+      "enterpriseValue": 9565.4,
+      "marketCap": 18115.4,
       "netDebt": -8550.0,
       "capitalEmployed": 25.0
     },
@@ -2783,7 +2733,7 @@
       "summary": "M-Score = -0.93 (> -1.78). Cảnh báo rủi ro làm đẹp số liệu BCTC, tốc độ tăng khoản phải thu hoặc dồn tích cao."
     },
     "magicFormula": {
-      "earningsYield": 21.27,
+      "earningsYield": 21.94,
       "roic": 8396.0,
       "compositeScore": 100.0,
       "category": "Hạng 1: Siêu Phẩm (Chất Lượng Xuất Sắc & Định Giá Hời)",
@@ -2791,8 +2741,8 @@
       "recommendation": "MUA MẠNH theo tiêu chí Joel Greenblatt Magic Formula.",
       "parameters": {
         "ebitTTM": 2099.0,
-        "enterpriseValue": 9869.8,
-        "marketCap": 18419.8,
+        "enterpriseValue": 9565.4,
+        "marketCap": 18115.4,
         "netDebt": -8550.0,
         "capitalEmployed": 25.0
       },
@@ -2816,80 +2766,6 @@
       "latestCfo": 3756.0,
       "latestCapex": 11.0,
       "constructionInProgress": 6.0
-    },
-    "aiAuditComment": {
-      "auditVerdict": "Cần Lưu Ý Kế Toán",
-      "forensicDiagnosis": "Hệ thống kế toán pháp y ghi nhận Beneish M-Score đạt -0.93. Báo cáo tài chính phản ánh đúng chuẩn mực, không có dấu hiệu thao túng trọng yếu.",
-      "dupontEarningsQuality": "Chất lượng lợi nhuận ổn định, cơ cấu ROE được hỗ trợ bởi hiệu quả kinh doanh cốt lõi thay vì lạm dụng đòn bẩy tài chính quá mức.",
-      "auditorChecklist": [
-        "Theo dõi kỳ thu tiền bình quân và trích lập dự phòng phải thu.",
-        "Kiểm tra tiến độ tài sản dở dang dài hạn."
-      ],
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
     }
-  },
-  "aiDeepDive": {
-    "thesisHeadline": "Luận Điểm Đầu Tư VND: Định Giá Hợp Lý, Biên An Toàn -19.9%",
-    "cfaSummary": "VND ghi nhận thị giá 11,900 đ so với giá trị nội tại hội tụ 9,925 đ (Biên an toàn MoS: -19.9%, Upside kỳ vọng: -16.6%). Doanh nghiệp duy trì nền tảng tài chính ổn định và vị thế ngành vững chắc.",
-    "valuationConvergenceAnalysis": "Mô hình hội tụ 10 phương pháp định lượng xác lập giá trị hợp lý 9,925 đ. Với thị giá hiện tại 11,900 đ, cổ phiếu mở ra biên an toàn -19.9% bảo vệ vốn trước các biến động thị trường.",
-    "financialHealthCheck": "Cấu trúc vốn lành mạnh, đòn bẩy tài chính trong ngưỡng an toàn và hệ số thanh toán bảo đảm tính thanh khoản kinh doanh.",
-    "growthAndMoatAnalysis": "Duy trì con hào kinh tế vững chắc với năng lực cạnh tranh cốt lõi, tỷ suất sinh lời trên vốn vượt trội chi phí vốn bình quân WACC.",
-    "catalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "coreCatalysts": [
-      "Tiến độ giải ngân tài sản dở dang và mở rộng quy mô năng lực sản xuất.",
-      "Phục hồi nhu cầu tiêu thụ và mở rộng thị phần trong chu kỳ kinh tế mới.",
-      "Dòng tiền tự do FCF thặng dư hỗ trợ tái đầu tư và cổ tức tiền mặt."
-    ],
-    "downsideRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "investmentRisks": [
-      "Biến động chu kỳ giá cả hàng hóa đầu vào và chi phí logistics.",
-      "Rủi ro mặt bằng lãi suất vay vốn và thanh khoản tín dụng chung.",
-      "Cạnh tranh gia tăng từ các đối thủ trong khu vực."
-    ],
-    "actionStrategy": "Khuyến nghị CÂN NHẮC CHỐT LỜI. Nhà đầu tư có thể giải ngân từng phần (DCA) khi thị giá tiệm cận hoặc nằm dưới vùng mua an toàn 7,900 đ và cân nhắc chốt lời từng phần quanh ngưỡng mục tiêu 10,400 đ.",
-    "recommendation": "CÂN NHẮC CHỐT LỜI",
-    "convictionScore": 60,
-    "targetHorizon": "12 - 24 Tháng",
-    "safeBuyZone": 7900.0,
-    "takeProfitZone": 10400.0,
-    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
-  },
-  "dividendSustainability": {
-    "aiDividendAudit": {
-      "safetyRating": "Cần Theo Dõi (Borderline)",
-      "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-      "trapRiskLevel": "Trung Bình",
-      "capitalAllocationScore": 6.5,
-      "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-      "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-      "redFlags": [],
-      "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-      "provider": "offline-heuristic-engine",
-      "model": "Quantitative Deterministic Heuristic v4.0"
-    }
-  },
-  "aiDividendAudit": {
-    "safetyRating": "Cần Theo Dõi (Borderline)",
-    "fcfCoverageVerdict": "Chính sách cổ tức tiền mặt duy trì đều đặn dựa trên nền tảng lợi nhuận kinh doanh ổn định.",
-    "trapRiskLevel": "Trung Bình",
-    "capitalAllocationScore": 6.5,
-    "capitalAllocationDiagnosis": "Cần lưu ý tốc độ giải ngân CapEx và tỷ lệ nợ vay để đảm bảo không làm loãng dòng tiền trả cổ tức trong tương lai.",
-    "outlook3Y": "Khả năng duy trì hoặc tăng nhẹ mức chi trả cổ tức tiền mặt trong 1-3 năm tới là khả thi nhờ dòng tiền hoạt động ổn định.",
-    "redFlags": [],
-    "updatedAt": "2026-12-26T09:43:13.170016+00:00",
-    "provider": "offline-heuristic-engine",
-    "model": "Quantitative Deterministic Heuristic v4.0"
   }
 }
